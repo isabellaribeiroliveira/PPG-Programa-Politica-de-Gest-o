@@ -3587,7 +3587,7 @@ body .login-brand-panel::after, body .login-landing::after{ display:none !import
           <h3>Dados e armazenamento</h3>
           <div class="hint">Campanhas, respostas e o quadro de colaboradores ficam salvos na planilha da empresa e sincronizam automaticamente entre qualquer computador ou celular</div>
           <div class="qualidade-only" style="margin:4px 0 14px;">
-            <a id="linkPlanilha" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" style="display:none;"><i data-lucide="external-link"></i> Abrir a planilha no  Planilhas</a>
+            <a id="linkPlanilha" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" style="display:none;"><i data-lucide="external-link"></i> Abrir a planilha no Google Planilhas</a>
             <div class="hint" id="infoEmailTeste" style="margin-top:8px;"></div>
           </div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
@@ -6487,6 +6487,10 @@ window.EMPRESA_CONFIG.sortearColaboradores = function(qtd, excluirMatriculas){
       dados.push(l); idxs.push(i);
     }
     const pcts = mapa.percentual != null ? dados.map(l => txt(l[mapa.percentual])).filter(Boolean) : [];
+    let colAc = -1, colTot = -1, colErr = -1;   // sem coluna de %: tenta Acertos + Total (ou Acertos + Erros)
+    if (mapa.percentual == null) cab.forEach((h, c) => { const t = norm(h || ''); if (!t) return; if (colAc < 0 && /(^| )(acertos?|corretas?|certas?)( |$)/.test(t) && !/%|percent/.test(t)) colAc = c; else if (colTot < 0 && /(^| )(total|questoes|perguntas)( |$)/.test(t)) colTot = c; else if (colErr < 0 && /(^| )(erros?|incorretas?|erradas?)( |$)/.test(t)) colErr = c; });
+    const numC = v => { const m = /^\d+(?:[.,]\d+)?$/.exec(txt(v)); return m ? parseFloat(txt(v).replace(',', '.')) : null; };
+    const derivaPct = l => { if (colAc < 0) return ''; const fr = txt(l[colAc]); if (/\//.test(fr)) return paraPercentual(fr, false); const ac = numC(l[colAc]); if (ac == null) return ''; const tot = colTot >= 0 ? numC(l[colTot]) : (colErr >= 0 && numC(l[colErr]) != null ? ac + numC(l[colErr]) : null); return tot && tot > 0 && ac <= tot ? Math.round(ac / tot * 10000) / 100 : ''; };
     const tudoFracao = pcts.length > 0 && pcts.every(p => ehNumero(p) && !/%/.test(p) && parseFloat(p.replace(',', '.')) <= 1);
     const extras = cfg.colunasExtras || [];
     const registros = dados.map((l, k) => {
@@ -6509,7 +6513,7 @@ window.EMPRESA_CONFIG.sortearColaboradores = function(qtd, excluirMatriculas){
         setor: mapa.setor != null ? txt(l[mapa.setor]) : '',
         filial: mapa.filial != null ? txt(l[mapa.filial]) : '',
         funcao: mapa.funcao != null ? txt(l[mapa.funcao]) : '',
-        percentualAcertos: mapa.percentual != null ? paraPercentual(l[mapa.percentual], tudoFracao) : '',
+        percentualAcertos: mapa.percentual != null ? paraPercentual(l[mapa.percentual], tudoFracao) : derivaPct(l),
         ganhador: ganhou, _motivo: motivo,
         premio: mapa.premio != null && txt(l[mapa.premio]) ? txt(l[mapa.premio]) : (ganhou ? (cfg.premioPadrao || '') : ''),
         extras: ex
@@ -7685,7 +7689,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxiv-shOj07ZjPgu15sXpRDMi9CzON3zLgTZdgsfHHrG8afKODU_g0VhbC62Ro4tpvJGw/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
@@ -10758,7 +10762,7 @@ function renderHomeQualidade(){
       <div class="qh-acoes"><button type="button" class="qh-btn" onclick="goToSection('nova')"><i data-lucide="plus-circle"></i> Criar campanha</button></div></div></div>`;
     return;
   }
-  const acesso = campaignAccessStatus(c), st = statusRodada(c), total = st.roster.length, n = st.respondeu.length, pct = total ? Math.round(n / total * 100) : 0;
+  const acesso = campaignAccessStatus(c), st = statusRodada(c), total = st.roster.length, n = st.totalRespostas, pct = total ? Math.round(n / total * 100) : 0, encerrada = acesso === 'encerrada';   // n = TODAS as respostas da rodada (a planilha/sistema é a verdade)
   const tom = acesso === 'aberta' ? 'aberta' : acesso === 'nao_iniciada' ? 'programada' : 'encerrada';
   const chip = acesso === 'aberta' ? 'Rodada em andamento' : acesso === 'nao_iniciada' ? 'Próxima rodada' : (c.status === 'finalizada' ? 'Rodada finalizada' : 'Rodada encerrada');
   const relogio = acesso === 'aberta'
@@ -10768,7 +10772,7 @@ function renderHomeQualidade(){
   const psR = campaignParticipants(c.id), notasR = psR.filter(p=>p.pct != null), nGan = (c.ganhadores || []).length;
   const resultado = acesso === 'encerrada' ? `<div class="qh-stats qh-res"><b>${psR.length}</b> participante(s)${notasR.length ? ` · média <b>${Math.round(notasR.reduce((a,p)=>a + p.pct, 0) / notasR.length)}%</b> · <b>${notasR.filter(p=>p.pct === 100).length}</b> acertaram 100%` : ''} · <b>${nGan}</b> ganhador(es)${c.importada ? ' · <i>rodada importada do histórico</i>' : ''}</div>` : '';
   const progresso = total
-    ? `<div class="qh-barra"><span style="width:${pct}%"></span></div><div class="qh-stats"><b>${n}</b> de <b>${total}</b> colaboradores responderam (<b>${pct}%</b>) · <b>${st.faltam.length}</b> ainda faltam</div>${st.foraDoQuadro > 0 ? `<div class="qh-stats qh-nota">Total de respostas da rodada: <b>${st.totalRespostas}</b> — ${st.foraDoQuadro} ${st.foraDoQuadro === 1 ? 'é de pessoa que não aparece' : 'são de pessoas que não aparecem'} no quadro atual de colaboradores (desligadas, em outra empresa ou sem matrícula na planilha).</div>` : ''}`
+    ? `<div class="qh-barra"><span style="width:${pct}%"></span></div><div class="qh-stats"><b>${n}</b> ${n === 1 ? 'colaborador participou' : 'colaboradores participaram'} (<b>${pct}%</b> dos <b>${total}</b> do quadro)${encerrada ? '' : ` · <b>${Math.max(0, total - n)}</b> ainda faltam`}</div>`
     : `<div class="qh-stats"><b>${st.totalRespostas}</b> resposta(s) recebida(s) · carregando o quadro de colaboradores…</div>`;
   box.innerHTML = `<div class="qh qh-${tom}">${seloSazonal()}
     <div class="qh-esq">
@@ -10855,7 +10859,7 @@ window.abrirQuemFalta = function(){
     rodape.querySelector('#qfContagem').innerHTML = `<b>${filtrados.length}</b> de ${st.faltam.length} que faltam responder`;
   };
   corpo.addEventListener('input', aplicar); corpo.addEventListener('change', aplicar);
-  abrirMiniPagina({titulo:'Quem ainda não respondeu', subtitulo:`${c.nome} · ${st.respondeu.length} de ${st.roster.length} já responderam`, corpo, rodape, largura:820});
+  abrirMiniPagina({titulo:'Quem ainda não respondeu', subtitulo:`${c.nome} · ${st.totalRespostas} participaram${st.foraDoQuadro > 0 ? ` (${st.foraDoQuadro} não foram localizados no quadro atual, por isso a lista abaixo pode incluir alguns deles)` : ''}`, corpo, rodape, largura:820});
   rodape.querySelector('#qfCopiar').addEventListener('click', ()=> copiarTexto(filtrados.map(r=>`${r.nome} (${r.matricula}) — ${r.setor||''} / ${r.filial||''}`).join('\n'), 'Lista copiada!'));
   rodape.querySelector('#qfCsv').addEventListener('click', ()=> downloadCSV('quem_falta_responder.csv', ['Nome','Matrícula','Setor','Filial'], filtrados.map(r=>[r.nome, r.matricula, r.setor||'', r.filial||''])));
   const bl = rodape.querySelector('#qfLembrar'); if(bl) bl.addEventListener('click', ()=> lembrarQuemFalta(c, bl));
