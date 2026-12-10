@@ -2917,6 +2917,8 @@ tbody tr, .part-row, .menu-item{ transition:background-color .2s var(--ease-suav
 .mq-ab-l{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
 .mq-ab-l li{ display:flex; align-items:center; gap:12px; background:#eaf6f5; border-radius:14px; padding:9px 12px; font-size:clamp(13px,3.4vw,15px); font-weight:600; color:#0b4f4a; opacity:0; transform:translateX(-26px) scale(.96); animation:mqAbLi .5s cubic-bezier(.2,.9,.3,1.2) forwards; }
 .mq-ab-l li span{ flex:none; width:28px; height:28px; border-radius:50%; background:#14bdb1; color:#fff; display:grid; place-items:center; font-weight:800; font-size:14px; }
+.mq-ab-l li div{ display:flex; flex-direction:column; gap:1px; min-width:0; } .mq-ab-l li b{ font-weight:700; } .mq-ab-l li small{ font-weight:500; font-size:.88em; color:#2f6f6a; line-height:1.3; }
+.mq-ab-s2{ font-size:12px !important; letter-spacing:-.02em; }
 .mq-ab-barra{ height:5px; background:#dcefed; border-radius:9px; margin-top:16px; overflow:hidden; }
 .mq-ab-barra i{ display:block; height:100%; width:100%; background:#14bdb1; transform-origin:left; animation:mqAbBar linear forwards; }
 .mq-ab-pula{ position:absolute; top:14px; right:16px; background:none; border:0; color:#0b4f4a; font-weight:700; font-size:13px; cursor:pointer; padding:6px 8px; border-radius:8px; }
@@ -3493,9 +3495,12 @@ body .toast.topo{ bottom:auto !important; top:16px; }
         <div class="field"><label for="mqRefletir">Pergunta final para refletir (opcional)</label><textarea id="mqRefletir" rows="2" maxlength="300" placeholder="E você, sabe por que é importante consultar os procedimentos?"></textarea></div>
         <div class="dois">
           <div class="field"><label for="mqImgFile">Imagem ou folder (opcional)</label><input type="file" id="mqImgFile" accept="image/png,image/jpeg,image/webp"><img class="mq-prev" id="mqImgPrev" alt="" hidden><button type="button" class="btn btn-outline btn-sm" id="mqImgRem" hidden style="align-self:flex-start;margin-top:6px;">Remover imagem</button></div>
-          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado),  Drive ou arquivo .mp4.</span></div>
+          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado), Google Drive ou arquivo .mp4.</span></div>
         </div>
-        <div class="field"><label for="mqAnimSeg">Abertura animada com os objetivos da Política (segundos)</label><input type="number" id="mqAnimSeg" min="0" max="15" step="1" value="6" style="max-width:120px;"><span class="hint">Aparece ao abrir o Minuto, com botão "Pular". 0 = sem animação (máx. 15).</span></div>
+        <div class="dois">
+          <div class="field"><label for="mqAnimTipo">Abertura animada — assunto</label><select id="mqAnimTipo"><option value="objetivos">Os 7 objetivos da Política de Gestão</option><option value="politica">A Política em 3 passos (Transportar · Atender · Melhorar)</option><option value="vmv">Visão, missão e valores</option><option value="procedimentos">Procedimentos: IS, MP e PS</option></select></div>
+          <div class="field"><label for="mqAnimSeg">Duração (segundos)</label><input type="number" id="mqAnimSeg" min="0" max="15" step="1" value="6" style="max-width:120px;"><span class="hint">Aparece ao abrir o Minuto, com botão "Pular". 0 = sem animação (máx. 15).</span></div>
+        </div>
         <label style="display:flex;gap:8px;align-items:center;font-size:13.5px;"><input type="checkbox" id="mqAtivo" checked> Ligado (colaboradores veem quando a rodada estiver aberta)</label>
         <div class="login-error" id="mqErro" style="display:none;"></div>
         <div class="mq-acoes"><button type="button" class="btn btn-primary" id="mqSalvar"><i data-lucide="save"></i> Salvar</button><button type="button" class="btn btn-outline" id="mqPrevia"><i data-lucide="eye"></i> Ver como o colaborador vê</button><button type="button" class="btn btn-outline" id="mqCancelar">Cancelar</button></div>
@@ -3763,7 +3768,7 @@ body .toast.topo{ bottom:auto !important; top:16px; }
           <h3>Dados e armazenamento</h3>
           <div class="hint">Campanhas, respostas e o quadro de colaboradores ficam salvos na planilha da empresa e sincronizam automaticamente entre qualquer computador ou celular</div>
           <div class="qualidade-only" style="margin:4px 0 14px;">
-            <a id="linkPlanilha" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" style="display:none;"><i data-lucide="external-link"></i> Abrir a planilha no  Planilhas</a>
+            <a id="linkPlanilha" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" style="display:none;"><i data-lucide="external-link"></i> Abrir a planilha no Google Planilhas</a>
             <div class="hint" id="infoEmailTeste" style="margin-top:8px;"></div>
           </div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
@@ -7900,7 +7905,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbw638riZsd0_eWCpZGra7qlIjVfPEZt8oS0Y2C6ObKXuFdkjyy1OVqtgVE1Lu3CNhIB-A/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
@@ -12207,15 +12212,22 @@ async function mqImprimir(id){
 }
 /* Mostra o Minuto da Qualidade. opts.previa: só visualização (não registra nada). */
 /* Abertura animada: os objetivos da Política aparecem um a um (duração definida no cadastro; "Pular" sempre disponível). */
+const MQ_ANIMS = {
+  objetivos: {t: 'Os <b>7 objetivos</b> da nossa Política de Gestão', it: MQ_O7.map((x, i)=> ({m: String(i + 1), t: x}))},
+  politica: {t: 'A <b>Política de Gestão</b> em 3 passos', it: [{m: 'T', t: 'Transportar', d: 'pessoas e movimentar materiais'}, {m: 'A', t: 'Atender', d: 'as demandas das partes interessadas'}, {m: 'M', t: 'Melhorar', d: 'continuamente os nossos processos'}]},
+  vmv: {t: '<b>Visão, missão e valores</b> da Univale', it: [{m: 'V', t: 'Visão', d: 'Ser relevante na cadeia logística de nossos clientes.'}, {m: 'M', t: 'Missão', d: 'Se importa, a gente transporta.'}, {m: '★', t: 'Valores', d: 'Desafios · sustentabilidade · compromissos · pessoas · qualidade · segurança · meio ambiente · conduta ética'}]},
+  procedimentos: {t: 'Onde está o <b>seu procedimento</b> documentado?', it: [{m: 'IS', t: 'Instrução de Serviço'}, {m: 'MP', t: 'Mapa de Processos'}, {m: 'PS', t: 'Procedimento de Sistema'}, {m: '📍', t: 'Onde encontrar', d: 'Administrativo: FLUIG › Documentos › Qualidade · Operacional: impresso no local de trabalho'}]}
+};
 function mqAbertura(m, opts, seguir){
   mqFechar();
-  const seg = Math.max(2, Math.min(15, m.animSeg | 0)), ob = MQ_O7, passo = Math.max(250, Math.floor((seg * 1000 - 900) / (ob.length + 1)));
+  const A = MQ_ANIMS[m.animTipo] || MQ_ANIMS.objetivos, ob = A.it;
+  const seg = Math.max(2, Math.min(15, m.animSeg | 0)), passo = Math.max(250, Math.floor((seg * 1000 - 900) / (ob.length + 1)));
   const bd = document.createElement('div');
   bd.id = 'mqBackdrop'; bd.className = 'mq-backdrop mq-abre' + (opts.previa ? ' mq-claro' : ''); bd.dataset.fixo = '1';
   bd.innerHTML = `<div class="mq-card mq-ab" role="dialog" aria-modal="true" aria-label="Objetivos da Política de Gestão">
     <div class="mq-ab-fita">MINUTO DA QUALIDADE</div>
-    <h2 class="mq-ab-t">Os <b>${ob.length} objetivos</b> da nossa Política de Gestão</h2>
-    <ol class="mq-ab-l">${ob.map((x, i)=> `<li style="animation-delay:${400 + i * passo}ms"><span>${i + 1}</span>${escH(x)}</li>`).join('')}</ol>
+    <h2 class="mq-ab-t">${A.t}</h2>
+    <ol class="mq-ab-l">${ob.map((x, i)=> `<li style="animation-delay:${400 + i * passo}ms"><span class="${x.m.length > 1 && x.m.length < 3 && /^[A-Z]+$/.test(x.m) ? 'mq-ab-s2' : ''}">${escH(x.m)}</span><div><b>${escH(x.t)}</b>${x.d ? `<small>${escH(x.d)}</small>` : ''}</div></li>`).join('')}</ol>
     <div class="mq-ab-barra"><i style="animation-duration:${seg}s"></i></div>
     <button type="button" class="mq-ab-pula" id="mqPula">Pular ›</button>
   </div>`;
@@ -12394,6 +12406,7 @@ async function mqEditorAbrir(id){
   document.getElementById('mqItensTipo').value = m ? (m.itensTipo || 'numeros') : 'numeros';
   document.getElementById('mqRefletir').value = m ? (m.refletir || '') : '';
   document.getElementById('mqAnimSeg').value = m ? (m.animSeg || 0) : 6;
+  document.getElementById('mqAnimTipo').value = m ? (m.animTipo || 'objetivos') : 'objetivos';
   document.getElementById('mqAtivo').checked = m ? !!m.ativo : true;
   document.getElementById('mqImgFile').value = '';
   const sm = document.getElementById('mqModelo'); sm.innerHTML = '<option value="">— Começar do zero —</option>' + MQ_MODELOS.map((x, i)=> `<option value="${i}">${escH(x.nome)}</option>`).join(''); document.getElementById('mqModeloBox').hidden = !!m;
@@ -12409,7 +12422,7 @@ function mqRascunho(){
   return {id: _mqEdId || undefined, titulo: document.getElementById('mqTitulo2').value.trim(), texto: document.getElementById('mqTexto').value.trim(), video: document.getElementById('mqVideoIn').value.trim(), campanhaId: document.getElementById('mqCamp').value, ativo: document.getElementById('mqAtivo').checked,
     edicao: document.getElementById('mqEdicao').value.trim(), tema: document.getElementById('mqTema').value, itensTipo: document.getElementById('mqItensTipo').value, refletir: document.getElementById('mqRefletir').value.trim(),
     itens: document.getElementById('mqItens').value.split('\n').map(x=> x.trim()).filter(Boolean),
-    animSeg: Math.max(0, Math.min(15, parseInt(document.getElementById('mqAnimSeg').value, 10) || 0))};
+    animSeg: Math.max(0, Math.min(15, parseInt(document.getElementById('mqAnimSeg').value, 10) || 0)), animTipo: document.getElementById('mqAnimTipo').value};
 }
 async function mqSalvar(){
   mqErro('');
@@ -12491,7 +12504,7 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = docu
   });
   document.getElementById('mqPrevia').addEventListener('click', ()=>{
     const d = mqRascunho(); if(!d.titulo) return mqErro('Escreva o título para ver a prévia.');
-    mqErro(''); mostrarMinuto({titulo: d.titulo, texto: d.texto, video: d.video, imagem: _mqEdImg && _mqEdImg.data ? _mqEdImg.data : '', edicao: d.edicao, tema: d.tema, itens: d.itens, itensTipo: d.itensTipo, refletir: d.refletir, animSeg: d.animSeg}, {previa: true});
+    mqErro(''); mostrarMinuto({titulo: d.titulo, texto: d.texto, video: d.video, imagem: _mqEdImg && _mqEdImg.data ? _mqEdImg.data : '', edicao: d.edicao, tema: d.tema, itens: d.itens, itensTipo: d.itensTipo, refletir: d.refletir, animSeg: d.animSeg, animTipo: d.animTipo}, {previa: true});
   });
   lista.addEventListener('click', async e=>{
     const b = e.target.closest('[data-mq]'); if(!b) return;
@@ -12506,7 +12519,7 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = docu
   });
 })();
 
-const VERSAO_APP = '17.4';
+const VERSAO_APP = '17.5';
 const _est = (cx, cy, r)=>{ let p = ''; for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p += `${(cx + rr * Math.cos(a)).toFixed(0)},${(cy + rr * Math.sin(a)).toFixed(0)} `; } return `<polygon points="${p.trim()}"/>`; };
 const _cor = (cx, cy, s)=> `<path d="M${cx} ${cy + s}C${cx - 2 * s} ${cy - s * .2} ${cx - 1.1 * s} ${cy - 1.3 * s} ${cx} ${cy - s * .3}C${cx + 1.1 * s} ${cy - 1.3 * s} ${cx + 2 * s} ${cy - s * .2} ${cx} ${cy + s}Z"/>`;
 const _spk = (cx, cy, r)=> `<path d="M${cx} ${cy - r}C${cx + r * .1} ${cy - r * .3} ${cx + r * .3} ${cy - r * .1} ${cx + r} ${cy}C${cx + r * .3} ${cy + r * .1} ${cx + r * .1} ${cy + r * .3} ${cx} ${cy + r}C${cx - r * .1} ${cy + r * .3} ${cx - r * .3} ${cy + r * .1} ${cx - r} ${cy}C${cx - r * .3} ${cy - r * .1} ${cx - r * .1} ${cy - r * .3} ${cx} ${cy - r}Z"/>`;
