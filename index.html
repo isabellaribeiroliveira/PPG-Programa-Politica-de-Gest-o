@@ -2921,6 +2921,7 @@ tbody tr, .part-row, .menu-item{ transition:background-color .2s var(--ease-suav
 .mq-ab-s2{ font-size:12px !important; letter-spacing:-.02em; }
 .mq-ab-barra{ height:5px; background:#dcefed; border-radius:9px; margin-top:16px; overflow:hidden; }
 .mq-ab-barra i{ display:block; height:100%; width:100%; background:#14bdb1; transform-origin:left; animation:mqAbBar linear forwards; }
+.mq-ab-rod{ display:flex; align-items:center; gap:14px; justify-content:space-between; margin-top:14px; flex-wrap:wrap; } .mq-ab-rod .mq-aviso{ flex:1 1 180px; font-size:12.5px; color:#51666a; } .mq-ab-rod .btn{ flex:0 0 auto; }
 .mq-ab-pula{ position:absolute; top:14px; right:16px; background:none; border:0; color:#0b4f4a; font-weight:700; font-size:13px; cursor:pointer; padding:6px 8px; border-radius:8px; }
 .mq-ab-pula:hover,.mq-ab-pula:focus-visible{ background:#eaf6f5; outline:none; }
 @keyframes mqAbIn{ from{ opacity:0; transform:translateY(18px) scale(.97); } to{ opacity:1; transform:none; } }
@@ -2966,6 +2967,9 @@ tbody tr, .part-row, .menu-item{ transition:background-color .2s var(--ease-suav
 
 /* --- Minuto da Qualidade: folha no padrão visual da Univale (curvas, título em pergunta, destaques em vermelho, ondas, logo e fita) --- */
 .mq-pop{ max-width:720px; background:#fff; }
+/* Folha "esticada": na tela tem a proporção de uma A4 (a mesma da impressão) e nunca cabe inteira na janela, então o colaborador sempre rola até o fim. */
+.mq-pop .mqf-card{ aspect-ratio:210/297; min-height:calc(100vh - 24px); min-height:calc(100dvh - 24px); }
+.mq-pop .mqf-in{ justify-content:space-evenly; }
 .mq-pop .mq-rodape{ background:#fff; border-top:1px solid #dfeceb; }
 .mq-pop .mq-aviso{ color:#587571; } .mq-pop .mq-aviso.rolar{ color:#b3261e; font-weight:700; }
 .mqf{ position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; background:#fff; color:#0b4f54; scrollbar-width:thin; scrollbar-color:#02A39D #dcebea; }
@@ -3495,10 +3499,11 @@ body .toast.topo{ bottom:auto !important; top:16px; }
         <div class="field"><label for="mqRefletir">Pergunta final para refletir (opcional)</label><textarea id="mqRefletir" rows="2" maxlength="300" placeholder="E você, sabe por que é importante consultar os procedimentos?"></textarea></div>
         <div class="dois">
           <div class="field"><label for="mqImgFile">Imagem ou folder (opcional)</label><input type="file" id="mqImgFile" accept="image/png,image/jpeg,image/webp"><img class="mq-prev" id="mqImgPrev" alt="" hidden><button type="button" class="btn btn-outline btn-sm" id="mqImgRem" hidden style="align-self:flex-start;margin-top:6px;">Remover imagem</button></div>
-          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado),  Drive ou arquivo .mp4.</span></div>
+          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado), Google Drive ou arquivo .mp4.</span></div>
         </div>
         <div class="dois">
           <div class="field"><label for="mqAnimTipo">Abertura animada — assunto</label><select id="mqAnimTipo"><option value="objetivos">Os 7 objetivos da Política de Gestão</option><option value="politica">A Política em 3 passos (Transportar · Atender · Melhorar)</option><option value="vmv">Visão, missão e valores</option><option value="procedimentos">Procedimentos: IS, MP e PS</option></select></div>
+          <div class="field"><label for="mqLeitSeg">Tempo do botão "Li e entendi" (segundos)</label><input type="number" id="mqLeitSeg" min="0" max="120" step="1" placeholder="Automático" style="max-width:140px;"><span class="hint">Vazio = automático (6 a 25 s, conforme o tamanho do texto). 0 = libera na hora (ainda precisa rolar até o fim).</span></div>
           <div class="field"><label for="mqAnimSeg">Duração (segundos)</label><input type="number" id="mqAnimSeg" min="0" max="15" step="1" value="6" style="max-width:120px;"><span class="hint">Aparece ao abrir o Minuto, com botão "Pular". 0 = sem animação (máx. 15).</span></div>
         </div>
         <label style="display:flex;gap:8px;align-items:center;font-size:13.5px;"><input type="checkbox" id="mqAtivo" checked> Ligado (colaboradores veem quando a rodada estiver aberta)</label>
@@ -3768,7 +3773,7 @@ body .toast.topo{ bottom:auto !important; top:16px; }
           <h3>Dados e armazenamento</h3>
           <div class="hint">Campanhas, respostas e o quadro de colaboradores ficam salvos na planilha da empresa e sincronizam automaticamente entre qualquer computador ou celular</div>
           <div class="qualidade-only" style="margin:4px 0 14px;">
-            <a id="linkPlanilha" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" style="display:none;"><i data-lucide="external-link"></i> Abrir a planilha no  Planilhas</a>
+            <a id="linkPlanilha" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" style="display:none;"><i data-lucide="external-link"></i> Abrir a planilha no Google Planilhas</a>
             <div class="hint" id="infoEmailTeste" style="margin-top:8px;"></div>
           </div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
@@ -7905,7 +7910,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx52hiLfkwR_xYb7C7V-NChzOB6vmQHqOmUphMHGzeYsnTox67UoGOK8xSPCe1pexKeMg/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
@@ -12167,7 +12172,7 @@ function mqVideo(url){
   if(/^https:\/\/[^\s]+\.(mp4|webm|ogg)(\?[^\s]*)?(#[^\s]*)?$/i.test(url)) return {tipo:'arquivo', url};
   return null;
 }
-function mqEspera(m){ const n = String(m.texto || '').length + (m.itens || []).join(' ').length + String(m.refletir || '').length; return Math.max(6, Math.min(25, Math.round(4 + n / 25))); }
+function mqEspera(m){ if(Number.isInteger(m.leituraSeg) && m.leituraSeg >= 0) return m.leituraSeg; const n = String(m.texto || '').length + (m.itens || []).join(' ').length + String(m.refletir || '').length; return Math.max(6, Math.min(25, Math.round(4 + n / 25))); }
 function mqFechar(){
   const bd = document.getElementById('mqBackdrop'); if(bd) bd.remove();
   const app = document.getElementById('appRoot'); if(app) app.inert = false;
@@ -12218,7 +12223,7 @@ const MQ_ANIMS = {
   vmv: {t: '<b>Visão, missão e valores</b> da Univale', it: [{m: 'V', t: 'Visão', d: 'Ser relevante na cadeia logística de nossos clientes.'}, {m: 'M', t: 'Missão', d: 'Se importa, a gente transporta.'}, {m: '★', t: 'Valores', d: 'Desafios · sustentabilidade · compromissos · pessoas · qualidade · segurança · meio ambiente · conduta ética'}]},
   procedimentos: {t: 'Onde está o <b>seu procedimento</b> documentado?', it: [{m: 'IS', t: 'Instrução de Serviço'}, {m: 'MP', t: 'Mapa de Processos'}, {m: 'PS', t: 'Procedimento de Sistema'}, {m: '📍', t: 'Onde encontrar', d: 'Administrativo: FLUIG › Documentos › Qualidade · Operacional: impresso no local de trabalho'}]}
 };
-function mqAbertura(m, opts, seguir){
+function mqAbertura(m, opts, seguir, final){
   mqFechar();
   const A = MQ_ANIMS[m.animTipo] || MQ_ANIMS.objetivos, ob = A.it;
   const seg = Math.max(2, Math.min(15, m.animSeg | 0)), passo = Math.max(250, Math.floor((seg * 1000 - 900) / (ob.length + 1)));
@@ -12229,11 +12234,27 @@ function mqAbertura(m, opts, seguir){
     <h2 class="mq-ab-t">${A.t}</h2>
     <ol class="mq-ab-l">${ob.map((x, i)=> `<li style="animation-delay:${400 + i * passo}ms"><span class="${x.m.length > 1 && x.m.length < 3 && /^[A-Z]+$/.test(x.m) ? 'mq-ab-s2' : ''}">${escH(x.m)}</span><div><b>${escH(x.t)}</b>${x.d ? `<small>${escH(x.d)}</small>` : ''}</div></li>`).join('')}</ol>
     <div class="mq-ab-barra"><i style="animation-duration:${seg}s"></i></div>
-    <button type="button" class="mq-ab-pula" id="mqPula">Pular ›</button>
+    ${final ? `<div class="mq-ab-rod"><div class="mq-aviso" id="mqAviso">${opts.previa ? 'Assim o colaborador vê. Nada é registrado na prévia.' : `Para acessar o PPG, conclua este aviso.${opts.restantes ? ` Ainda há mais ${opts.restantes} depois deste.` : ''} <button type="button" id="mqSair">Sair</button>`}</div><button type="button" class="btn btn-primary" id="mqOk" disabled>Aguarde...</button></div>` : '<button type="button" class="mq-ab-pula" id="mqPula">Pular ›</button>'}
   </div>`;
   document.body.appendChild(bd);
   const app = document.getElementById('appRoot'); if(app) app.inert = true;
   let feito = false;
+  if(final){
+    const ok = bd.querySelector('#mqOk'); let env = false;
+    setTimeout(()=>{ if(!document.body.contains(bd)) return; ok.disabled = false; ok.textContent = opts.previa ? 'Fechar prévia' : 'Li e entendi · continuar'; try{ ok.focus(); }catch(e){} }, seg * 1000);
+    const sair = bd.querySelector('#mqSair'); if(sair) sair.addEventListener('click', ()=>{ mqFechar(); sairDoApp(); });
+    ok.addEventListener('click', async ()=>{
+      if(ok.disabled || env) return;
+      if(opts.previa){ mqFechar(); return; }
+      env = true; ok.disabled = true; ok.textContent = 'Registrando...';
+      const r = await backendCall('confirmarMinuto', {id: m.id, forma: 'leitura'});
+      env = false;
+      if(!r || !r.ok){ showToast((r && r.erro) || 'Não foi possível registrar agora. Tente de novo.', 'error'); ok.disabled = false; ok.textContent = 'Li e entendi · continuar'; return; }
+      mqFechar(); showToast('Obrigado! Minuto da Qualidade concluído.', 'success');
+      _mqChecadoEm = 0; setTimeout(()=> verificarMinuto(true), 300);
+    });
+    return;
+  }
   const ir = ()=>{ if(feito) return; feito = true; clearTimeout(t); if(document.body.contains(bd)) seguir(); };
   const t = setTimeout(ir, seg * 1000);
   bd.querySelector('#mqPula').addEventListener('click', ir);
@@ -12242,7 +12263,8 @@ function mqAbertura(m, opts, seguir){
 function mostrarMinuto(m, opts){
   opts = opts || {};
   if((m.animSeg | 0) > 0 && !opts._pos && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
-    return mqAbertura(m, opts, ()=> mostrarMinuto(m, Object.assign({}, opts, {_pos: 1})));
+    const soAnim = !(String(m.texto || '').trim() || m.imagem || (m.itens || []).length || String(m.refletir || '').trim() || mqVideo(m.video));
+    return mqAbertura(m, opts, ()=> mostrarMinuto(m, Object.assign({}, opts, {_pos: 1})), soAnim);
   }
   mqFechar();
   const v = mqVideo(m.video), texto = String(m.texto || '').trim(), temLeitura = !!(texto || m.imagem || (m.itens || []).length || String(m.refletir || '').trim()), soVideo = !!v && !temLeitura;
@@ -12256,7 +12278,7 @@ function mostrarMinuto(m, opts){
   const app = document.getElementById('appRoot'); if(app) app.inert = true;
   if(window.lucide) lucide.createIcons();
   const ok = bd.querySelector('#mqOk'), aviso = bd.querySelector('#mqAviso'), dica = bd.querySelector('#mqVdica');
-  let liberado = false, forma = 'leitura', enviando = false, falta = temLeitura ? mqEspera(m) : 0, vivo = true, tempoOk = !temLeitura, fim = true;
+  let liberado = false, forma = 'leitura', enviando = false, falta = temLeitura ? mqEspera(m) : 0, vivo = true, tempoOk = !temLeitura || falta <= 0, fim = true;
   const folha = bd.querySelector('.mqf');
   const ativo = ()=> vivo && document.body.contains(bd);
   aviso.innerHTML = opts.previa ? 'Assim o colaborador vê. Nada é registrado na prévia.' : `<span class="mq-rola" hidden><b>Role a mensagem até o fim.</b> </span>Para acessar o PPG, conclua este aviso.${opts.restantes ? ` Ainda há mais ${opts.restantes} depois deste.` : ''} <button type="button" id="mqSair">Sair</button>`;
@@ -12271,6 +12293,7 @@ function mostrarMinuto(m, opts){
   const atualizar = ()=> { ok.disabled = !liberado; ok.textContent = rotulo(); const cont = !liberado && temLeitura && !tempoOk; ok.classList.toggle('mq-cont', cont); if(cont) ok.style.setProperty('--p', Math.round((total0 - falta) * 100 / total0) + '%'); };
   const liberar = f => { if(!ativo()) return; if(f === 'video') forma = 'video'; if(!liberado){ liberado = true; if(f !== 'video') forma = 'leitura'; } atualizar(); if(f === 'video' && dica) dica.innerHTML = '<span class="mq-feito">✓ Vídeo assistido até o fim.</span>'; };
   atualizar();
+  if(!temLeitura && !v) liberar('leitura');   // nada para ler nem assistir: nunca deixa o botão travado
   if(folha){ fim = folha.scrollHeight - folha.clientHeight <= 10; folha.addEventListener('scroll', medir); window.addEventListener('resize', medir); setTimeout(()=>{ if(ativo()) medir(); }, 350); }
   if(temLeitura){
     const t = setInterval(()=>{ if(!ativo()){ clearInterval(t); return; } falta--; if(falta <= 0){ clearInterval(t); tempoOk = true; medir(); } else atualizar(); }, 1000);
@@ -12349,7 +12372,7 @@ function renderMinutoQ(){
   const ord = [...MINUTOS].sort((a,b)=> String(b.atualizadoEm).localeCompare(String(a.atualizadoEm)));
   box.innerHTML = ord.map(m=>{
     const st = mqStatus(m), c = campaigns.find(x=> String(x.id) === String(m.campanhaId));
-    const cont = [m.texto ? 'texto' : '', (m.itens || []).length ? 'lista' : '', m.refletir ? 'pergunta final' : '', m.temImagem ? 'imagem' : '', m.video ? 'vídeo' : ''].filter(Boolean).join(' · ');
+    const cont = [m.texto ? 'texto' : '', (m.itens || []).length ? 'lista' : '', m.refletir ? 'pergunta final' : '', m.temImagem ? 'imagem' : '', m.video ? 'vídeo' : '', m.animSeg > 0 ? 'animação' : ''].filter(Boolean).join(' · ');
     return `<div class="mq-item" data-id="${escH(m.id)}"><div><h4>${escH(m.titulo)}</h4><div class="mq-meta"><span class="mq-st ${st.c}">${st.t}</span><span>${m.edicao ? escH(m.edicao) + ' · ' : ''}${{claro:'tema claro', escuro:'tema escuro', verde:'tema verde'}[m.tema] || ''}</span><span>${m.campanhaId ? 'Rodada: ' + escH(c ? c.nome : 'removida') : 'Sem rodada'}</span><span>${cont}</span><span><b>${m.confirmados || 0}</b> concluíram</span></div></div>
       <div class="mq-acoes"><button class="btn btn-outline btn-sm" data-mq="rel">Relatório</button><button class="btn btn-outline btn-sm" data-mq="ver">Prévia</button><button class="btn btn-outline btn-sm" data-mq="imp">Imprimir A4</button><button class="btn btn-outline btn-sm" data-mq="ed">Editar</button><button class="btn btn-outline btn-sm" data-mq="lig">${m.ativo ? 'Desligar' : 'Ligar'}</button><button class="btn btn-outline btn-sm" data-mq="del">Excluir</button></div></div>`;
   }).join('');
@@ -12407,6 +12430,7 @@ async function mqEditorAbrir(id){
   document.getElementById('mqRefletir').value = m ? (m.refletir || '') : '';
   document.getElementById('mqAnimSeg').value = m ? (m.animSeg || 0) : 6;
   document.getElementById('mqAnimTipo').value = m ? (m.animTipo || 'objetivos') : 'objetivos';
+  document.getElementById('mqLeitSeg').value = m && Number.isInteger(m.leituraSeg) ? m.leituraSeg : '';
   document.getElementById('mqAtivo').checked = m ? !!m.ativo : true;
   document.getElementById('mqImgFile').value = '';
   const sm = document.getElementById('mqModelo'); sm.innerHTML = '<option value="">— Começar do zero —</option>' + MQ_MODELOS.map((x, i)=> `<option value="${i}">${escH(x.nome)}</option>`).join(''); document.getElementById('mqModeloBox').hidden = !!m;
@@ -12422,14 +12446,14 @@ function mqRascunho(){
   return {id: _mqEdId || undefined, titulo: document.getElementById('mqTitulo2').value.trim(), texto: document.getElementById('mqTexto').value.trim(), video: document.getElementById('mqVideoIn').value.trim(), campanhaId: document.getElementById('mqCamp').value, ativo: document.getElementById('mqAtivo').checked,
     edicao: document.getElementById('mqEdicao').value.trim(), tema: document.getElementById('mqTema').value, itensTipo: document.getElementById('mqItensTipo').value, refletir: document.getElementById('mqRefletir').value.trim(),
     itens: document.getElementById('mqItens').value.split('\n').map(x=> x.trim()).filter(Boolean),
-    animSeg: Math.max(0, Math.min(15, parseInt(document.getElementById('mqAnimSeg').value, 10) || 0)), animTipo: document.getElementById('mqAnimTipo').value};
+    animSeg: Math.max(0, Math.min(15, parseInt(document.getElementById('mqAnimSeg').value, 10) || 0)), animTipo: document.getElementById('mqAnimTipo').value, leituraSeg: (v=> v === '' ? null : Math.max(0, Math.min(120, parseInt(v, 10) || 0)))(document.getElementById('mqLeitSeg').value.trim())};
 }
 async function mqSalvar(){
   mqErro('');
   const d = mqRascunho();
   if(d.titulo.length < 3) return mqErro('Escreva o título (mínimo 3 letras).');
   if(!mqVideoMsg()) return mqErro('Confira o link do vídeo.');
-  if(!d.texto && !d.video && !d.itens.length && !d.refletir && !(_mqEdImg && _mqEdImg.data)) return mqErro('Coloque pelo menos um conteúdo: texto, lista, imagem ou vídeo.');
+  if(!d.texto && !d.video && !d.itens.length && !d.refletir && !(d.animSeg > 0) && !(_mqEdImg && _mqEdImg.data)) return mqErro('Coloque pelo menos um conteúdo: texto, lista, imagem, vídeo ou a abertura animada.');
   if(_mqEdImg && _mqEdImg.mudou) d.imagem = _mqEdImg.data;
   else if(!_mqEdImg && _mqEdId && (MINUTOS.find(x=> x.id === _mqEdId) || {}).temImagem) { /* imagem antiga ainda carregando: mantém */ }
   else if(!_mqEdImg) { if(_mqEdId) d.imagem = ''; }
@@ -12504,7 +12528,7 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = docu
   });
   document.getElementById('mqPrevia').addEventListener('click', ()=>{
     const d = mqRascunho(); if(!d.titulo) return mqErro('Escreva o título para ver a prévia.');
-    mqErro(''); mostrarMinuto({titulo: d.titulo, texto: d.texto, video: d.video, imagem: _mqEdImg && _mqEdImg.data ? _mqEdImg.data : '', edicao: d.edicao, tema: d.tema, itens: d.itens, itensTipo: d.itensTipo, refletir: d.refletir, animSeg: d.animSeg, animTipo: d.animTipo}, {previa: true});
+    mqErro(''); mostrarMinuto({titulo: d.titulo, texto: d.texto, video: d.video, imagem: _mqEdImg && _mqEdImg.data ? _mqEdImg.data : '', edicao: d.edicao, tema: d.tema, itens: d.itens, itensTipo: d.itensTipo, refletir: d.refletir, animSeg: d.animSeg, animTipo: d.animTipo, leituraSeg: d.leituraSeg}, {previa: true});
   });
   lista.addEventListener('click', async e=>{
     const b = e.target.closest('[data-mq]'); if(!b) return;
@@ -12519,7 +12543,7 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = docu
   });
 })();
 
-const VERSAO_APP = '17.5';
+const VERSAO_APP = '17.8';
 const _est = (cx, cy, r)=>{ let p = ''; for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p += `${(cx + rr * Math.cos(a)).toFixed(0)},${(cy + rr * Math.sin(a)).toFixed(0)} `; } return `<polygon points="${p.trim()}"/>`; };
 const _cor = (cx, cy, s)=> `<path d="M${cx} ${cy + s}C${cx - 2 * s} ${cy - s * .2} ${cx - 1.1 * s} ${cy - 1.3 * s} ${cx} ${cy - s * .3}C${cx + 1.1 * s} ${cy - 1.3 * s} ${cx + 2 * s} ${cy - s * .2} ${cx} ${cy + s}Z"/>`;
 const _spk = (cx, cy, r)=> `<path d="M${cx} ${cy - r}C${cx + r * .1} ${cy - r * .3} ${cx + r * .3} ${cy - r * .1} ${cx + r} ${cy}C${cx + r * .3} ${cy + r * .1} ${cx + r * .1} ${cy + r * .3} ${cx} ${cy + r}C${cx - r * .1} ${cy + r * .3} ${cx - r * .3} ${cy + r * .1} ${cx - r} ${cy}C${cx - r * .3} ${cy - r * .1} ${cx - r * .1} ${cy - r * .3} ${cx} ${cy - r}Z"/>`;
