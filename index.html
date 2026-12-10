@@ -2947,37 +2947,51 @@ tbody tr, .part-row, .menu-item{ transition:background-color .2s var(--ease-suav
 .mq-tab{ border:1.5px solid var(--border); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 14px; font-weight:600; cursor:pointer; font-size:13px; } .mq-tab.on{ background:var(--primary); border-color:var(--primary); color:#fff; }
 .mq-tabela{ width:100%; border-collapse:collapse; font-size:13px; } .mq-tabela th{ text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); padding:6px 8px; position:sticky; top:0; background:var(--card); } .mq-tabela td{ padding:7px 8px; border-top:1px solid var(--border); }
 
-/* --- Minuto da Qualidade: folha no padrão visual da Univale (fita, título em pergunta, destaques em vermelho, ondas) --- */
-.mq-pop{ max-width:700px; background:#fff; }
+/* --- Minuto da Qualidade: folha no padrão visual da Univale (curvas, título em pergunta, destaques em vermelho, ondas, logo e fita) --- */
+.mq-pop{ max-width:720px; background:#fff; }
 .mq-pop .mq-rodape{ background:#fff; border-top:1px solid #dfeceb; }
-.mq-pop .mq-aviso{ color:#587571; }
-.mqf{ position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; background:#fff; color:#0b4f54; }
-.mqf-in{ flex:1 0 auto; display:flex; flex-direction:column; gap:16px; padding:26px 28px 14px; }
-.mqf-cab{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
-.mqf-tit{ margin:0; font-size:clamp(23px,4.6vw,33px); line-height:1.15; font-weight:800; color:#0b4f54; letter-spacing:-.01em; }
-.mqf-ed{ margin-top:8px; font-size:12.5px; font-weight:700; color:#05969A; letter-spacing:.08em; text-transform:uppercase; }
-.mqf-fita{ flex:0 0 auto; width:72px; } .mqf-fita svg{ width:100%; height:auto; display:block; }
-.mqf-img{ width:100%; max-height:44vh; object-fit:contain; border-radius:16px; background:#eef6f5; }
-.mqf-caixa{ background:#dff0ee; border-radius:22px; padding:18px 22px; font-size:16.5px; line-height:1.6; font-weight:600; white-space:pre-wrap; color:#0b4f54; }
+.mq-pop .mq-aviso{ color:#587571; } .mq-pop .mq-aviso.rolar{ color:#b3261e; font-weight:700; }
+.mqf{ position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; background:#fff; color:#0b4f54; scrollbar-width:thin; scrollbar-color:#02A39D #dcebea; }
+.mqf::-webkit-scrollbar{ width:9px; } .mqf::-webkit-scrollbar-track{ background:#dcebea; } .mqf::-webkit-scrollbar-thumb{ background:#02A39D; border-radius:9px; }
+.mqf-card{ position:relative; flex:1 0 auto; display:flex; flex-direction:column; background:#fff; overflow:hidden; }
+.mqf-curvas{ position:absolute; left:0; top:0; width:100%; height:120px; pointer-events:none; color:#02A39D; opacity:.9; }
+.mqf-curvas path{ fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; }
+.mqf-in{ position:relative; flex:1 0 auto; display:flex; flex-direction:column; gap:16px; padding:40px 32px 18px; }
+.mqf-cab{ text-align:center; }
+.mqf-tit{ margin:0; font-size:clamp(24px,4.8vw,34px); line-height:1.16; font-weight:800; color:#0b4f54; letter-spacing:-.01em; }
+.mqf-ed{ display:inline-block; margin-top:12px; padding:4px 14px; border-radius:999px; background:#dff0ee; color:#05807a; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.mqf-img{ width:100%; max-height:44vh; object-fit:contain; border-radius:18px; background:#eef6f5; }
+.mqf-caixa{ background:#dff0ee; border-radius:24px; padding:18px 24px; font-size:16.5px; line-height:1.62; font-weight:600; white-space:pre-wrap; color:#0b4f54; }
 .mqf-d{ color:#E53935; font-weight:800; }
 .mqf-itens{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
-.mqf-itens li{ display:flex; align-items:center; gap:14px; font-size:16.5px; line-height:1.4; color:#3d4d4b; }
-.mqf-itens .n{ flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:#4fbcbf; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:17px; }
-.mqf-itens .mk{ flex:0 0 auto; width:26px; text-align:center; color:#E53935; font-weight:800; font-size:20px; }
-.mqf-refl{ background:#02A39D; color:#fff; border-radius:30px; padding:16px 24px; font-size:17px; font-weight:700; text-align:center; white-space:pre-wrap; line-height:1.4; }
+.mqf-itens li{ display:flex; align-items:center; gap:14px; font-size:16.5px; line-height:1.42; color:#3d4d4b; }
+.mqf-itens .n{ flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:#4fbcbf; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:0 3px 8px rgba(2,163,157,.28); }
+.mqf-itens .mk{ flex:0 0 auto; width:26px; text-align:center; color:#E53935; font-weight:800; font-size:21px; }
+.mqf-refl{ background:linear-gradient(135deg,#02A39D,#05878a); color:#fff; border-radius:30px; padding:17px 26px; font-size:17px; font-weight:700; text-align:center; white-space:pre-wrap; line-height:1.42; box-shadow:0 8px 18px rgba(2,163,157,.28); }
 .mqf-refl .mqf-d{ color:#fff; text-decoration:underline; text-decoration-color:#ff6b6b; text-underline-offset:3px; }
-.mqf-pe{ position:relative; flex:0 0 auto; height:84px; margin-top:6px; }
-.mqf-pe svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-.mqf-logo{ position:absolute; right:22px; bottom:14px; height:30px; width:auto; background:#fff; border-radius:8px; padding:4px 10px; box-sizing:content-box; }
-.mqf.t-escuro{ background:#232b27; padding:18px; }
-.mqf.t-escuro .mqf-in{ background:#fff; border-radius:22px 22px 0 0; padding:22px 24px 14px; }
-.mqf.t-escuro .mqf-pe{ background:#fff; border-radius:0 0 22px 22px; margin-top:0; }
-.mqf.t-verde{ background:#02A39D; color:#fff; }
-.mqf.t-verde .mqf-tit{ color:#fff; } .mqf.t-verde .mqf-ed{ color:#d9fffb; }
+.mqf-pe{ position:relative; flex:0 0 auto; height:104px; margin-top:10px; }
+.mqf-pe > svg.mqf-onda{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.mqf-logo{ position:absolute; left:26px; bottom:20px; height:32px; width:auto; filter:brightness(0) invert(1); }
+.mqf-fita{ position:absolute; right:20px; bottom:6px; width:76px; filter:drop-shadow(0 4px 6px rgba(0,0,0,.22)); } .mqf-fita svg{ width:100%; height:auto; display:block; }
+.mqf.t-escuro{ background:#232b27; padding:16px; } .mqf.t-escuro .mqf-card{ border-radius:24px; flex:1 0 auto; }
+.mqf.t-verde .mqf-card{ background:#02A39D; } .mqf.t-verde .mqf-curvas{ color:#fff; opacity:.55; }
+.mqf.t-verde .mqf-tit{ color:#fff; } .mqf.t-verde .mqf-ed{ background:rgba(255,255,255,.22); color:#fff; }
 .mqf.t-verde .mqf-caixa{ background:#fff; }
-.mqf.t-verde .mqf-itens li{ color:#fff; } .mqf.t-verde .mqf-itens .n{ background:#fff; color:#02807a; } .mqf.t-verde .mqf-itens .mk{ color:#fff; }
+.mqf.t-verde .mqf-itens li{ color:#fff; } .mqf.t-verde .mqf-itens .n{ background:#fff; color:#02807a; box-shadow:none; } .mqf.t-verde .mqf-itens .mk{ color:#fff; }
 .mqf.t-verde .mqf-d{ color:#E53935; } .mqf.t-verde .mqf-itens .mqf-d, .mqf.t-verde .mqf-tit .mqf-d{ color:#fff; text-decoration:underline; text-decoration-color:#ff9c9c; text-underline-offset:3px; }
-.mqf.t-verde .mqf-refl{ background:#fff; color:#0b4f54; } .mqf.t-verde .mqf-refl .mqf-d{ color:#E53935; text-decoration:none; }
+.mqf.t-verde .mqf-refl{ background:#fff; color:#0b4f54; box-shadow:0 8px 18px rgba(0,0,0,.18); } .mqf.t-verde .mqf-refl .mqf-d{ color:#E53935; text-decoration:none; }
+.mq-card{ max-height:calc(100vh - 36px); max-height:calc(100dvh - 36px); }
+#mqOk{ min-width:240px; border-radius:999px; font-weight:800; }
+#mqOk.mq-cont:disabled{ background:linear-gradient(90deg,#6fd0ca var(--p,0%), #dcefed var(--p,0%)); color:#0b4f54; opacity:1; box-shadow:none; border:1px solid #bfe0dd; }
+@media (max-width:600px){
+  .mq-backdrop{ padding:10px; } .mq-card{ max-height:calc(100vh - 20px); max-height:calc(100dvh - 20px); border-radius:20px; }
+  .mqf-in{ padding:30px 16px 8px; gap:12px; } .mqf-tit{ font-size:22px; } .mqf-ed{ font-size:11px; margin-top:8px; } .mqf-curvas{ height:90px; }
+  .mqf-caixa{ font-size:14.5px; padding:14px 16px; border-radius:18px; } .mqf-itens li{ font-size:14.5px; gap:10px; } .mqf-itens .n{ width:32px; height:32px; font-size:15px; }
+  .mqf-refl{ font-size:15px; padding:13px 16px; border-radius:22px; } .mqf-pe{ height:68px; margin-top:6px; } .mqf-logo{ height:20px; left:14px; bottom:12px; } .mqf-fita{ width:50px; right:12px; bottom:4px; }
+  .mq-rodape{ padding:10px 14px 12px; gap:8px; } #mqOk{ min-width:0; width:100%; } .mqf.t-escuro{ padding:10px; }
+}
+body .toast.topo{ bottom:auto !important; top:16px; }
+.toast.error{ background:#b3261e; }
 .mq-tema-sw{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:middle; }
 #mqImgRem[hidden], #mqImgPrev[hidden], #mqEditor[hidden]{ display:none !important; }
 @media (prefers-reduced-motion: reduce){ .mq-backdrop, .mq-card{ animation:none; } }
@@ -7870,7 +7884,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwlRjGlk3Nx9G_KVaOkJoyxt0SG8Bblku7pcOpfcz4a2FqlQdU2TaWJ6c2q_ybcIIbNGw/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
@@ -8418,9 +8432,10 @@ if(window.matchMedia){
 /* ======================= TOAST ======================= */
 function showToast(msg, type=""){
   const t = document.getElementById('toast');
-  t.textContent = msg; t.className = "toast show " + type;
+  const topo = document.getElementById('mqBackdrop') ? ' topo' : '';
+  t.textContent = msg; t.className = "toast show " + type + topo;
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(()=> t.className = "toast " + type, 2800);
+  window._toastTimer = setTimeout(()=> t.className = "toast " + type + topo, Math.min(9000, Math.max(3500, 2200 + String(msg || '').length * 55)));
 }
 /* Pop-up de celebração — para momentos que merecem mais destaque que um
    toast rápido (campanha criada, sorteio oficializado, etc). */
@@ -12146,8 +12161,8 @@ function mqCarregarYT(){
     setTimeout(()=> res(!!(window.YT && window.YT.Player)), 8000);
   });
 }
-const MQ_FITA = '<svg viewBox="0 0 90 122" aria-hidden="true"><path d="M24 72 8 114l24-12 10 18 12-46z" fill="#05969A"/><path d="M66 72l16 42-24-12-10 18-12-46z" fill="#10C5CF"/><circle cx="45" cy="45" r="42" fill="#05969A"/><circle cx="45" cy="45" r="35" fill="#fff"/><circle cx="45" cy="45" r="31" fill="#10C5CF"/><text x="45" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">MINUTO DA</text><text x="45" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">QUALIDADE</text></svg>';
-const MQ_ONDA = {claro:'<svg viewBox="0 0 800 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C120 -2 270 8 410 38S690 78 800 26V84H0z" fill="#02A39D"/><path d="M0 60C140 30 300 40 440 60S690 86 800 54V84H0z" fill="#05969A"/></svg>', verde:'<svg viewBox="0 0 800 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C120 -2 270 8 410 38S690 78 800 26V84H0z" fill="#05969A"/><path d="M0 60C140 30 300 40 440 60S690 86 800 54V84H0z" fill="#028a85"/></svg>', escuro:''};
+const MQ_FITA = '<svg viewBox="0 0 90 122" aria-hidden="true"><path d="M24 72 8 114l24-12 10 18 12-46z" fill="#05969A" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M66 72l16 42-24-12-10 18-12-46z" fill="#10C5CF" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="45" cy="45" r="43" fill="#fff"/><circle cx="45" cy="45" r="40" fill="#05969A"/><circle cx="45" cy="45" r="33" fill="#fff"/><circle cx="45" cy="45" r="29" fill="#10C5CF"/><text x="45" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">MINUTO DA</text><text x="45" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">QUALIDADE</text></svg>';
+const MQ_ONDA = {claro:'<svg class="mqf-onda" viewBox="0 0 800 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C120 -2 270 8 410 38S690 78 800 26V84H0z" fill="#02A39D"/><path d="M0 60C140 30 300 40 440 60S690 86 800 54V84H0z" fill="#05969A"/></svg>', verde:'<svg class="mqf-onda" viewBox="0 0 800 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C120 -2 270 8 410 38S690 78 800 26V84H0z" fill="#05969A"/><path d="M0 60C140 30 300 40 440 60S690 86 800 54V84H0z" fill="#028a85"/></svg>', escuro:''};
 function mqFmt(s){ return escH(s).replace(/\*\*([^*]+?)\*\*/g, '<b class="mqf-d">$1</b>'); }
 /* Folha do Minuto da Qualidade (mesmo desenho no pop-up e na impressão A4). */
 function mqFolha(m, o){
@@ -12156,21 +12171,22 @@ function mqFolha(m, o){
   const texto = String(m.texto || '').trim(), refl = String(m.refletir || '').trim(), itens = (m.itens || []).filter(Boolean);
   const li = itens.map((x, i)=> `<li><span class="${tipo === 'marcadores' ? 'mk' : 'n'}">${tipo === 'numeros' ? i + 1 : tipo === 'inicial' ? escH(String(x).replace(/\*\*/g, '').trim().charAt(0).toUpperCase()) : '»'}</span><span>${mqFmt(x)}</span></li>`).join('');
   const logo = typeof LOGO_UNIVALE_URI !== 'undefined' ? `<img class="mqf-logo" alt="Univale" src="${LOGO_UNIVALE_URI}">` : '';
-  return `<div class="mqf t-${tema}"><div class="mqf-in">
-    <div class="mqf-cab"><div><h2 class="mqf-tit"${o.idTitulo ? ' id="mqPopTitulo"' : ''}>${mqFmt(m.titulo)}</h2>${m.edicao ? `<div class="mqf-ed">${escH(m.edicao)}</div>` : ''}</div><div class="mqf-fita">${MQ_FITA}</div></div>
+  const curvas = '<svg class="mqf-curvas" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 100C50 88 104 38 134 -10"/><path d="M-10 64C30 54 72 22 94 -10"/><path d="M810 22C770 24 728 -2 698 -12"/><path d="M810 56C760 58 708 22 676 -12"/></svg>';
+  return `<div class="mqf t-${tema}"><div class="mqf-card">${curvas}<div class="mqf-in">
+    <div class="mqf-cab"><h2 class="mqf-tit"${o.idTitulo ? ' id="mqPopTitulo"' : ''}>${mqFmt(m.titulo)}</h2>${m.edicao ? `<div class="mqf-ed">${escH(m.edicao)}</div>` : ''}</div>
     ${m.imagem ? `<img class="mqf-img" id="mqImg" alt=""${o.imgInline ? ` src="${escH(m.imagem)}"` : ''}>` : ''}
     ${texto ? `<div class="mqf-caixa">${mqFmt(texto)}</div>` : ''}
     ${li ? `<ul class="mqf-itens">${li}</ul>` : ''}
     ${o.video ? '<div class="mq-video" id="mqVideo"></div><div class="mq-vdica" id="mqVdica"></div>' : ''}
     ${refl ? `<div class="mqf-refl">${mqFmt(refl)}</div>` : ''}
-  </div><div class="mqf-pe">${MQ_ONDA[tema] || ''}${logo}</div></div>`;
+  </div><div class="mqf-pe">${MQ_ONDA[tema] || MQ_ONDA.claro}${logo}<div class="mqf-fita">${MQ_FITA}</div></div></div></div>`;
 }
 async function mqImprimir(id){
   const r = await backendCall('getMinuto', {id});
   if(!r || !r.ok) return showToast((r && r.erro) || 'Não foi possível abrir o minuto.', 'error');
   const m = r.minuto, regras = [];
   for(const s of document.styleSheets){ try{ for(const x of s.cssRules) if(/\.mqf|\.mq-video/.test(x.cssText) && !/@media/.test(x.cssText.slice(0, 8))) regras.push(x.cssText); }catch(e){} }
-  const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Minuto da Qualidade — ${escH(m.titulo)}</title><style>@page{ size:A4; margin:0; } *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; } html,body{ margin:0; background:#fff; font-family:Inter,Arial,Helvetica,sans-serif; } ${regras.join('\n')} .mqf{ width:210mm; min-height:297mm; overflow:visible; } .mqf-in{ padding:16mm 14mm 6mm; gap:9mm; justify-content:space-evenly; } .mqf-tit{ font-size:46px; } .mqf-ed{ font-size:15px; } .mqf-caixa{ font-size:22px; padding:8mm 9mm; border-radius:9mm; } .mqf-itens{ gap:7mm; } .mqf-itens li{ font-size:22px; gap:6mm; } .mqf-itens .n{ width:52px; height:52px; font-size:24px; } .mqf-itens .mk{ font-size:28px; } .mqf-refl{ font-size:24px; padding:7mm 9mm; } .mqf-img{ max-height:110mm; } .mqf-fita{ width:26mm; } .mqf-pe{ height:26mm; } .mq-video, .mq-vdica{ display:none !important; } .mqf-logo{ height:11mm; }</style></head><body>${mqFolha(m, {imgInline: true})}</body></html>`;
+  const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Minuto da Qualidade — ${escH(m.titulo)}</title><style>@page{ size:A4; margin:0; } *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; } html,body{ margin:0; background:#fff; font-family:Inter,Arial,Helvetica,sans-serif; } ${regras.join('\n')} .mqf{ width:210mm; min-height:297mm; overflow:visible; } .mqf-card{ min-height:297mm; } .mqf.t-escuro{ padding:8mm; } .mqf.t-escuro .mqf-card{ min-height:281mm; } .mqf-curvas{ height:44mm; } .mqf-in{ padding:26mm 16mm 6mm; gap:9mm; justify-content:space-evenly; } .mqf-tit{ font-size:46px; } .mqf-ed{ font-size:15px; } .mqf-caixa{ font-size:22px; padding:8mm 9mm; border-radius:9mm; } .mqf-itens{ gap:7mm; } .mqf-itens li{ font-size:22px; gap:6mm; } .mqf-itens .n{ width:52px; height:52px; font-size:24px; } .mqf-itens .mk{ font-size:28px; } .mqf-refl{ font-size:24px; padding:7mm 9mm; } .mqf-img{ max-height:110mm; } .mqf-pe{ height:40mm; } .mqf-fita{ width:30mm; right:9mm; bottom:3mm; } .mqf-logo{ height:12mm; left:11mm; bottom:8mm; } .mq-video, .mq-vdica{ display:none !important; }</style></head><body>${mqFolha(m, {imgInline: true})}</body></html>`;
   imprimirHtml(doc).then(ok=>{ if(!ok) abrirHtmlEmAba(doc); });
 }
 /* Mostra o Minuto da Qualidade. opts.previa: só visualização (não registra nada). */
@@ -12188,19 +12204,24 @@ function mostrarMinuto(m, opts){
   const app = document.getElementById('appRoot'); if(app) app.inert = true;
   if(window.lucide) lucide.createIcons();
   const ok = bd.querySelector('#mqOk'), aviso = bd.querySelector('#mqAviso'), dica = bd.querySelector('#mqVdica');
-  let liberado = false, forma = 'leitura', enviando = false, falta = temLeitura ? mqEspera(m) : 0, vivo = true;
+  let liberado = false, forma = 'leitura', enviando = false, falta = temLeitura ? mqEspera(m) : 0, vivo = true, tempoOk = !temLeitura, fim = true;
+  const folha = bd.querySelector('.mqf');
   const ativo = ()=> vivo && document.body.contains(bd);
-  aviso.innerHTML = opts.previa ? 'Assim o colaborador vê. Nada é registrado na prévia.' : `Para acessar o PPG, conclua este aviso.${opts.restantes ? ` Ainda há mais ${opts.restantes} depois deste.` : ''} <button type="button" id="mqSair">Sair</button>`;
+  aviso.innerHTML = opts.previa ? 'Assim o colaborador vê. Nada é registrado na prévia.' : `<span class="mq-rola" hidden><b>Role a mensagem até o fim.</b> </span>Para acessar o PPG, conclua este aviso.${opts.restantes ? ` Ainda há mais ${opts.restantes} depois deste.` : ''} <button type="button" id="mqSair">Sair</button>`;
   const rotulo = ()=> {
     if(liberado) return forma === 'video' ? 'Vídeo concluído · continuar' : (opts.previa ? 'Fechar prévia' : 'Li e entendi · continuar');
     if(soVideo) return 'Assista ao vídeo até o fim';
+    if(tempoOk && !fim) return 'Role até o fim ↓';
     return `Li e entendi (${falta}s)`;
   };
-  const atualizar = ()=> { ok.disabled = !liberado; ok.textContent = rotulo(); };
+  const medir = ()=> { if(!folha || !document.body.contains(bd)) return; fim = folha.scrollHeight - folha.scrollTop - folha.clientHeight <= 10; aviso.classList.toggle('rolar', !fim && !liberado); const rol = aviso.querySelector('.mq-rola'); if(rol) rol.hidden = fim; if(!liberado && temLeitura && tempoOk && fim) liberar('leitura'); else if(!liberado) atualizar(); };
+  const total0 = Math.max(1, falta);
+  const atualizar = ()=> { ok.disabled = !liberado; ok.textContent = rotulo(); const cont = !liberado && temLeitura && !tempoOk; ok.classList.toggle('mq-cont', cont); if(cont) ok.style.setProperty('--p', Math.round((total0 - falta) * 100 / total0) + '%'); };
   const liberar = f => { if(!ativo()) return; if(f === 'video') forma = 'video'; if(!liberado){ liberado = true; if(f !== 'video') forma = 'leitura'; } atualizar(); if(f === 'video' && dica) dica.innerHTML = '<span class="mq-feito">✓ Vídeo assistido até o fim.</span>'; };
   atualizar();
+  if(folha){ fim = folha.scrollHeight - folha.clientHeight <= 10; folha.addEventListener('scroll', medir); window.addEventListener('resize', medir); setTimeout(()=>{ if(ativo()) medir(); }, 350); }
   if(temLeitura){
-    const t = setInterval(()=>{ if(!ativo()){ clearInterval(t); return; } falta--; if(falta <= 0){ clearInterval(t); liberar('leitura'); } else atualizar(); }, 1000);
+    const t = setInterval(()=>{ if(!ativo()){ clearInterval(t); return; } falta--; if(falta <= 0){ clearInterval(t); tempoOk = true; medir(); } else atualizar(); }, 1000);
   }
   if(v){
     const alvo = bd.querySelector('#mqVideo');
