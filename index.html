@@ -2909,6 +2909,78 @@ tbody tr, .part-row, .menu-item{ transition:background-color .2s var(--ease-suav
 .pop-card{ transition:transform .42s var(--ease-suave), opacity .3s ease !important; }
 ::-webkit-scrollbar-thumb{ transition:background-color .2s; } ::-webkit-scrollbar-thumb:hover{ background-color:rgba(2,163,157,.6); }
 @media (prefers-reduced-motion:reduce){ .section.active > .section-head, .section.active > .panel, .section.active > .two-col > .panel{ animation:none !important; } }
+/* ======================= v17.1 MINUTO DA QUALIDADE ======================= */
+.mq-backdrop{ position:fixed; inset:0; z-index:400; display:flex; align-items:center; justify-content:center; padding:18px; background:linear-gradient(160deg, rgba(0,60,56,.92), rgba(2,40,38,.96)); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:mqIn .3s ease both; overflow-y:auto; }
+.mq-backdrop.mq-claro{ background:rgba(6,30,28,.55); }
+@keyframes mqIn{ from{ opacity:0; } to{ opacity:1; } }
+.mq-card{ background:var(--card); color:var(--ink); border-radius:24px; width:100%; max-width:640px; max-height:calc(100vh - 36px); display:flex; flex-direction:column; box-shadow:0 24px 70px rgba(0,0,0,.4); overflow:hidden; animation:glassPopIn .35s cubic-bezier(.16,1,.3,1) both; }
+.mq-card.mq-larga{ max-width:860px; }
+.mq-topo{ display:flex; align-items:center; gap:14px; padding:20px 24px 14px; background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff; }
+.mq-selo{ width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.mq-selo svg{ width:24px; height:24px; }
+.mq-kicker{ font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; font-weight:700; opacity:.85; }
+.mq-topo h2{ margin:2px 0 0; font-size:20px; line-height:1.25; color:#fff; }
+.mq-corpo{ padding:18px 24px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; }
+.mq-img{ width:100%; max-height:42vh; object-fit:contain; border-radius:14px; background:var(--bg); border:1px solid var(--border); }
+.mq-texto{ white-space:pre-wrap; font-size:15.5px; line-height:1.6; }
+.mq-video{ position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000; }
+.mq-video iframe, .mq-video video, .mq-video > div{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.mq-vdica{ font-size:12.5px; color:var(--ink-soft); }
+.mq-rodape{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 24px 18px; border-top:1px solid var(--border); flex-wrap:wrap; }
+.mq-aviso{ font-size:12.5px; color:var(--ink-soft); flex:1 1 220px; }
+.mq-aviso button{ border:0; background:none; color:var(--primary-dark); font-weight:600; cursor:pointer; text-decoration:underline; padding:0; font-size:inherit; }
+#mqOk{ min-width:230px; }
+.mq-feito{ color:var(--success); font-weight:700; }
+.mq-lista{ display:flex; flex-direction:column; gap:12px; }
+.mq-item{ display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; padding:14px 16px; border:1px solid var(--border); border-radius:14px; background:var(--bg); }
+.mq-item h4{ margin:0 0 4px; font-size:15px; }
+.mq-meta{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:12.5px; color:var(--ink-soft); }
+.mq-st{ display:inline-flex; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700; background:rgba(2,163,157,.14); color:var(--primary-dark); }
+.mq-st.off{ background:rgba(0,0,0,.08); color:var(--ink-soft); } .mq-st.wait{ background:rgba(249,168,37,.2); color:#8a5a00; }
+.mq-acoes{ display:flex; gap:6px; flex-wrap:wrap; }
+.mq-form{ display:grid; gap:14px; }
+.mq-form .dois{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media(max-width:700px){ .mq-form .dois{ grid-template-columns:1fr; } }
+.mq-prev{ max-width:260px; max-height:160px; border-radius:10px; border:1px solid var(--border); display:block; margin-top:6px; }
+.mq-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; padding:16px 24px 0; }
+.mq-kpi{ background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px 14px; } .mq-kpi b{ display:block; font-size:22px; } .mq-kpi span{ font-size:12px; color:var(--ink-soft); }
+.mq-tabs{ display:flex; gap:8px; padding:14px 24px 0; }
+.mq-tab{ border:1.5px solid var(--border); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 14px; font-weight:600; cursor:pointer; font-size:13px; } .mq-tab.on{ background:var(--primary); border-color:var(--primary); color:#fff; }
+.mq-tabela{ width:100%; border-collapse:collapse; font-size:13px; } .mq-tabela th{ text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); padding:6px 8px; position:sticky; top:0; background:var(--card); } .mq-tabela td{ padding:7px 8px; border-top:1px solid var(--border); }
+
+/* --- Minuto da Qualidade: folha no padrão visual da Univale (fita, título em pergunta, destaques em vermelho, ondas) --- */
+.mq-pop{ max-width:700px; background:#fff; }
+.mq-pop .mq-rodape{ background:#fff; border-top:1px solid #dfeceb; }
+.mq-pop .mq-aviso{ color:#587571; }
+.mqf{ position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; background:#fff; color:#0b4f54; }
+.mqf-in{ flex:1 0 auto; display:flex; flex-direction:column; gap:16px; padding:26px 28px 14px; }
+.mqf-cab{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.mqf-tit{ margin:0; font-size:clamp(23px,4.6vw,33px); line-height:1.15; font-weight:800; color:#0b4f54; letter-spacing:-.01em; }
+.mqf-ed{ margin-top:8px; font-size:12.5px; font-weight:700; color:#05969A; letter-spacing:.08em; text-transform:uppercase; }
+.mqf-fita{ flex:0 0 auto; width:72px; } .mqf-fita svg{ width:100%; height:auto; display:block; }
+.mqf-img{ width:100%; max-height:44vh; object-fit:contain; border-radius:16px; background:#eef6f5; }
+.mqf-caixa{ background:#dff0ee; border-radius:22px; padding:18px 22px; font-size:16.5px; line-height:1.6; font-weight:600; white-space:pre-wrap; color:#0b4f54; }
+.mqf-d{ color:#E53935; font-weight:800; }
+.mqf-itens{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.mqf-itens li{ display:flex; align-items:center; gap:14px; font-size:16.5px; line-height:1.4; color:#3d4d4b; }
+.mqf-itens .n{ flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:#4fbcbf; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:17px; }
+.mqf-itens .mk{ flex:0 0 auto; width:26px; text-align:center; color:#E53935; font-weight:800; font-size:20px; }
+.mqf-refl{ background:#02A39D; color:#fff; border-radius:30px; padding:16px 24px; font-size:17px; font-weight:700; text-align:center; white-space:pre-wrap; line-height:1.4; }
+.mqf-refl .mqf-d{ color:#fff; text-decoration:underline; text-decoration-color:#ff6b6b; text-underline-offset:3px; }
+.mqf-pe{ position:relative; flex:0 0 auto; height:84px; margin-top:6px; }
+.mqf-pe svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.mqf-logo{ position:absolute; right:22px; bottom:14px; height:30px; width:auto; background:#fff; border-radius:8px; padding:4px 10px; box-sizing:content-box; }
+.mqf.t-escuro{ background:#232b27; padding:18px; }
+.mqf.t-escuro .mqf-in{ background:#fff; border-radius:22px 22px 0 0; padding:22px 24px 14px; }
+.mqf.t-escuro .mqf-pe{ background:#fff; border-radius:0 0 22px 22px; margin-top:0; }
+.mqf.t-verde{ background:#02A39D; color:#fff; }
+.mqf.t-verde .mqf-tit{ color:#fff; } .mqf.t-verde .mqf-ed{ color:#d9fffb; }
+.mqf.t-verde .mqf-caixa{ background:#fff; }
+.mqf.t-verde .mqf-itens li{ color:#fff; } .mqf.t-verde .mqf-itens .n{ background:#fff; color:#02807a; } .mqf.t-verde .mqf-itens .mk{ color:#fff; }
+.mqf.t-verde .mqf-d{ color:#E53935; } .mqf.t-verde .mqf-itens .mqf-d, .mqf.t-verde .mqf-tit .mqf-d{ color:#fff; text-decoration:underline; text-decoration-color:#ff9c9c; text-underline-offset:3px; }
+.mqf.t-verde .mqf-refl{ background:#fff; color:#0b4f54; } .mqf.t-verde .mqf-refl .mqf-d{ color:#E53935; text-decoration:none; }
+.mq-tema-sw{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+#mqImgRem[hidden], #mqImgPrev[hidden], #mqEditor[hidden]{ display:none !important; }
+@media (prefers-reduced-motion: reduce){ .mq-backdrop, .mq-card{ animation:none; } }
 </style>
 </head>
 <body data-app-url="<?= urlApp ?>" data-campanha="<?= campanhaParam ?>">
@@ -3019,6 +3091,7 @@ tbody tr, .part-row, .menu-item{ transition:background-color .2s var(--ease-suav
  </div>
  <button class="menu-item qualidade-only" data-target="sorteio"><span class="mi-ic t-amber"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="currentColor" fill-opacity=".2"/><circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="mi-tx"><span class="label">Sorteio</span><span class="mi-sub">sorteio e ganhadores</span></span><span class="mi-count t-red" data-cnt="sorteios" hidden></span></button>
  <button class="menu-item qualidade-only" data-target="divulgacao"><span class="mi-ic t-purple"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5v3a1.5 1.5 0 0 0 1.5 1.5H8l6.5 4V5L8 9H5.5A1.5 1.5 0 0 0 4 10.5z" fill="currentColor" fill-opacity=".2"/><path d="M18 9.4a4 4 0 0 1 0 5.2"/><path d="m8 15 1.1 4.2"/></svg></span><span class="mi-tx"><span class="label">Divulgação</span><span class="mi-sub">artes, cartazes e links</span></span></button>
+ <button class="menu-item qualidade-only" data-target="minuto"><span class="mi-ic t-teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="currentColor" fill-opacity=".2"/><path d="M12 9.5V13l2.4 1.6"/><path d="M9.5 3.5h5"/></svg></span><span class="mi-tx"><span class="label">Minuto da Qualidade</span><span class="mi-sub">aviso obrigatório antes do PPG</span></span></button>
  <button class="menu-item qualidade-only" data-target="fale-conosco"><span class="mi-ic t-sky"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v7A2.5 2.5 0 0 1 17 16.5h-5.8L7 20v-3.5A2.5 2.5 0 0 1 4.5 14z" fill="currentColor" fill-opacity=".2"/><path d="M8.5 9h7M8.5 12h4.2"/></svg></span><span class="mi-tx"><span class="label">Mensagens recebidas</span><span class="mi-sub">dúvidas recebidas</span></span><span class="menu-badge mi-count t-sky" id="badgeMsgsQ" hidden></span></button>
  <button class="menu-item qualidade-only" data-target="relatorios"><span class="mi-ic t-green"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7l4.5 4.5v10.5a2 2 0 0 1-2 2h-9.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".2"/><path d="M13.5 3.5V8H18"/><path d="M8.2 17v-2.6M11.5 17v-5M14.8 17v-3.2"/></svg></span><span class="mi-tx"><span class="label">Relatórios</span><span class="mi-sub">números e exportação</span></span></button>
  <!-- ===== Perfil Colaborador ===== -->
@@ -3368,6 +3441,39 @@ tbody tr, .part-row, .menu-item{ transition:background-color .2s var(--ease-suav
 
 
       <!-- ================= DIVULGAÇÃO (Qualidade) ================= -->
+      <!-- ================= MINUTO DA QUALIDADE (Qualidade) ================= -->
+      <section class="section qualidade-only" id="sec-minuto">
+    <div class="section-head"><div><h2>Minuto da Qualidade</h2><p>Aviso obrigatório antes do PPG: o colaborador lê e confirma, ou assiste ao vídeo até o fim, para liberar a rodada. Cada minuto fica ligado a uma rodada.</p></div><button class="btn btn-primary" id="mqNovo" type="button"><i data-lucide="plus"></i> Novo minuto</button></div>
+    <div class="panel" id="mqEditor" hidden>
+      <h3 id="mqEdTitulo">Novo Minuto da Qualidade</h3>
+      <div class="mq-form">
+        <div class="field" id="mqModeloBox"><label for="mqModelo">Começar de um modelo do PDF (opcional)</label><select id="mqModelo"></select></div>
+        <div class="dois">
+          <div class="field"><label for="mqTitulo2">Título</label><input id="mqTitulo2" maxlength="120" placeholder="Ex.: Uso correto do EPI"></div>
+          <div class="field"><label for="mqCamp">Aparece na rodada</label><select id="mqCamp"></select></div>
+        </div>
+        <div class="dois">
+          <div class="field"><label for="mqEdicao">Edição (opcional)</label><input id="mqEdicao" maxlength="40" placeholder="Ex.: Dezembro 2026"></div>
+          <div class="field"><label for="mqTema">Tema visual</label><select id="mqTema"><option value="claro">Claro com ondas (fundo branco)</option><option value="escuro">Escuro com cartão branco</option><option value="verde">Verde Univale</option></select></div>
+        </div>
+        <div class="field"><label for="mqTexto">Texto <span class="hint" id="mqCont">0/3000</span> <button type="button" class="btn btn-outline btn-sm" id="mqDestacar" style="margin-left:auto;">Destacar seleção em vermelho</button></label><textarea id="mqTexto" rows="5" maxlength="3000" placeholder="O que o colaborador precisa ler antes de responder o PPG. Para destacar, selecione a palavra e clique no botão acima (fica **assim**)."></textarea></div>
+        <div class="dois">
+          <div class="field"><label for="mqItens">Lista de pontos (um por linha, opcional)</label><textarea id="mqItens" rows="4" placeholder="Transportar pessoas e movimentar materiais&#10;Atender as partes interessadas&#10;Melhorar os processos"></textarea></div>
+          <div class="field"><label for="mqItensTipo">Estilo da lista</label><select id="mqItensTipo"><option value="numeros">Números (1, 2, 3…)</option><option value="inicial">Letra inicial (T, A, M…)</option><option value="marcadores">Marcadores »</option></select></div>
+        </div>
+        <div class="field"><label for="mqRefletir">Pergunta final para refletir (opcional)</label><textarea id="mqRefletir" rows="2" maxlength="300" placeholder="E você, sabe por que é importante consultar os procedimentos?"></textarea></div>
+        <div class="dois">
+          <div class="field"><label for="mqImgFile">Imagem ou folder (opcional)</label><input type="file" id="mqImgFile" accept="image/png,image/jpeg,image/webp"><img class="mq-prev" id="mqImgPrev" alt="" hidden><button type="button" class="btn btn-outline btn-sm" id="mqImgRem" hidden style="align-self:flex-start;margin-top:6px;">Remover imagem</button></div>
+          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado), Google Drive ou arquivo .mp4.</span></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13.5px;"><input type="checkbox" id="mqAtivo" checked> Ligado (colaboradores veem quando a rodada estiver aberta)</label>
+        <div class="login-error" id="mqErro" style="display:none;"></div>
+        <div class="mq-acoes"><button type="button" class="btn btn-primary" id="mqSalvar"><i data-lucide="save"></i> Salvar</button><button type="button" class="btn btn-outline" id="mqPrevia"><i data-lucide="eye"></i> Ver como o colaborador vê</button><button type="button" class="btn btn-outline" id="mqCancelar">Cancelar</button></div>
+      </div>
+    </div>
+    <div class="panel"><h3>Minutos cadastrados</h3><p class="hint">Os 15 modelos do PDF “Minuto da Qualidade” já vêm prontos: use “Novo minuto” e escolha um modelo, ou cadastre todos de uma vez (ficam desligados até você ligar e escolher a rodada).</p><div class="mq-acoes" style="margin-bottom:12px;"><button type="button" class="btn btn-outline btn-sm" id="mqImportar">Cadastrar os 15 modelos do PDF</button></div><div class="mq-lista" id="mqLista"></div></div>
+  </section>
+
       <section class="section qualidade-only" id="sec-divulgacao">
         <div class="section-head"><div><h2>Divulgação</h2><p>Gere a arte de divulgação da campanha (Feed, Story ou A4, com QR Code) e, depois do sorteio, o cartaz dos ganhadores em tamanho A4.</p></div></div>
 
@@ -7571,7 +7677,7 @@ const titles = {
   inicio:"Início", campanhas:"Rodadas", nova:"Nova Campanha", participantes:"Resultados",
   elegiveis:"Elegíveis", sorteio:"Sorteio", relatorios:"Relatórios", historico:"Histórico",
   banco:"Banco de Perguntas", auditoria:"Auditoria", config:"Configurações", responder:"Questionário",
-  "regras-excecoes":"Regras & Exceções", "divulgacao":"Divulgação", "fale-conosco":"Fale com a Qualidade", "importar-historico":"Importar Histórico",
+  "regras-excecoes":"Regras & Exceções", "divulgacao":"Divulgação", "minuto":"Minuto da Qualidade", "fale-conosco":"Fale com a Qualidade", "importar-historico":"Importar Histórico",
   "campanha-atual":"Campanha Atual", "historico-colab":"Minhas participações", regulamento:"Regulamento"
 };
 
@@ -7673,6 +7779,7 @@ function renderSectionContent(target){
   if(target==="elegiveis") renderEligibleTable();
   if(target==="banco") renderBanco();
   if(target==="divulgacao") renderDivulgacao();
+  if(target==="minuto") renderMinutoQ();
   if(target==="fale-conosco" && currentRole==="qualidade") renderDuvidas();
   if(target==="fale-conosco" && currentRole==="colaborador"){ atualizarGateEmail(); renderMinhasDuvidas(); }
   if(target==="config" && currentRole==="qualidade"){ renderPedidosSenha(); renderRegrasExcecoes(); renderInfoPlanilha(); renderQuadro(); }
@@ -7763,7 +7870,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwBK3wrHvszmGirU52JeDKFYp7ATtj3CBLWmX4dz7ZOGyI-jJjaz2xN8KJpSq51roqy/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
@@ -7899,6 +8006,7 @@ function entrarNoApp(){
   saveState();
   showToast(`Bem-vindo(a), ${currentUser.nome}.`, "success");
   iniciarSincronizacao();
+  _mqChecadoEm = 0; setTimeout(()=>{ try{ verificarMinuto(true); }catch(e){} }, 900);
 }
 
 /* ======================= TROCA DE SENHA (obrigatória no 1º acesso, ou voluntária) ======================= */
@@ -8245,6 +8353,7 @@ function renderSilencioso(){
 setInterval(()=>{ if(_renderPendente && currentUser) renderSilencioso(); }, 2500);
 
 function sairDoApp(msg){
+  try{ mqFechar(); _mqChecadoEm = 0; MINUTOS = []; }catch(e){}
   MEU_AVATAR = undefined; _avSalvo = undefined; clearTimeout(_avTimer); _avTimer = null; setTimeout(()=>{ try{ Sazonal.aplicar(); }catch(e){} }, 120);
   currentUser = null; _ultimaAssinatura = null; quizState = null;
   campaigns = []; participants = []; questionBank = []; wonHistory = []; historicoServidor = []; EMPRESA.colaboradores = [];
@@ -9354,6 +9463,7 @@ async function finalizeQuiz(){
     }
     if(resp.precisaTelefone){ quizState.contato = null; showToast(resp.erro, "warning"); renderQuizContato(); return; }
     if(typeof resp.faltando === 'number'){ quizState.index = resp.faltando; showToast(resp.erro, "warning"); renderQuizStep(); return; }
+    if(resp.minutoPendente){ _mqChecadoEm = 0; verificarMinuto(true); }
     // Qualquer outro erro: mantém as respostas na tela para tentar de novo sem perder nada.
     container.innerHTML = `<div class="duo-done"><span class="mascot-figure mascot-figure-emoji"><i data-lucide="alert-triangle"></i></span><h2>Não foi possível enviar sua resposta</h2><p>${resp.erro || 'Verifique sua internet e tente novamente.'}</p><p class="hint">Suas respostas continuam aqui — é só tentar de novo.</p><button class="btn btn-primary" onclick="finalizeQuiz()" style="margin-top:12px;">Tentar novamente</button></div>`;
     return;
@@ -11045,6 +11155,7 @@ function aplicarSnapshot(resp){
   const trava = document.getElementById('emailBackdrop');
   if(trava && trava.dataset.fixo && MEU_EMAIL.vinculado) trava.remove();   // vinculou em outro aparelho/aba
   setTimeout(verificarEmailObrigatorio, 60);
+  setTimeout(()=>{ try{ verificarMinuto(false); if(currentRole === 'qualidade' && currentSectionId === 'minuto') renderMinutoQ(); }catch(e){} }, 400);
   if(resp.colaboradores){
     EMPRESA.colaboradores = resp.colaboradores.map(c=>({matricula:String(c.matricula), nome:c.nome, setor:c.setor, filial:c.filial, funcao:c.funcao, qualidade:!!c.qualidade, temEmail:!!c.temEmail}));
     _rosterEm = Date.now(); _renderPendente = true;
@@ -11064,7 +11175,7 @@ function aplicarSnapshot(resp){
     data: r.dataFim ? new Date(r.dataFim) : new Date(),
     dataInicio: r.dataInicio ? new Date(r.dataInicio) : null, dataFim: r.dataFim ? new Date(r.dataFim) : null
   }));
-  historicoServidor = resp.historico || []; if(resp.histMeta) histMetaServidor = resp.histMeta; if(resp.regras !== undefined) aplicarRegras(resp.regras);
+  historicoServidor = resp.historico || []; if(resp.histMeta) histMetaServidor = resp.histMeta; if(resp.regras !== undefined) aplicarRegras(resp.regras); if(resp.minutos) MINUTOS = resp.minutos;
   const antigas = construirAntigas(historicoServidor, histMetaServidor);
   campanhasAntigas = antigas.campanhas; participantesAntigos = antigas.participantes;
   const ganhosImportados = historicoServidor
@@ -11985,7 +12096,354 @@ function iniciarFundo(){
 /* ======================= DATAS COMEMORATIVAS: o visual acompanha o calendário ======================= */
 /* ======================= ÍCONE DO SITE: o da aba acompanha a data (no Natal ganha gorro) ======================= */
 const FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14BDB1"/><stop offset="1" stop-color="#00695C"/></linearGradient><radialGradient id="h" cx=".25" cy=".12" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="116" fill="url(#g)"/><rect width="512" height="512" rx="116" fill="url(#h)"/><g transform="translate(78 112) scale(.84) translate(-698 -29)"><path fill="#FFFFFF" fill-rule="evenodd" d="M760.9 54.1C758.5 56.9 754.8 61.5 752.4 64.6C750.0 67.8 749.6 68.2 746.4 73.1C743.2 78.0 738.7 84.9 733.1 94.1C727.6 103.4 717.2 121.1 713.1 128.6C709.0 136.1 709.5 136.2 708.4 139.1C707.2 142.1 706.7 144.0 706.1 146.4C705.5 148.8 705.1 151.2 704.9 153.6C704.6 156.1 704.4 158.2 704.6 161.1C704.8 164.0 705.5 168.3 706.1 170.9C706.7 173.4 706.8 173.7 708.1 176.4C709.5 179.1 712.4 184.2 714.4 187.1C716.4 190.0 718.0 191.7 720.1 193.9C722.2 196.1 721.2 195.6 726.9 200.4C732.6 205.2 744.4 214.9 754.4 222.6C764.4 230.3 773.7 237.3 786.9 246.6C800.1 256.0 820.9 270.2 833.6 278.6C846.3 287.1 858.1 294.0 863.1 297.4C868.1 300.8 863.6 298.9 863.6 298.9C863.6 298.9 861.6 299.4 861.6 299.4C861.6 299.4 862.0 300.0 862.4 300.1C862.7 300.2 863.2 300.3 863.6 300.1C864.1 299.9 863.5 299.0 865.1 298.9C866.7 298.8 870.4 299.0 873.1 299.4C875.9 299.8 879.0 300.3 881.6 301.1C884.2 301.9 886.7 303.0 888.6 304.1C890.6 305.2 892.1 306.8 893.4 307.9C894.6 309.0 895.2 309.5 896.1 310.9C897.0 312.2 898.3 314.6 898.9 315.9C899.4 317.1 899.0 317.7 899.4 318.4C899.7 319.0 896.2 317.3 900.9 319.9C905.6 322.5 920.9 330.5 927.6 333.9C934.3 337.2 934.7 337.4 941.1 339.9C947.5 342.4 958.3 346.4 966.1 348.9C974.0 351.4 981.1 353.3 988.1 354.9C995.2 356.4 1001.8 357.5 1008.4 358.1C1014.9 358.7 1022.9 358.4 1027.4 358.4C1031.8 358.3 1032.1 358.3 1035.1 357.9C1038.2 357.5 1042.0 356.9 1045.6 355.9C1049.3 354.9 1054.1 353.1 1057.1 351.9C1060.1 350.7 1061.3 350.0 1063.6 348.6C1066.0 347.3 1068.2 346.2 1071.1 343.9C1074.1 341.5 1078.5 337.7 1081.4 334.6C1084.3 331.5 1086.2 329.1 1088.6 325.4C1091.0 321.7 1094.1 315.9 1095.9 312.4C1097.7 308.8 1098.0 308.0 1099.4 304.1C1100.7 300.2 1102.8 293.3 1103.9 289.1C1105.0 285.0 1105.2 283.3 1105.9 279.1C1106.5 275.0 1107.5 268.8 1107.9 264.1C1108.3 259.5 1108.4 257.6 1108.4 251.4C1108.4 245.1 1108.3 233.6 1107.9 226.6C1107.5 219.7 1107.2 217.9 1105.9 209.6C1104.5 201.3 1101.6 186.4 1099.6 176.9C1097.6 167.3 1095.5 158.9 1093.9 152.4C1092.2 145.9 1091.3 143.1 1089.6 137.9C1087.9 132.6 1085.2 125.2 1083.6 120.9C1082.0 116.6 1081.9 116.2 1079.9 112.1C1077.9 108.0 1073.7 100.1 1071.6 96.4C1069.6 92.7 1068.5 91.2 1067.6 89.9C1066.7 88.5 1066.7 88.8 1066.1 88.4C1065.6 88.0 1065.0 87.6 1064.4 87.4C1063.8 87.2 1063.3 87.0 1062.4 87.1C1061.4 87.3 1059.7 87.8 1058.6 88.4C1057.6 88.9 1057.5 89.0 1056.1 90.4C1054.8 91.8 1052.6 93.8 1050.6 96.6C1048.6 99.5 1045.9 104.2 1044.1 107.4C1042.4 110.6 1041.8 111.9 1040.1 115.9C1038.5 119.9 1036.0 126.2 1034.4 131.4C1032.8 136.5 1031.4 141.8 1030.4 146.6C1029.3 151.5 1028.5 155.7 1028.1 160.4C1027.7 165.1 1027.7 170.7 1027.9 174.9C1028.0 179.0 1028.7 182.7 1029.1 185.4C1029.6 188.0 1028.8 186.3 1030.6 190.9C1032.4 195.5 1037.3 205.9 1039.9 212.9C1042.5 219.8 1044.5 226.2 1046.1 232.6C1047.8 239.0 1049.1 246.1 1049.9 251.1C1050.7 256.1 1050.8 258.2 1050.9 262.6C1050.9 267.1 1050.6 273.6 1050.1 277.9C1049.6 282.2 1048.9 285.0 1047.9 288.4C1046.9 291.7 1045.5 295.1 1044.1 297.9C1042.8 300.7 1039.6 305.1 1039.6 305.1C1039.6 305.1 1039.5 305.8 1037.9 305.1C1036.2 304.5 1033.1 303.0 1029.9 301.1C1026.7 299.3 1022.1 296.5 1018.6 294.1C1015.1 291.8 1012.8 290.2 1008.9 287.1C1005.0 284.1 999.5 279.7 995.1 275.9C990.7 272.1 987.2 269.0 982.4 264.4C977.5 259.8 972.8 255.3 966.1 248.4C959.5 241.4 951.0 232.4 942.4 222.6C933.8 212.8 924.8 202.4 914.6 189.6C904.4 176.9 890.2 158.2 881.1 146.1C872.0 134.0 867.0 126.7 860.1 116.9C853.3 107.1 845.8 96.0 840.1 87.4C834.5 78.8 829.5 70.7 826.1 65.1C822.8 59.6 821.5 56.8 819.9 54.1C818.2 51.4 817.8 50.9 816.1 48.9C814.4 46.8 811.5 43.6 809.6 41.9C807.8 40.2 806.9 39.6 805.1 38.6C803.4 37.6 801.5 36.5 799.1 35.9C796.8 35.2 793.5 34.8 791.1 34.9C788.8 34.9 786.7 35.6 784.9 36.1C783.0 36.7 782.0 37.1 780.1 38.1C778.2 39.2 775.6 40.7 773.4 42.4C771.1 44.0 768.7 46.2 766.6 48.1C764.5 50.1 763.2 51.4 760.9 54.1Z"/><path fill="#BFF6F1" fill-rule="evenodd" d="M1062.4 87.1C1061.4 87.3 1060.5 87.0 1058.6 88.4C1056.8 89.8 1053.4 93.2 1051.4 95.6C1049.4 98.0 1048.5 99.5 1046.6 102.9C1044.8 106.2 1042.2 111.1 1040.1 115.9C1038.1 120.6 1036.0 126.2 1034.4 131.4C1032.8 136.5 1031.4 141.8 1030.4 146.6C1029.3 151.5 1028.5 155.7 1028.1 160.4C1027.7 165.1 1027.8 171.3 1027.9 174.9C1027.9 178.4 1028.0 179.1 1028.4 181.6C1028.8 184.2 1028.8 185.8 1030.4 190.1C1032.0 194.5 1035.6 201.8 1037.9 207.6C1040.1 213.4 1042.2 219.3 1043.9 224.9C1045.6 230.4 1047.1 236.2 1048.1 240.9C1049.2 245.6 1049.7 248.5 1050.1 253.1C1050.6 257.8 1050.9 264.5 1050.9 268.9C1050.8 273.3 1050.4 276.4 1049.9 279.6C1049.4 282.9 1048.5 286.3 1047.9 288.4C1047.3 290.4 1046.6 290.7 1046.4 291.9C1046.1 293.0 1046.6 294.5 1046.4 295.4C1046.2 296.2 1045.5 296.4 1045.1 297.1C1044.8 297.8 1044.8 299.0 1044.4 299.6C1044.0 300.2 1043.5 299.8 1042.9 300.9C1042.2 301.9 1040.6 305.9 1040.6 305.9C1040.6 305.9 1043.3 307.3 1045.6 308.1C1048.0 308.9 1051.2 310.1 1054.6 310.6C1058.0 311.1 1063.5 311.2 1066.1 311.1C1068.8 311.1 1069.0 310.8 1070.6 310.4C1072.3 309.9 1074.0 309.5 1076.1 308.4C1078.2 307.2 1081.3 305.4 1083.4 303.6C1085.4 301.9 1087.1 299.5 1088.4 297.9C1089.7 296.2 1089.8 296.1 1091.1 293.6C1092.4 291.1 1094.5 287.6 1096.1 282.9C1097.8 278.2 1099.7 271.5 1100.9 265.4C1102.1 259.2 1102.8 253.0 1103.4 245.9C1104.0 238.8 1104.3 229.6 1104.4 222.6C1104.4 215.7 1103.6 204.1 1103.6 204.1C1103.6 204.1 1104.4 203.6 1104.4 203.6C1104.4 203.6 1101.0 184.1 1099.6 176.9C1098.2 169.7 1097.5 166.9 1095.9 160.4C1094.2 153.9 1091.3 143.5 1089.6 137.9C1088.0 132.3 1087.5 131.2 1085.9 126.9C1084.2 122.6 1082.5 117.7 1079.9 112.1C1077.2 106.5 1072.2 97.3 1069.9 93.4C1067.6 89.4 1067.0 89.4 1066.1 88.4C1065.2 87.4 1065.0 87.6 1064.4 87.4C1063.8 87.2 1063.3 87.0 1062.4 87.1Z"/></g></svg>', FAVICON_NATAL_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14BDB1"/><stop offset="1" stop-color="#00695C"/></linearGradient><radialGradient id="h" cx=".25" cy=".12" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="116" fill="url(#g)"/><rect width="512" height="512" rx="116" fill="url(#h)"/><g transform="translate(78 112) scale(.84) translate(-698 -29)"><path fill="#FFFFFF" fill-rule="evenodd" d="M760.9 54.1C758.5 56.9 754.8 61.5 752.4 64.6C750.0 67.8 749.6 68.2 746.4 73.1C743.2 78.0 738.7 84.9 733.1 94.1C727.6 103.4 717.2 121.1 713.1 128.6C709.0 136.1 709.5 136.2 708.4 139.1C707.2 142.1 706.7 144.0 706.1 146.4C705.5 148.8 705.1 151.2 704.9 153.6C704.6 156.1 704.4 158.2 704.6 161.1C704.8 164.0 705.5 168.3 706.1 170.9C706.7 173.4 706.8 173.7 708.1 176.4C709.5 179.1 712.4 184.2 714.4 187.1C716.4 190.0 718.0 191.7 720.1 193.9C722.2 196.1 721.2 195.6 726.9 200.4C732.6 205.2 744.4 214.9 754.4 222.6C764.4 230.3 773.7 237.3 786.9 246.6C800.1 256.0 820.9 270.2 833.6 278.6C846.3 287.1 858.1 294.0 863.1 297.4C868.1 300.8 863.6 298.9 863.6 298.9C863.6 298.9 861.6 299.4 861.6 299.4C861.6 299.4 862.0 300.0 862.4 300.1C862.7 300.2 863.2 300.3 863.6 300.1C864.1 299.9 863.5 299.0 865.1 298.9C866.7 298.8 870.4 299.0 873.1 299.4C875.9 299.8 879.0 300.3 881.6 301.1C884.2 301.9 886.7 303.0 888.6 304.1C890.6 305.2 892.1 306.8 893.4 307.9C894.6 309.0 895.2 309.5 896.1 310.9C897.0 312.2 898.3 314.6 898.9 315.9C899.4 317.1 899.0 317.7 899.4 318.4C899.7 319.0 896.2 317.3 900.9 319.9C905.6 322.5 920.9 330.5 927.6 333.9C934.3 337.2 934.7 337.4 941.1 339.9C947.5 342.4 958.3 346.4 966.1 348.9C974.0 351.4 981.1 353.3 988.1 354.9C995.2 356.4 1001.8 357.5 1008.4 358.1C1014.9 358.7 1022.9 358.4 1027.4 358.4C1031.8 358.3 1032.1 358.3 1035.1 357.9C1038.2 357.5 1042.0 356.9 1045.6 355.9C1049.3 354.9 1054.1 353.1 1057.1 351.9C1060.1 350.7 1061.3 350.0 1063.6 348.6C1066.0 347.3 1068.2 346.2 1071.1 343.9C1074.1 341.5 1078.5 337.7 1081.4 334.6C1084.3 331.5 1086.2 329.1 1088.6 325.4C1091.0 321.7 1094.1 315.9 1095.9 312.4C1097.7 308.8 1098.0 308.0 1099.4 304.1C1100.7 300.2 1102.8 293.3 1103.9 289.1C1105.0 285.0 1105.2 283.3 1105.9 279.1C1106.5 275.0 1107.5 268.8 1107.9 264.1C1108.3 259.5 1108.4 257.6 1108.4 251.4C1108.4 245.1 1108.3 233.6 1107.9 226.6C1107.5 219.7 1107.2 217.9 1105.9 209.6C1104.5 201.3 1101.6 186.4 1099.6 176.9C1097.6 167.3 1095.5 158.9 1093.9 152.4C1092.2 145.9 1091.3 143.1 1089.6 137.9C1087.9 132.6 1085.2 125.2 1083.6 120.9C1082.0 116.6 1081.9 116.2 1079.9 112.1C1077.9 108.0 1073.7 100.1 1071.6 96.4C1069.6 92.7 1068.5 91.2 1067.6 89.9C1066.7 88.5 1066.7 88.8 1066.1 88.4C1065.6 88.0 1065.0 87.6 1064.4 87.4C1063.8 87.2 1063.3 87.0 1062.4 87.1C1061.4 87.3 1059.7 87.8 1058.6 88.4C1057.6 88.9 1057.5 89.0 1056.1 90.4C1054.8 91.8 1052.6 93.8 1050.6 96.6C1048.6 99.5 1045.9 104.2 1044.1 107.4C1042.4 110.6 1041.8 111.9 1040.1 115.9C1038.5 119.9 1036.0 126.2 1034.4 131.4C1032.8 136.5 1031.4 141.8 1030.4 146.6C1029.3 151.5 1028.5 155.7 1028.1 160.4C1027.7 165.1 1027.7 170.7 1027.9 174.9C1028.0 179.0 1028.7 182.7 1029.1 185.4C1029.6 188.0 1028.8 186.3 1030.6 190.9C1032.4 195.5 1037.3 205.9 1039.9 212.9C1042.5 219.8 1044.5 226.2 1046.1 232.6C1047.8 239.0 1049.1 246.1 1049.9 251.1C1050.7 256.1 1050.8 258.2 1050.9 262.6C1050.9 267.1 1050.6 273.6 1050.1 277.9C1049.6 282.2 1048.9 285.0 1047.9 288.4C1046.9 291.7 1045.5 295.1 1044.1 297.9C1042.8 300.7 1039.6 305.1 1039.6 305.1C1039.6 305.1 1039.5 305.8 1037.9 305.1C1036.2 304.5 1033.1 303.0 1029.9 301.1C1026.7 299.3 1022.1 296.5 1018.6 294.1C1015.1 291.8 1012.8 290.2 1008.9 287.1C1005.0 284.1 999.5 279.7 995.1 275.9C990.7 272.1 987.2 269.0 982.4 264.4C977.5 259.8 972.8 255.3 966.1 248.4C959.5 241.4 951.0 232.4 942.4 222.6C933.8 212.8 924.8 202.4 914.6 189.6C904.4 176.9 890.2 158.2 881.1 146.1C872.0 134.0 867.0 126.7 860.1 116.9C853.3 107.1 845.8 96.0 840.1 87.4C834.5 78.8 829.5 70.7 826.1 65.1C822.8 59.6 821.5 56.8 819.9 54.1C818.2 51.4 817.8 50.9 816.1 48.9C814.4 46.8 811.5 43.6 809.6 41.9C807.8 40.2 806.9 39.6 805.1 38.6C803.4 37.6 801.5 36.5 799.1 35.9C796.8 35.2 793.5 34.8 791.1 34.9C788.8 34.9 786.7 35.6 784.9 36.1C783.0 36.7 782.0 37.1 780.1 38.1C778.2 39.2 775.6 40.7 773.4 42.4C771.1 44.0 768.7 46.2 766.6 48.1C764.5 50.1 763.2 51.4 760.9 54.1Z"/><path fill="#BFF6F1" fill-rule="evenodd" d="M1062.4 87.1C1061.4 87.3 1060.5 87.0 1058.6 88.4C1056.8 89.8 1053.4 93.2 1051.4 95.6C1049.4 98.0 1048.5 99.5 1046.6 102.9C1044.8 106.2 1042.2 111.1 1040.1 115.9C1038.1 120.6 1036.0 126.2 1034.4 131.4C1032.8 136.5 1031.4 141.8 1030.4 146.6C1029.3 151.5 1028.5 155.7 1028.1 160.4C1027.7 165.1 1027.8 171.3 1027.9 174.9C1027.9 178.4 1028.0 179.1 1028.4 181.6C1028.8 184.2 1028.8 185.8 1030.4 190.1C1032.0 194.5 1035.6 201.8 1037.9 207.6C1040.1 213.4 1042.2 219.3 1043.9 224.9C1045.6 230.4 1047.1 236.2 1048.1 240.9C1049.2 245.6 1049.7 248.5 1050.1 253.1C1050.6 257.8 1050.9 264.5 1050.9 268.9C1050.8 273.3 1050.4 276.4 1049.9 279.6C1049.4 282.9 1048.5 286.3 1047.9 288.4C1047.3 290.4 1046.6 290.7 1046.4 291.9C1046.1 293.0 1046.6 294.5 1046.4 295.4C1046.2 296.2 1045.5 296.4 1045.1 297.1C1044.8 297.8 1044.8 299.0 1044.4 299.6C1044.0 300.2 1043.5 299.8 1042.9 300.9C1042.2 301.9 1040.6 305.9 1040.6 305.9C1040.6 305.9 1043.3 307.3 1045.6 308.1C1048.0 308.9 1051.2 310.1 1054.6 310.6C1058.0 311.1 1063.5 311.2 1066.1 311.1C1068.8 311.1 1069.0 310.8 1070.6 310.4C1072.3 309.9 1074.0 309.5 1076.1 308.4C1078.2 307.2 1081.3 305.4 1083.4 303.6C1085.4 301.9 1087.1 299.5 1088.4 297.9C1089.7 296.2 1089.8 296.1 1091.1 293.6C1092.4 291.1 1094.5 287.6 1096.1 282.9C1097.8 278.2 1099.7 271.5 1100.9 265.4C1102.1 259.2 1102.8 253.0 1103.4 245.9C1104.0 238.8 1104.3 229.6 1104.4 222.6C1104.4 215.7 1103.6 204.1 1103.6 204.1C1103.6 204.1 1104.4 203.6 1104.4 203.6C1104.4 203.6 1101.0 184.1 1099.6 176.9C1098.2 169.7 1097.5 166.9 1095.9 160.4C1094.2 153.9 1091.3 143.5 1089.6 137.9C1088.0 132.3 1087.5 131.2 1085.9 126.9C1084.2 122.6 1082.5 117.7 1079.9 112.1C1077.2 106.5 1072.2 97.3 1069.9 93.4C1067.6 89.4 1067.0 89.4 1066.1 88.4C1065.2 87.4 1065.0 87.6 1064.4 87.4C1063.8 87.2 1063.3 87.0 1062.4 87.1Z"/></g><circle cx="404" cy="408" r="50" fill="#E2082D" stroke="#fff" stroke-width="12"/><g transform="translate(318 50) rotate(18 70 60) scale(.8)"><path d="M10 112C14 56 52 20 110 26c-26 10-32 36-32 58l44 36z" fill="#B3263E"/><path d="M2 108c20 14 96 18 130 2l8 16c-44 18-110 16-146-2z" fill="#FDFBF6"/><circle cx="112" cy="26" r="19" fill="#FDFBF6"/></g></svg>';
-const VERSAO_APP = '17.0';
+/* ======================= MINUTO DA QUALIDADE: aviso obrigatório antes do PPG ======================= */
+/* Modelos prontos, tirados do PDF "Minuto da Qualidade" (15 páginas): carregam no editor ou entram todos de uma vez, desligados. */
+const MQ_POL = 'Prestar serviços de **transporte** de pessoas e movimentação de materiais, buscando **atender** as demandas das partes interessadas e **melhorar continuamente** os nossos processos.';
+const MQ_O8 = ['Atender bem os clientes', 'Desenvolver pessoal e profissionalmente seus colaboradores', 'Atuar de forma a evitar acidentes e doenças ocupacionais', 'Utilizar corretamente os recursos, evitando desperdícios', 'Proporcionar aos sócios retorno adequado do capital investido', 'Respeitar as leis, os princípios éticos e morais', 'Estabelecer relações confiáveis com os provedores externos', 'Interagir com a comunidade e contribuir com a preservação do meio ambiente'];
+const MQ_O7 = MQ_O8.slice(0, 7);
+const MQ_VAL = 'Somos uma empresa movida por **desafios**, apaixonada pelo que fazemos e focada na **sustentabilidade** do negócio. Cumprimos as responsabilidades legais e os **compromissos** assumidos. Valorizamos as **pessoas**, suas iniciativas e o bom ambiente de trabalho. Atendemos com **qualidade**, **segurança** e buscamos sempre satisfazer nossos **clientes**. Adotamos práticas para a preservação do **meio ambiente**. Assumimos **conduta** cordial e ética como padrão de convivência em sociedade.';
+const MQ_TAM = ['**Transportar** pessoas e movimentar materiais.', '**Atender** as partes interessadas, como: clientes, fornecedores, colaboradores, sociedade e meio ambiente.', '**Melhorar** os nossos processos de forma contínua.'];
+const MQ_IS = 'Todos os setores da Univale Transportes têm suas atividades mapeadas e formalizadas por meio de uma **Instrução de Serviço (IS)**, **Mapa de Processos (MP)** ou **Procedimento de Sistema (PS)**.';
+const MQ_MODELOS = [
+  {nome: '1 · Objetivos da Política foram revisados', tema: 'claro', titulo: 'Você sabia que os objetivos da Política de Gestão da Univale foram revisados?', texto: 'Anteriormente, na Política de Gestão havia 8 objetivos. Na revisão 11 foi retirado o item “Interagir com a comunidade e contribuir com a preservação do meio ambiente.” Apesar da exclusão desse objetivo, a empresa continua adotando práticas para preservação do meio ambiente e mantendo uma conduta cordial e ética como padrão de convivência em sociedade, conforme expresso em nossos **Valores**.', itens: [MQ_O8[0], MQ_O8[1], MQ_O8[2], MQ_O8[3], MQ_O8[4], MQ_O8[6], MQ_O8[5]], itensTipo: 'marcadores', refletir: 'Os objetivos para pleno atendimento da Política de Gestão são estes sete.'},
+  {nome: '2 · Política de Gestão — vamos simplificar (T-A-M)', tema: 'escuro', titulo: 'Você conhece a Política de Gestão da Univale?', texto: MQ_POL, itens: MQ_TAM, itensTipo: 'inicial', refletir: 'Vamos simplificar?'},
+  {nome: '3 · Visão, missão e valores (esquema)', tema: 'claro', titulo: 'Você conhece a visão, missão e valores da Univale?', texto: '**Valores** — é o que a empresa preza durante a execução de suas atividades. ' + MQ_VAL, itens: ['**Visão** — onde a empresa deseja chegar no futuro: ser reconhecida e admirada pela excelência operacional.', '**Missão** — expressa o propósito da empresa: atender às necessidades de transporte de pessoas e oferecer soluções em movimentação de materiais e logística.'], itensTipo: 'marcadores', refletir: ''},
+  {nome: '4 · Como você tem contribuído? (8 objetivos)', tema: 'claro', titulo: 'Como você tem contribuído com a Política de Gestão da Qualidade?', texto: '', itens: MQ_O8, itensTipo: 'numeros', refletir: 'Entre os oito itens acima, escolha no mínimo dois e reflita o que você tem feito para alcançar esse objetivo.'},
+  {nome: '5 · Política de Gestão e o procedimento documentado', tema: 'claro', titulo: 'Você conhece a Política de Gestão da Univale? E o seu procedimento documentado, onde fica?', texto: MQ_POL, itens: ['Todos os setores da Univale Transportes têm suas atividades mapeadas e formalizadas por meio de uma **Instrução de Serviço (IS)**, **Mapa de Processos (MP)** ou **Procedimento de Sistema (PS)**.', 'Para os setores administrativos, essa documentação está disponível no software **FLUIG**, na pasta “Documentos > Qualidade”.', 'Já para as equipes operacionais, de limpeza e manutenção, os documentos estão **impressos** e disponíveis nos respectivos locais de trabalho.'], itensTipo: 'marcadores', refletir: 'E o seu procedimento documentado, onde fica?'},
+  {nome: '6 · Política de Gestão — como iremos contribuir?', tema: 'claro', titulo: 'Você sabe a Política de Gestão da Univale?', texto: MQ_POL + '\n\nEm nosso dia a dia devemos executar as atividades buscando atender um dos 8 objetivos descritos abaixo.', itens: MQ_O8, itensTipo: 'numeros', refletir: 'Como iremos contribuir com a Política?'},
+  {nome: '7 · Visão, missão e valores (resumo)', tema: 'verde', titulo: 'Você conhece a visão, missão e valores da Univale?', texto: '**Valores** — ' + MQ_VAL, itens: ['**Visão:** ser reconhecida e admirada pela excelência operacional.', '**Missão:** atender às necessidades de transporte de pessoas e oferecer soluções em movimentação de materiais e logística.'], itensTipo: 'marcadores', refletir: ''},
+  {nome: '8 · Política de Gestão — Janeiro 2025', tema: 'claro', edicao: 'Janeiro 2025', titulo: 'Você conhece a Política de Gestão da Univale?', texto: '“' + MQ_POL + '”\n\nA Política de Gestão da Univale reflete o compromisso da empresa em proporcionar serviços de transporte de pessoas e movimentação de materiais de maneira **eficiente**, **segura** e com **qualidade**. Para alcançar esse objetivo, a Univale se dedica a compreender as necessidades de seus clientes, colaboradores, fornecedores e demais partes interessadas. Além disso, a empresa está constantemente empenhada em aprimorar seus processos, visando a **melhoria contínua**, a qual é essencial para garantir que suas operações evoluam constantemente, assegurando a excelência na entrega dos serviços.', itens: [], itensTipo: 'numeros', refletir: 'E como podemos entender melhor essa Política? Agora que você compreendeu a Política de Gestão, leia os 7 objetivos e reflita como você pode contribuir na prática.'},
+  {nome: '9 · Visão, missão e valores — “Se importa, a gente transporta”', tema: 'escuro', titulo: 'Você conhece a visão, missão e valores da Univale?', texto: '**Valores** — ' + MQ_VAL, itens: ['**Visão:** ser relevante na cadeia logística de nossos clientes.', '**Missão:** se importa, a gente transporta.'], itensTipo: 'marcadores', refletir: ''},
+  {nome: '10 · Política de Gestão — onde está disponível?', tema: 'claro', titulo: 'Você conhece a Política de Gestão da Univale?', texto: MQ_POL, itens: MQ_TAM, itensTipo: 'inicial', refletir: 'Agora é com você: onde está disponível a Política de Gestão e os Objetivos da Qualidade?'},
+  {nome: '11 · Como você tem contribuído? (7 objetivos)', tema: 'verde', titulo: 'Como você tem contribuído com a Política de Gestão da Qualidade?', texto: '', itens: MQ_O7, itensTipo: 'numeros', refletir: 'Entre os sete itens acima, escolha no mínimo dois e reflita o que você tem feito para alcançar esse objetivo.'},
+  {nome: '12 · Você conhece os 7 objetivos? (A-D-A-U-P-R-E)', tema: 'claro', titulo: 'Você conhece os **7 objetivos** da Política de Gestão?', texto: '', itens: [MQ_O8[0], MQ_O8[1], MQ_O8[2], MQ_O8[3], MQ_O8[4], MQ_O8[5], MQ_O8[6]], itensTipo: 'inicial', refletir: 'E você, como consegue contribuir com a Política?'},
+  {nome: '13 · Procedimentos — o que são e onde ficam', tema: 'claro', titulo: 'Você sabe o que são os procedimentos?', texto: 'Os procedimentos são o seu **guia** no dia a dia de trabalho. Eles ajudam a executar as atividades de forma padronizada e segura, mostrando o passo a passo e a maneira correta de realizar cada tarefa com mais qualidade, eficiência e segurança.', itens: ['**E o seu procedimento documentado, onde fica?** ' + 'Todos os setores têm suas atividades mapeadas por IS, MP ou PS.', 'Setores administrativos: software **FLUIG**, pasta “Documentos > Qualidade”.', 'Equipes operacionais, de limpeza e manutenção: documentos **impressos** nos respectivos locais de trabalho.'], itensTipo: 'marcadores', refletir: 'E você, sabe por que é importante consultar os procedimentos?'},
+  {nome: '14 · Procedimentos — administrativos e operacionais', tema: 'verde', titulo: 'Você sabe o que são os procedimentos?', texto: 'Os procedimentos são o seu **guia no dia a dia de trabalho**. Eles ajudam a executar as atividades com mais **qualidade**, **segurança** e **padronização**.\n\n' + MQ_IS, itens: ['**Administrativos:** sistema **FLUIG**, localizado em “Documentos > Qualidade”.', '**Operacionais** (equipe de motoristas, limpeza e manutenção): **impressos** e disponíveis nos respectivos locais de trabalho.'], itensTipo: 'marcadores', refletir: 'E você, sabe por que é importante consultar os procedimentos?'},
+  {nome: '15 · O que é a Política de Gestão? (na prática)', tema: 'claro', titulo: 'O que é a Política de Gestão?', texto: 'A Política representa nosso compromisso com a **qualidade** dos serviços e a **melhoria contínua** dos processos. Ela orienta nossas decisões e atitudes para atender às necessidades de clientes, colaboradores, fornecedores, sócios e demais partes interessadas.\n\n“' + MQ_POL + '”', itens: MQ_O7.map(x=> '**' + x.split(' ')[0] + '**' + x.slice(x.split(' ')[0].length)), itensTipo: 'marcadores', refletir: 'Para refletir: a Política de Gestão não está apenas no papel, ela está presente nas escolhas que fazemos todos os dias. E você, o que fez hoje para colocar esse compromisso em prática?'}
+];
+var MINUTOS = [], _mqChecadoEm = 0, _mqCarregando = false, _mqEdImg = null, _mqEdId = "";
+function mqVideo(url){
+  url = String(url || '').trim(); if(!url) return null;
+  let m = /(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(url);
+  if(m) return {tipo:'youtube', id:m[1], url};
+  m = /drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/.exec(url);
+  if(m) return {tipo:'drive', id:m[1], url};
+  if(/^https:\/\/[^\s]+\.(mp4|webm|ogg)(\?[^\s]*)?(#[^\s]*)?$/i.test(url)) return {tipo:'arquivo', url};
+  return null;
+}
+function mqEspera(m){ const n = String(m.texto || '').length + (m.itens || []).join(' ').length + String(m.refletir || '').length; return Math.max(6, Math.min(25, Math.round(4 + n / 25))); }
+function mqFechar(){
+  const bd = document.getElementById('mqBackdrop'); if(bd) bd.remove();
+  const app = document.getElementById('appRoot'); if(app) app.inert = false;
+}
+var _mqYT = null;
+function mqCarregarYT(){
+  return new Promise(res=>{
+    if(window.YT && window.YT.Player) return res(true);
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){ try{ if(prev) prev(); }catch(e){} res(true); };
+    if(!document.getElementById('ytApiMq')){ const s = document.createElement('script'); s.id = 'ytApiMq'; s.src = 'https://www.youtube.com/iframe_api'; s.onerror = ()=> res(false); document.head.appendChild(s); }
+    setTimeout(()=> res(!!(window.YT && window.YT.Player)), 8000);
+  });
+}
+const MQ_FITA = '<svg viewBox="0 0 90 122" aria-hidden="true"><path d="M24 72 8 114l24-12 10 18 12-46z" fill="#05969A"/><path d="M66 72l16 42-24-12-10 18-12-46z" fill="#10C5CF"/><circle cx="45" cy="45" r="42" fill="#05969A"/><circle cx="45" cy="45" r="35" fill="#fff"/><circle cx="45" cy="45" r="31" fill="#10C5CF"/><text x="45" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">MINUTO DA</text><text x="45" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">QUALIDADE</text></svg>';
+const MQ_ONDA = {claro:'<svg viewBox="0 0 800 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C120 -2 270 8 410 38S690 78 800 26V84H0z" fill="#02A39D"/><path d="M0 60C140 30 300 40 440 60S690 86 800 54V84H0z" fill="#05969A"/></svg>', verde:'<svg viewBox="0 0 800 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C120 -2 270 8 410 38S690 78 800 26V84H0z" fill="#05969A"/><path d="M0 60C140 30 300 40 440 60S690 86 800 54V84H0z" fill="#028a85"/></svg>', escuro:''};
+function mqFmt(s){ return escH(s).replace(/\*\*([^*]+?)\*\*/g, '<b class="mqf-d">$1</b>'); }
+/* Folha do Minuto da Qualidade (mesmo desenho no pop-up e na impressão A4). */
+function mqFolha(m, o){
+  o = o || {};
+  const tema = ['claro','escuro','verde'].indexOf(m.tema) !== -1 ? m.tema : 'claro', tipo = m.itensTipo || 'numeros';
+  const texto = String(m.texto || '').trim(), refl = String(m.refletir || '').trim(), itens = (m.itens || []).filter(Boolean);
+  const li = itens.map((x, i)=> `<li><span class="${tipo === 'marcadores' ? 'mk' : 'n'}">${tipo === 'numeros' ? i + 1 : tipo === 'inicial' ? escH(String(x).replace(/\*\*/g, '').trim().charAt(0).toUpperCase()) : '»'}</span><span>${mqFmt(x)}</span></li>`).join('');
+  const logo = typeof LOGO_UNIVALE_URI !== 'undefined' ? `<img class="mqf-logo" alt="Univale" src="${LOGO_UNIVALE_URI}">` : '';
+  return `<div class="mqf t-${tema}"><div class="mqf-in">
+    <div class="mqf-cab"><div><h2 class="mqf-tit"${o.idTitulo ? ' id="mqPopTitulo"' : ''}>${mqFmt(m.titulo)}</h2>${m.edicao ? `<div class="mqf-ed">${escH(m.edicao)}</div>` : ''}</div><div class="mqf-fita">${MQ_FITA}</div></div>
+    ${m.imagem ? `<img class="mqf-img" id="mqImg" alt=""${o.imgInline ? ` src="${escH(m.imagem)}"` : ''}>` : ''}
+    ${texto ? `<div class="mqf-caixa">${mqFmt(texto)}</div>` : ''}
+    ${li ? `<ul class="mqf-itens">${li}</ul>` : ''}
+    ${o.video ? '<div class="mq-video" id="mqVideo"></div><div class="mq-vdica" id="mqVdica"></div>' : ''}
+    ${refl ? `<div class="mqf-refl">${mqFmt(refl)}</div>` : ''}
+  </div><div class="mqf-pe">${MQ_ONDA[tema] || ''}${logo}</div></div>`;
+}
+async function mqImprimir(id){
+  const r = await backendCall('getMinuto', {id});
+  if(!r || !r.ok) return showToast((r && r.erro) || 'Não foi possível abrir o minuto.', 'error');
+  const m = r.minuto, regras = [];
+  for(const s of document.styleSheets){ try{ for(const x of s.cssRules) if(/\.mqf|\.mq-video/.test(x.cssText) && !/@media/.test(x.cssText.slice(0, 8))) regras.push(x.cssText); }catch(e){} }
+  const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Minuto da Qualidade — ${escH(m.titulo)}</title><style>@page{ size:A4; margin:0; } *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; } html,body{ margin:0; background:#fff; font-family:Inter,Arial,Helvetica,sans-serif; } ${regras.join('\n')} .mqf{ width:210mm; min-height:297mm; overflow:visible; } .mqf-in{ padding:16mm 14mm 6mm; gap:9mm; justify-content:space-evenly; } .mqf-tit{ font-size:46px; } .mqf-ed{ font-size:15px; } .mqf-caixa{ font-size:22px; padding:8mm 9mm; border-radius:9mm; } .mqf-itens{ gap:7mm; } .mqf-itens li{ font-size:22px; gap:6mm; } .mqf-itens .n{ width:52px; height:52px; font-size:24px; } .mqf-itens .mk{ font-size:28px; } .mqf-refl{ font-size:24px; padding:7mm 9mm; } .mqf-img{ max-height:110mm; } .mqf-fita{ width:26mm; } .mqf-pe{ height:26mm; } .mq-video, .mq-vdica{ display:none !important; } .mqf-logo{ height:11mm; }</style></head><body>${mqFolha(m, {imgInline: true})}</body></html>`;
+  imprimirHtml(doc).then(ok=>{ if(!ok) abrirHtmlEmAba(doc); });
+}
+/* Mostra o Minuto da Qualidade. opts.previa: só visualização (não registra nada). */
+function mostrarMinuto(m, opts){
+  opts = opts || {};
+  mqFechar();
+  const v = mqVideo(m.video), texto = String(m.texto || '').trim(), temLeitura = !!(texto || m.imagem || (m.itens || []).length || String(m.refletir || '').trim()), soVideo = !!v && !temLeitura;
+  const bd = document.createElement('div');
+  bd.id = 'mqBackdrop'; bd.className = 'mq-backdrop' + (opts.previa ? ' mq-claro' : ''); bd.dataset.fixo = '1';
+  bd.innerHTML = `<div class="mq-card mq-pop" role="dialog" aria-modal="true" aria-labelledby="mqPopTitulo">${mqFolha(m, {video: !!v, idTitulo: true})}
+    <div class="mq-rodape"><div class="mq-aviso" id="mqAviso"></div><button type="button" class="btn btn-primary" id="mqOk" disabled></button></div>
+  </div>`;
+  document.body.appendChild(bd);
+  const img = bd.querySelector('#mqImg'); if(img) img.src = m.imagem;
+  const app = document.getElementById('appRoot'); if(app) app.inert = true;
+  if(window.lucide) lucide.createIcons();
+  const ok = bd.querySelector('#mqOk'), aviso = bd.querySelector('#mqAviso'), dica = bd.querySelector('#mqVdica');
+  let liberado = false, forma = 'leitura', enviando = false, falta = temLeitura ? mqEspera(m) : 0, vivo = true;
+  const ativo = ()=> vivo && document.body.contains(bd);
+  aviso.innerHTML = opts.previa ? 'Assim o colaborador vê. Nada é registrado na prévia.' : `Para acessar o PPG, conclua este aviso.${opts.restantes ? ` Ainda há mais ${opts.restantes} depois deste.` : ''} <button type="button" id="mqSair">Sair</button>`;
+  const rotulo = ()=> {
+    if(liberado) return forma === 'video' ? 'Vídeo concluído · continuar' : (opts.previa ? 'Fechar prévia' : 'Li e entendi · continuar');
+    if(soVideo) return 'Assista ao vídeo até o fim';
+    return `Li e entendi (${falta}s)`;
+  };
+  const atualizar = ()=> { ok.disabled = !liberado; ok.textContent = rotulo(); };
+  const liberar = f => { if(!ativo()) return; if(f === 'video') forma = 'video'; if(!liberado){ liberado = true; if(f !== 'video') forma = 'leitura'; } atualizar(); if(f === 'video' && dica) dica.innerHTML = '<span class="mq-feito">✓ Vídeo assistido até o fim.</span>'; };
+  atualizar();
+  if(temLeitura){
+    const t = setInterval(()=>{ if(!ativo()){ clearInterval(t); return; } falta--; if(falta <= 0){ clearInterval(t); liberar('leitura'); } else atualizar(); }, 1000);
+  }
+  if(v){
+    const alvo = bd.querySelector('#mqVideo');
+    const naoVerificavel = (seg)=> {
+      if(dica) dica.textContent = 'Depois de assistir, o botão é liberado.';
+      if(soVideo){ let s = seg; falta = s; ok.textContent = `Assista ao vídeo (${s}s)`; const t2 = setInterval(()=>{ if(!ativo()){ clearInterval(t2); return; } s--; if(s <= 0){ clearInterval(t2); liberar('leitura'); } else ok.textContent = `Assista ao vídeo (${s}s)`; }, 1000); }
+    };
+    if(v.tipo === 'drive'){
+      alvo.innerHTML = `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(v.id)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`; naoVerificavel(30);
+    } else if(v.tipo === 'arquivo'){
+      const el = document.createElement('video'); el.controls = true; el.playsInline = true; el.preload = 'metadata'; el.src = v.url; alvo.appendChild(el);
+      let max = 0; el.addEventListener('timeupdate', ()=>{ if(!el.seeking && el.currentTime > max) max = el.currentTime; });
+      el.addEventListener('seeking', ()=>{ if(el.currentTime > max + 1) el.currentTime = max; });
+      el.addEventListener('ended', ()=> liberar('video'));
+      el.addEventListener('error', ()=>{ if(dica) dica.textContent = 'Não foi possível carregar o vídeo.'; naoVerificavel(30); });
+      if(dica) dica.textContent = 'O botão libera quando o vídeo terminar.';
+    } else {
+      alvo.innerHTML = '<div id="mqYT"></div>';
+      mqCarregarYT().then(pronto=>{
+        if(!ativo()) return;
+        if(!pronto){ alvo.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; naoVerificavel(30); return; }
+        let max = 0;
+        const p = new YT.Player('mqYT', {videoId: v.id, host: 'https://www.youtube-nocookie.com', playerVars: {rel: 0, modestbranding: 1, playsinline: 1, disablekb: 1}, events: {
+          onStateChange: e=>{ if(e.data === 0) liberar('video'); },
+          onError: ()=>{ if(dica) dica.textContent = 'Não foi possível carregar o vídeo.'; naoVerificavel(30); }
+        }});
+        _mqYT = p;
+        const t = setInterval(()=>{ if(!ativo()){ clearInterval(t); return; } try{ const c = p.getCurrentTime(); if(typeof c === 'number'){ if(c > max + 2.5) p.seekTo(max, true); else if(c > max) max = c; } }catch(e){} }, 700);
+        if(dica) dica.textContent = 'O botão libera quando o vídeo terminar. Não dá para pular para o final.';
+      });
+    }
+  }
+  const sair = bd.querySelector('#mqSair'); if(sair) sair.addEventListener('click', ()=>{ vivo = false; mqFechar(); sairDoApp(); });
+  ok.addEventListener('click', async ()=>{
+    if(!liberado || enviando) return;
+    if(opts.previa){ vivo = false; mqFechar(); return; }
+    enviando = true; ok.disabled = true; ok.textContent = 'Registrando...';
+    let r = await backendCall('confirmarMinuto', {id: m.id, forma});
+    enviando = false;
+    if(!r || !r.ok){ showToast((r && r.erro) || 'Não foi possível registrar agora. Tente de novo.', 'error'); atualizar(); return; }
+    vivo = false; mqFechar();
+    showToast('Obrigado! Minuto da Qualidade concluído.', 'success');
+    _mqChecadoEm = 0; setTimeout(()=> verificarMinuto(true), 300);
+  });
+  setTimeout(()=>{ try{ ok.focus(); }catch(e){} }, 50);
+}
+async function verificarMinuto(forcar){
+  if(!currentUser || !currentUser.token || currentRole !== 'colaborador') return;
+  const app = document.getElementById('appRoot'); if(!app || app.style.display === 'none') return;
+  if(_mqCarregando || document.getElementById('mqBackdrop') || document.getElementById('trocaSenhaBackdrop')) return;
+  if(!forcar && Date.now() - _mqChecadoEm < 60000) return;
+  _mqCarregando = true;
+  try{
+    const r = await backendCall('minutoPendente', {});
+    _mqChecadoEm = Date.now();
+    if(r && r.ok && r.minuto && currentRole === 'colaborador') mostrarMinuto(r.minuto, {restantes: r.restantes || 0});
+  }catch(e){ console.warn('Minuto da Qualidade:', e); }
+  finally{ _mqCarregando = false; }
+}
+
+/* ---- Qualidade: cadastro, lista e relatório ---- */
+function mqStatus(m){
+  if(!m.ativo) return {t:'Desligado', c:'off'};
+  if(!m.campanhaId) return {t:'No ar · aviso avulso', c:''};
+  const c = campaigns.find(x=> String(x.id) === String(m.campanhaId));
+  if(!c) return {t:'Rodada removida', c:'off'};
+  const s = calcularStatusPorData(c);
+  return s === 'andamento' ? {t:'No ar', c:''} : s === 'programada' ? {t:'Aguardando a rodada abrir', c:'wait'} : {t:'Rodada encerrada', c:'off'};
+}
+function renderMinutoQ(){
+  const box = document.getElementById('mqLista'); if(!box) return;
+  if(!MINUTOS.length){ box.innerHTML = '<div class="hint">Nenhum Minuto da Qualidade ainda. Clique em “Novo minuto” para criar o primeiro.</div>'; return; }
+  const ord = [...MINUTOS].sort((a,b)=> String(b.atualizadoEm).localeCompare(String(a.atualizadoEm)));
+  box.innerHTML = ord.map(m=>{
+    const st = mqStatus(m), c = campaigns.find(x=> String(x.id) === String(m.campanhaId));
+    const cont = [m.texto ? 'texto' : '', (m.itens || []).length ? 'lista' : '', m.refletir ? 'pergunta final' : '', m.temImagem ? 'imagem' : '', m.video ? 'vídeo' : ''].filter(Boolean).join(' · ');
+    return `<div class="mq-item" data-id="${escH(m.id)}"><div><h4>${escH(m.titulo)}</h4><div class="mq-meta"><span class="mq-st ${st.c}">${st.t}</span><span>${m.edicao ? escH(m.edicao) + ' · ' : ''}${{claro:'tema claro', escuro:'tema escuro', verde:'tema verde'}[m.tema] || ''}</span><span>${m.campanhaId ? 'Rodada: ' + escH(c ? c.nome : 'removida') : 'Sem rodada'}</span><span>${cont}</span><span><b>${m.confirmados || 0}</b> concluíram</span></div></div>
+      <div class="mq-acoes"><button class="btn btn-outline btn-sm" data-mq="rel">Relatório</button><button class="btn btn-outline btn-sm" data-mq="ver">Prévia</button><button class="btn btn-outline btn-sm" data-mq="imp">Imprimir A4</button><button class="btn btn-outline btn-sm" data-mq="ed">Editar</button><button class="btn btn-outline btn-sm" data-mq="lig">${m.ativo ? 'Desligar' : 'Ligar'}</button><button class="btn btn-outline btn-sm" data-mq="del">Excluir</button></div></div>`;
+  }).join('');
+}
+function mqEditorFechar(){ const ed = document.getElementById('mqEditor'); if(ed) ed.hidden = true; _mqEdId = ''; _mqEdImg = null; }
+function mqErro(t){ const e = document.getElementById('mqErro'); if(!e) return; e.textContent = t || ''; e.style.display = t ? 'block' : 'none'; }
+function mqVideoMsg(){
+  const i = document.getElementById('mqVideoIn'), msg = document.getElementById('mqVideoMsg'); if(!i || !msg) return true;
+  const u = i.value.trim(); if(!u){ msg.textContent = 'YouTube (de preferência não listado), Google Drive ou arquivo .mp4.'; return true; }
+  const v = mqVideo(u);
+  if(!/^https:\/\//i.test(u)){ msg.textContent = 'O link precisa começar com https://'; return false; }
+  if(!v){ msg.textContent = 'Link não reconhecido. Use YouTube, Google Drive ou um arquivo .mp4/.webm.'; return false; }
+  msg.textContent = v.tipo === 'youtube' ? '✓ YouTube: o botão só libera quando o vídeo termina (ou depois da leitura).' : v.tipo === 'drive' ? '✓ Google Drive: não dá para confirmar que terminou; o botão libera após 30 s (ou depois da leitura). Prefira YouTube.' : '✓ Arquivo de vídeo: o botão libera quando terminar.';
+  return true;
+}
+function mqImgMostrar(){
+  const img = document.getElementById('mqImgPrev'), rem = document.getElementById('mqImgRem'), tem = !!(_mqEdImg && _mqEdImg.data);
+  if(img){ img.hidden = !tem; if(tem) img.src = _mqEdImg.data; } if(rem) rem.hidden = !tem;
+}
+function mqImagemParaDataUrl(file){
+  return new Promise((res, rej)=>{
+    if(!/^image\/(png|jpeg|webp)$/.test(file.type)) return rej(new Error('Use uma imagem PNG, JPG ou WEBP.'));
+    const rd = new FileReader();
+    rd.onerror = ()=> rej(new Error('Não consegui ler a imagem.'));
+    rd.onload = ()=>{
+      const im = new Image();
+      im.onerror = ()=> rej(new Error('Esta imagem não pôde ser aberta.'));
+      im.onload = ()=>{
+        let larg = Math.min(1000, im.width), q = 0.82;
+        for(let tent = 0; tent < 12; tent++){
+          const k = larg / im.width, c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+          const d = c.toDataURL('image/jpeg', q);
+          if(d.length <= 215000) return res(d);
+          if(q > 0.5) q -= 0.1; else { larg = Math.round(larg * 0.8); q = 0.7; }
+        }
+        rej(new Error('A imagem ficou grande demais. Use uma imagem menor.'));
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+async function mqEditorAbrir(id){
+  const ed = document.getElementById('mqEditor'); if(!ed) return;
+  const m = id ? MINUTOS.find(x=> x.id === id) : null; _mqEdId = m ? m.id : ''; _mqEdImg = null; mqErro('');
+  document.getElementById('mqEdTitulo').textContent = m ? 'Editar Minuto da Qualidade' : 'Novo Minuto da Qualidade';
+  document.getElementById('mqTitulo2').value = m ? m.titulo : '';
+  document.getElementById('mqTexto').value = m ? m.texto : '';
+  document.getElementById('mqVideoIn').value = m ? m.video : '';
+  document.getElementById('mqEdicao').value = m ? (m.edicao || '') : (()=>{ const d = new Date(); const s = d.toLocaleDateString('pt-BR', {month:'long', year:'numeric'}); return s.charAt(0).toUpperCase() + s.slice(1); })();
+  document.getElementById('mqTema').value = m ? (m.tema || 'claro') : 'claro';
+  document.getElementById('mqItens').value = m ? (m.itens || []).join('\n') : '';
+  document.getElementById('mqItensTipo').value = m ? (m.itensTipo || 'numeros') : 'numeros';
+  document.getElementById('mqRefletir').value = m ? (m.refletir || '') : '';
+  document.getElementById('mqAtivo').checked = m ? !!m.ativo : true;
+  document.getElementById('mqImgFile').value = '';
+  const sm = document.getElementById('mqModelo'); sm.innerHTML = '<option value="">— Começar do zero —</option>' + MQ_MODELOS.map((x, i)=> `<option value="${i}">${escH(x.nome)}</option>`).join(''); document.getElementById('mqModeloBox').hidden = !!m;
+  const recentes = listaRecente(campaigns);
+  document.getElementById('mqCamp').innerHTML = '<option value="">Aviso avulso (sem rodada · aparece para todos até ser desligado)</option>' + recentes.map(c=> `<option value="${escH(c.id)}">${escH(c.nome)} — ${calcularStatusPorData(c)}</option>`).join('');
+  document.getElementById('mqCamp').value = m ? (m.campanhaId || '') : (recentes[0] ? recentes[0].id : '');
+  document.getElementById('mqCont').textContent = document.getElementById('mqTexto').value.length + '/3000';
+  mqVideoMsg(); mqImgMostrar();
+  ed.hidden = false; ed.scrollIntoView({behavior:'smooth', block:'start'});
+  if(m && m.temImagem){ const r = await backendCall('getMinuto', {id: m.id}); if(r && r.ok && _mqEdId === m.id && !_mqEdImg){ _mqEdImg = {data: r.minuto.imagem, mudou: false}; mqImgMostrar(); } }
+}
+function mqRascunho(){
+  return {id: _mqEdId || undefined, titulo: document.getElementById('mqTitulo2').value.trim(), texto: document.getElementById('mqTexto').value.trim(), video: document.getElementById('mqVideoIn').value.trim(), campanhaId: document.getElementById('mqCamp').value, ativo: document.getElementById('mqAtivo').checked,
+    edicao: document.getElementById('mqEdicao').value.trim(), tema: document.getElementById('mqTema').value, itensTipo: document.getElementById('mqItensTipo').value, refletir: document.getElementById('mqRefletir').value.trim(),
+    itens: document.getElementById('mqItens').value.split('\n').map(x=> x.trim()).filter(Boolean)};
+}
+async function mqSalvar(){
+  mqErro('');
+  const d = mqRascunho();
+  if(d.titulo.length < 3) return mqErro('Escreva o título (mínimo 3 letras).');
+  if(!mqVideoMsg()) return mqErro('Confira o link do vídeo.');
+  if(!d.texto && !d.video && !d.itens.length && !d.refletir && !(_mqEdImg && _mqEdImg.data)) return mqErro('Coloque pelo menos um conteúdo: texto, lista, imagem ou vídeo.');
+  if(_mqEdImg && _mqEdImg.mudou) d.imagem = _mqEdImg.data;
+  else if(!_mqEdImg && _mqEdId && (MINUTOS.find(x=> x.id === _mqEdId) || {}).temImagem) { /* imagem antiga ainda carregando: mantém */ }
+  else if(!_mqEdImg) { if(_mqEdId) d.imagem = ''; }
+  if(_mqEdImg && !_mqEdImg.data && _mqEdImg.mudou) d.imagem = '';
+  const b = document.getElementById('mqSalvar'); b.disabled = true; b.textContent = 'Salvando...';
+  const r = await backendCall('salvarMinuto', {minuto: d});
+  b.disabled = false; b.innerHTML = '<i data-lucide="save"></i> Salvar'; if(window.lucide) lucide.createIcons();
+  if(!r || !r.ok) return mqErro((r && r.erro) || 'Não foi possível salvar agora.');
+  MINUTOS = r.minutos || MINUTOS; mqEditorFechar(); renderMinutoQ(); showToast('Minuto da Qualidade salvo.', 'success');
+}
+function mqCsv(rel){
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', fmt = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('pt-BR'); };
+  const linhas = [['Situação','Matrícula','Nome','Setor','Filial','Data e hora','Como concluiu']];
+  rel.confirmacoes.forEach(c=> linhas.push(['Concluiu', c.matricula, c.nome, c.setor, c.filial, fmt(c.dataHora), c.forma === 'video' ? 'Assistiu ao vídeo' : 'Leu e confirmou']));
+  rel.faltam.forEach(c=> linhas.push(['Falta concluir', c.matricula, c.nome, c.setor, c.filial, '', '']));
+  const blob = new Blob(['﻿' + linhas.map(l=> l.map(q).join(';')).join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Minuto da Qualidade - ' + String(rel.minuto.titulo).replace(/[^A-Za-z0-9À-ÿ ._-]/g, '').trim() + '.csv';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+async function mqRelatorio(id){
+  showToast('Montando o relatório...');
+  const r = await backendCall('relatorioMinuto', {id});
+  if(!r || !r.ok) return showToast((r && r.erro) || 'Não foi possível montar o relatório.', 'error');
+  const pct = r.total ? Math.round(r.concluidos * 1000 / r.total) / 10 : 0, fm = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'}); };
+  const bd = document.createElement('div'); bd.className = 'mq-backdrop mq-claro'; bd.dataset.esc = '1'; bd.id = 'mqRelBackdrop';
+  const LIM = 300;
+  const tabela = (lista, tipo)=> `<table class="mq-tabela"><thead><tr><th>Matrícula</th><th>Nome</th><th>Setor</th><th>Filial</th>${tipo === 'ok' ? '<th>Quando</th><th>Como</th>' : ''}</tr></thead><tbody>${lista.slice(0, LIM).map(c=> `<tr><td>${escH(c.matricula)}</td><td>${escH(c.nome)}</td><td>${escH(c.setor)}</td><td>${escH(c.filial)}</td>${tipo === 'ok' ? `<td>${escH(fm(c.dataHora))}</td><td>${c.forma === 'video' ? 'Assistiu ao vídeo' : 'Leu e confirmou'}</td>` : ''}</tr>`).join('') || '<tr><td colspan="6" class="hint">Ninguém aqui.</td></tr>'}</tbody></table>${lista.length > LIM ? `<div class="hint" style="margin-top:8px;">Mostrando ${LIM} de ${lista.length}. O arquivo baixado traz todos.</div>` : ''}`;
+  bd.innerHTML = `<div class="mq-card mq-larga"><div class="mq-topo"><span class="mq-selo"><i data-lucide="clipboard-check"></i></span><div><div class="mq-kicker">Relatório · Minuto da Qualidade</div><h2>${escH(r.minuto.titulo)}</h2></div></div>
+    <div class="mq-kpis"><div class="mq-kpi"><b>${r.concluidos} de ${r.total}</b><span>concluíram (${String(pct).replace('.', ',')}%)</span></div><div class="mq-kpi"><b>${r.faltam.length}</b><span>faltam concluir</span></div><div class="mq-kpi"><b>${r.porLeitura}</b><span>leram e confirmaram</span></div><div class="mq-kpi"><b>${r.porVideo}</b><span>assistiram ao vídeo</span></div></div>
+    <div class="mq-tabs"><button class="mq-tab on" data-aba="ok">Concluíram (${r.concluidos})</button><button class="mq-tab" data-aba="falta">Faltam (${r.faltam.length})</button></div>
+    <div class="mq-corpo" id="mqRelCorpo">${tabela(r.confirmacoes, 'ok')}</div>
+    <div class="mq-rodape"><div class="mq-aviso">A Qualidade não entra na contagem.</div><div class="mq-acoes"><button class="btn btn-outline" id="mqRelCsv">Baixar planilha (.csv)</button><button class="btn btn-primary" id="mqRelFechar">Fechar</button></div></div></div>`;
+  document.body.appendChild(bd); if(window.lucide) lucide.createIcons();
+  const fechar = ()=> bd.remove();
+  bd.addEventListener('click', e=>{ if(e.target === bd) fechar(); });
+  bd.querySelector('#mqRelFechar').addEventListener('click', fechar);
+  bd.querySelector('#mqRelCsv').addEventListener('click', ()=> mqCsv(r));
+  bd.querySelectorAll('.mq-tab').forEach(t=> t.addEventListener('click', ()=>{ bd.querySelectorAll('.mq-tab').forEach(x=> x.classList.toggle('on', x === t)); bd.querySelector('#mqRelCorpo').innerHTML = t.dataset.aba === 'ok' ? tabela(r.confirmacoes, 'ok') : tabela(r.faltam, 'falta'); }));
+}
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = document.getElementById('mqRelBackdrop'); if(r) r.remove(); } });
+(function(){
+  const lista = document.getElementById('mqLista'); if(!lista) return;
+  document.getElementById('mqNovo').addEventListener('click', ()=> mqEditorAbrir(''));
+  document.getElementById('mqCancelar').addEventListener('click', mqEditorFechar);
+  document.getElementById('mqSalvar').addEventListener('click', mqSalvar);
+  document.getElementById('mqTexto').addEventListener('input', e=>{ document.getElementById('mqCont').textContent = e.target.value.length + '/3000'; });
+  document.getElementById('mqModelo').addEventListener('change', e=>{
+    const x = MQ_MODELOS[Number(e.target.value)]; if(e.target.value === '' || !x) return;
+    document.getElementById('mqTitulo2').value = x.titulo; document.getElementById('mqTexto').value = x.texto || ''; document.getElementById('mqItens').value = (x.itens || []).join('\n');
+    document.getElementById('mqItensTipo').value = x.itensTipo || 'numeros'; document.getElementById('mqRefletir').value = x.refletir || ''; document.getElementById('mqTema').value = x.tema || 'claro';
+    if(x.edicao) document.getElementById('mqEdicao').value = x.edicao;
+    document.getElementById('mqCont').textContent = document.getElementById('mqTexto').value.length + '/3000'; mqErro('');
+  });
+  document.getElementById('mqImportar').addEventListener('click', async ()=>{
+    if(!confirm('Cadastrar os 15 modelos do PDF?\n\nEles entram DESLIGADOS e sem rodada: ninguém os vê até você ligar e escolher a rodada. Os que já estiverem cadastrados são pulados.')) return;
+    const b = document.getElementById('mqImportar'); b.disabled = true; let feitos = 0, pulados = 0, falhas = 0;
+    for(let i = 0; i < MQ_MODELOS.length; i++){
+      const x = MQ_MODELOS[i]; b.textContent = `Cadastrando ${i + 1} de ${MQ_MODELOS.length}...`;
+      if(MINUTOS.some(m=> m.titulo === x.titulo && m.texto === (x.texto || '') && (m.itens || []).join('|') === (x.itens || []).join('|') && (m.refletir || '') === (x.refletir || ''))){ pulados++; continue; }
+      const r = await backendCall('salvarMinuto', {minuto: {titulo: x.titulo, texto: x.texto || '', itens: x.itens || [], itensTipo: x.itensTipo, refletir: x.refletir || '', tema: x.tema, edicao: x.edicao || '', campanhaId: '', ativo: false}});
+      if(r && r.ok){ feitos++; MINUTOS = r.minutos || MINUTOS; } else falhas++;
+    }
+    b.disabled = false; b.textContent = 'Cadastrar os 15 modelos do PDF'; renderMinutoQ();
+    showToast(`${feitos} cadastrado(s), ${pulados} já existiam${falhas ? ', ' + falhas + ' com erro' : ''}.`, falhas ? 'warning' : 'success');
+  });
+  document.getElementById('mqVideoIn').addEventListener('input', mqVideoMsg);
+  document.getElementById('mqDestacar').addEventListener('click', ()=>{ const ta = document.getElementById('mqTexto'), a = ta.selectionStart, b = ta.selectionEnd; if(a === b){ mqErro('Selecione no texto a palavra que quer destacar.'); return; } mqErro(''); const sel = ta.value.slice(a, b); if(/\*\*/.test(sel)) return; ta.value = ta.value.slice(0, a) + '**' + sel + '**' + ta.value.slice(b); ta.dispatchEvent(new Event('input')); ta.focus(); ta.setSelectionRange(a, b + 4); });
+  document.getElementById('mqImgRem').addEventListener('click', ()=>{ _mqEdImg = {data: '', mudou: true}; document.getElementById('mqImgFile').value = ''; mqImgMostrar(); });
+  document.getElementById('mqImgFile').addEventListener('change', async e=>{
+    const f = e.target.files && e.target.files[0]; if(!f) return; mqErro('');
+    try{ _mqEdImg = {data: await mqImagemParaDataUrl(f), mudou: true}; mqImgMostrar(); }catch(err){ mqErro(err.message || 'Não consegui usar esta imagem.'); e.target.value = ''; }
+  });
+  document.getElementById('mqPrevia').addEventListener('click', ()=>{
+    const d = mqRascunho(); if(!d.titulo) return mqErro('Escreva o título para ver a prévia.');
+    mqErro(''); mostrarMinuto({titulo: d.titulo, texto: d.texto, video: d.video, imagem: _mqEdImg && _mqEdImg.data ? _mqEdImg.data : '', edicao: d.edicao, tema: d.tema, itens: d.itens, itensTipo: d.itensTipo, refletir: d.refletir}, {previa: true});
+  });
+  lista.addEventListener('click', async e=>{
+    const b = e.target.closest('[data-mq]'); if(!b) return;
+    const id = b.closest('.mq-item').dataset.id, m = MINUTOS.find(x=> x.id === id); if(!m) return;
+    const a = b.dataset.mq;
+    if(a === 'ed') return mqEditorAbrir(id);
+    if(a === 'rel') return mqRelatorio(id);
+    if(a === 'imp') return mqImprimir(id);
+    if(a === 'ver'){ const r = await backendCall('getMinuto', {id}); if(r && r.ok) mostrarMinuto(r.minuto, {previa: true}); else showToast((r && r.erro) || 'Não foi possível abrir.', 'error'); return; }
+    if(a === 'lig'){ const r = await backendCall('salvarMinuto', {minuto: {id, titulo: m.titulo, texto: m.texto, video: m.video, campanhaId: m.campanhaId, ativo: !m.ativo}}); if(r && r.ok){ MINUTOS = r.minutos; renderMinutoQ(); showToast(m.ativo ? 'Minuto desligado.' : 'Minuto ligado.', 'success'); } else showToast((r && r.erro) || 'Não foi possível alterar.', 'error'); return; }
+    if(a === 'del'){ if(!confirm(`Excluir o Minuto da Qualidade “${m.titulo}”?\n\nO registro de quem já concluiu continua guardado na planilha.`)) return; const r = await backendCall('excluirMinuto', {id}); if(r && r.ok){ MINUTOS = r.minutos; renderMinutoQ(); showToast('Minuto excluído.', 'success'); } else showToast((r && r.erro) || 'Não foi possível excluir.', 'error'); }
+  });
+})();
+
+const VERSAO_APP = '17.2';
 const _est = (cx, cy, r)=>{ let p = ''; for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p += `${(cx + rr * Math.cos(a)).toFixed(0)},${(cy + rr * Math.sin(a)).toFixed(0)} `; } return `<polygon points="${p.trim()}"/>`; };
 const _cor = (cx, cy, s)=> `<path d="M${cx} ${cy + s}C${cx - 2 * s} ${cy - s * .2} ${cx - 1.1 * s} ${cy - 1.3 * s} ${cx} ${cy - s * .3}C${cx + 1.1 * s} ${cy - 1.3 * s} ${cx + 2 * s} ${cy - s * .2} ${cx} ${cy + s}Z"/>`;
 const _spk = (cx, cy, r)=> `<path d="M${cx} ${cy - r}C${cx + r * .1} ${cy - r * .3} ${cx + r * .3} ${cy - r * .1} ${cx + r} ${cy}C${cx + r * .3} ${cy + r * .1} ${cx + r * .1} ${cy + r * .3} ${cx} ${cy + r}C${cx - r * .1} ${cy + r * .3} ${cx - r * .3} ${cy + r * .1} ${cx - r} ${cy}C${cx - r * .3} ${cy - r * .1} ${cx - r * .1} ${cy - r * .3} ${cx} ${cy - r}Z"/>`;
