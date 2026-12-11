@@ -3499,10 +3499,10 @@ body .toast.topo{ bottom:auto !important; top:16px; }
         <div class="field"><label for="mqRefletir">Pergunta final para refletir (opcional)</label><textarea id="mqRefletir" rows="2" maxlength="300" placeholder="E você, sabe por que é importante consultar os procedimentos?"></textarea></div>
         <div class="dois">
           <div class="field"><label for="mqImgFile">Imagem ou folder (opcional)</label><input type="file" id="mqImgFile" accept="image/png,image/jpeg,image/webp"><img class="mq-prev" id="mqImgPrev" alt="" hidden><button type="button" class="btn btn-outline btn-sm" id="mqImgRem" hidden style="align-self:flex-start;margin-top:6px;">Remover imagem</button></div>
-          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado),  Drive ou arquivo .mp4.</span></div>
+          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado), Google Drive ou arquivo .mp4.</span></div>
         </div>
         <div class="dois">
-          <div class="field"><label for="mqAnimTipo">Abertura animada — assunto</label><select id="mqAnimTipo"><option value="objetivos">Os 7 objetivos da Política de Gestão</option><option value="politica">A Política em 3 passos (Transportar · Atender · Melhorar)</option><option value="vmv">Visão, missão e valores</option><option value="procedimentos">Procedimentos: IS, MP e PS</option></select></div>
+          <div class="field"><label for="mqAnimTipo">Abertura animada — assunto</label><select id="mqAnimTipo"><option value="objetivos">Os 7 objetivos da Política de Gestão</option><option value="politica">A Política em 3 passos (Transportar · Atender · Melhorar)</option><option value="vmv">Visão, missão e valores</option><option value="procedimentos">Procedimentos: IS, MP e PS</option><option value="revisao">Revisão: de 8 para 7 objetivos</option><option value="frase">A Política em uma frase</option><option value="guia">Procedimentos: o seu guia no dia a dia</option><option value="valores">Os valores da Univale</option></select></div>
           <div class="field"><label for="mqLeitSeg">Tempo do botão "Li e entendi" (segundos)</label><input type="number" id="mqLeitSeg" min="0" max="120" step="1" placeholder="Automático" style="max-width:140px;"><span class="hint">Vazio = automático (6 a 25 s, conforme o tamanho do texto). 0 = libera na hora (ainda precisa rolar até o fim).</span></div>
           <div class="field"><label for="mqAnimSeg">Duração (segundos)</label><input type="number" id="mqAnimSeg" min="0" max="15" step="1" value="6" style="max-width:120px;"><span class="hint">Aparece ao abrir o Minuto, com botão "Pular". 0 = sem animação (máx. 15).</span></div>
         </div>
@@ -3511,7 +3511,7 @@ body .toast.topo{ bottom:auto !important; top:16px; }
         <div class="mq-acoes"><button type="button" class="btn btn-primary" id="mqSalvar"><i data-lucide="save"></i> Salvar</button><button type="button" class="btn btn-outline" id="mqPrevia"><i data-lucide="eye"></i> Ver como o colaborador vê</button><button type="button" class="btn btn-outline" id="mqCancelar">Cancelar</button></div>
       </div>
     </div>
-    <div class="panel"><h3>Minutos cadastrados</h3><p class="hint">Os 15 modelos do PDF “Minuto da Qualidade” já vêm prontos: use “Novo minuto” e escolha um modelo, ou cadastre todos de uma vez (ficam desligados até você ligar e escolher a rodada).</p><div class="mq-acoes" style="margin-bottom:12px;"><button type="button" class="btn btn-outline btn-sm" id="mqImportar">Cadastrar os 15 modelos do PDF</button></div><div class="mq-lista" id="mqLista"></div></div>
+    <div class="panel"><h3>Minutos cadastrados</h3><p class="hint">Os 21 modelos do PDF “Minuto da Qualidade” já vêm prontos: use “Novo minuto” e escolha um modelo, ou cadastre todos de uma vez (ficam desligados até você ligar e escolher a rodada).</p><div class="mq-acoes" style="margin-bottom:12px;"><button type="button" class="btn btn-outline btn-sm" id="mqImportar">Cadastrar os 21 modelos do PDF</button></div><div class="mq-lista" id="mqLista"></div></div>
   </section>
 
       <section class="section qualidade-only" id="sec-divulgacao">
@@ -3773,7 +3773,7 @@ body .toast.topo{ bottom:auto !important; top:16px; }
           <h3>Dados e armazenamento</h3>
           <div class="hint">Campanhas, respostas e o quadro de colaboradores ficam salvos na planilha da empresa e sincronizam automaticamente entre qualquer computador ou celular</div>
           <div class="qualidade-only" style="margin:4px 0 14px;">
-            <a id="linkPlanilha" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" style="display:none;"><i data-lucide="external-link"></i> Abrir a planilha no  Planilhas</a>
+            <a id="linkPlanilha" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" style="display:none;"><i data-lucide="external-link"></i> Abrir a planilha no Google Planilhas</a>
             <div class="hint" id="infoEmailTeste" style="margin-top:8px;"></div>
           </div>
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
@@ -3805,7 +3805,7 @@ body .toast.topo{ bottom:auto !important; top:16px; }
           <div class="panel"><h3>Segurança e integrações</h3><div class="hint">Parâmetros técnicos do sistema</div>
             <div class="form-grid">
               <div class="field full"><label>Autenticação</label><input type="text" value="Matrícula + senha, com sessão assinada pelo servidor (expira em 12 h)" disabled></div>
-              <div class="field full"><label>Armazenamento</label><input type="text" value=" Planilhas da empresa — sincronização automática entre aparelhos" disabled></div>
+              <div class="field full"><label>Armazenamento</label><input type="text" value="Google Planilhas da empresa — sincronização automática entre aparelhos" disabled></div>
               <div class="field full"><label>Integração com RH</label><input type="text" id="rgNotaRH" maxlength="300" placeholder="Ex.: planejamento da integração com o RH"><div class="hint">Anotação da Qualidade: fica salva para todos, mas não altera o funcionamento do sistema.</div></div>
               <div class="field full"><label>Duplicidade de respostas</label><select disabled><option>Bloquear — 1 resposta por matrícula</option></select><div class="hint">Regra de integridade mantida pelo servidor: garante que cada pessoa conta uma única vez em cada rodada e que a auditoria fecha.</div></div>
             </div>
@@ -7910,7 +7910,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbz9mqPL0FtVW3ZJsSoFrsQB0AdaP5l_uOHNxZY9haOiyfw4QIOLH0gr1bUbJIA-hNs_WA/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
@@ -12162,6 +12162,17 @@ const MQ_MODELOS = [
   {nome: '14 · Procedimentos — administrativos e operacionais', tema: 'verde', titulo: 'Você sabe o que são os procedimentos?', texto: 'Os procedimentos são o seu **guia no dia a dia de trabalho**. Eles ajudam a executar as atividades com mais **qualidade**, **segurança** e **padronização**.\n\n' + MQ_IS, itens: ['**Administrativos:** sistema **FLUIG**, localizado em “Documentos > Qualidade”.', '**Operacionais** (equipe de motoristas, limpeza e manutenção): **impressos** e disponíveis nos respectivos locais de trabalho.'], itensTipo: 'marcadores', refletir: 'E você, sabe por que é importante consultar os procedimentos?'},
   {nome: '15 · O que é a Política de Gestão? (na prática)', tema: 'claro', titulo: 'O que é a Política de Gestão?', texto: 'A Política representa nosso compromisso com a **qualidade** dos serviços e a **melhoria contínua** dos processos. Ela orienta nossas decisões e atitudes para atender às necessidades de clientes, colaboradores, fornecedores, sócios e demais partes interessadas.\n\n“' + MQ_POL + '”', itens: MQ_O7.map(x=> '**' + x.split(' ')[0] + '**' + x.slice(x.split(' ')[0].length)), itensTipo: 'marcadores', refletir: 'Para refletir: a Política de Gestão não está apenas no papel, ela está presente nas escolhas que fazemos todos os dias. E você, o que fez hoje para colocar esse compromisso em prática?'}
 ];
+MQ_MODELOS.push(
+  {nome: '16 · Os valores da Univale', tema: 'escuro', titulo: 'Você conhece os valores da Univale?', texto: '**Valores** — ' + MQ_VAL, itens: [], itensTipo: 'marcadores', refletir: 'E você, como coloca os valores da Univale em prática no seu dia a dia?'},
+  {nome: '17 · A Política em uma frase — onde está disponível?', tema: 'verde', titulo: 'Você conhece a Política de Gestão da Univale?', texto: '“' + MQ_POL + '”', itens: MQ_TAM, itensTipo: 'inicial', refletir: 'Agora é com você: onde está disponível a Política de Gestão e os Objetivos da Qualidade?'},
+  {nome: '18 · O meio ambiente continua na nossa Política?', tema: 'claro', titulo: 'O meio ambiente continua na nossa Política de Gestão?', texto: 'Na revisão 11 foi retirado o objetivo “Interagir com a comunidade e contribuir com a preservação do meio ambiente.”\n\nApesar disso, a empresa continua adotando **práticas para a preservação do meio ambiente** e mantendo uma **conduta cordial e ética** como padrão de convivência em sociedade, conforme expresso em nossos **Valores**.', itens: [], itensTipo: 'marcadores', refletir: ''},
+  {nome: '19 · Por que consultar os procedimentos?', tema: 'escuro', titulo: 'Por que é importante consultar os procedimentos?', texto: 'Os procedimentos são o seu **guia** no dia a dia de trabalho. Eles ajudam a executar as atividades com mais **qualidade, segurança e padronização**.', itens: [], itensTipo: 'marcadores', refletir: 'E você, sabe por que é importante consultar os procedimentos?'},
+  {nome: '20 · Nossa visão e missão', tema: 'verde', titulo: 'Você conhece a visão e a missão da Univale?', texto: '', itens: ['**Visão:** ser relevante na cadeia logística de nossos clientes.', '**Missão:** se importa, a gente transporta.'], itensTipo: 'marcadores', refletir: ''},
+  {nome: '21 · A Política não está só no papel', tema: 'claro', titulo: 'A Política de Gestão não está apenas no papel', texto: 'Ela está presente nas **escolhas que fazemos todos os dias**.', itens: MQ_O7, itensTipo: 'numeros', refletir: 'E você, o que fez hoje para colocar esse compromisso em prática?'}
+);
+/* Cada modelo já vem com a abertura animada do seu assunto (6 s; a Qualidade pode mudar). */
+['revisao', 'politica', 'vmv', 'objetivos', 'procedimentos', 'objetivos', 'vmv', 'frase', 'vmv', 'politica', 'objetivos', 'objetivos', 'guia', 'guia', 'frase', 'valores', 'frase', 'revisao', 'guia', 'vmv', 'objetivos']
+  .forEach((t, i)=>{ MQ_MODELOS[i].animTipo = t; MQ_MODELOS[i].animSeg = 6; });
 var MINUTOS = [], _mqChecadoEm = 0, _mqCarregando = false, _mqEdImg = null, _mqEdId = "";
 function mqVideo(url){
   url = String(url || '').trim(); if(!url) return null;
@@ -12223,6 +12234,12 @@ const MQ_ANIMS = {
   vmv: {t: '<b>Visão, missão e valores</b> da Univale', it: [{m: 'V', t: 'Visão', d: 'Ser relevante na cadeia logística de nossos clientes.'}, {m: 'M', t: 'Missão', d: 'Se importa, a gente transporta.'}, {m: '★', t: 'Valores', d: 'Desafios · sustentabilidade · compromissos · pessoas · qualidade · segurança · meio ambiente · conduta ética'}]},
   procedimentos: {t: 'Onde está o <b>seu procedimento</b> documentado?', it: [{m: 'IS', t: 'Instrução de Serviço'}, {m: 'MP', t: 'Mapa de Processos'}, {m: 'PS', t: 'Procedimento de Sistema'}, {m: '📍', t: 'Onde encontrar', d: 'Administrativo: FLUIG › Documentos › Qualidade · Operacional: impresso no local de trabalho'}]}
 };
+Object.assign(MQ_ANIMS, {
+  revisao: {t: 'Os objetivos da Política foram <b>revisados</b>', it: [{m: '−1', t: 'De 8 para 7 objetivos', d: 'Na revisão 11 saiu: "Interagir com a comunidade e contribuir com a preservação do meio ambiente."'}, {m: '✓', t: 'O meio ambiente continua', d: 'A empresa segue com práticas para a sua preservação, conforme os Valores'}, {m: '✓', t: 'Conduta cordial e ética', d: 'continua como padrão de convivência em sociedade'}]},
+  frase: {t: 'A <b>Política de Gestão</b> da Univale', it: [{m: '1', t: 'Prestar serviços de transporte de pessoas e movimentação de materiais,'}, {m: '2', t: 'buscando atender as demandas das partes interessadas'}, {m: '3', t: 'e melhorar continuamente os nossos processos.'}]},
+  guia: {t: 'Você sabe o que são os <b>procedimentos</b>?', it: [{m: '→', t: 'O seu guia no dia a dia de trabalho'}, {m: '1', t: 'Passo a passo', d: 'a maneira correta de realizar cada tarefa'}, {m: '2', t: 'Padronização', d: 'as atividades são executadas de forma padronizada'}, {m: '3', t: 'Qualidade, eficiência e segurança'}]},
+  valores: {t: 'Os <b>valores</b> da Univale', it: [{m: '1', t: 'Desafios', d: 'movida por desafios e apaixonada pelo que faz'}, {m: '2', t: 'Sustentabilidade do negócio'}, {m: '3', t: 'Compromissos', d: 'cumprimos as responsabilidades legais e os compromissos assumidos'}, {m: '4', t: 'Pessoas', d: 'suas iniciativas e o bom ambiente de trabalho'}, {m: '5', t: 'Qualidade e segurança', d: 'e buscamos sempre satisfazer nossos clientes'}, {m: '6', t: 'Meio ambiente', d: 'práticas para a sua preservação'}, {m: '7', t: 'Conduta cordial e ética', d: 'como padrão de convivência em sociedade'}]}
+});
 function mqAbertura(m, opts, seguir, final){
   mqFechar();
   const A = MQ_ANIMS[m.animTipo] || MQ_ANIMS.objetivos, ob = A.it;
@@ -12505,18 +12522,19 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = docu
     document.getElementById('mqTitulo2').value = x.titulo; document.getElementById('mqTexto').value = x.texto || ''; document.getElementById('mqItens').value = (x.itens || []).join('\n');
     document.getElementById('mqItensTipo').value = x.itensTipo || 'numeros'; document.getElementById('mqRefletir').value = x.refletir || ''; document.getElementById('mqTema').value = x.tema || 'claro';
     if(x.edicao) document.getElementById('mqEdicao').value = x.edicao;
+    if(x.animTipo){ document.getElementById('mqAnimTipo').value = x.animTipo; document.getElementById('mqAnimSeg').value = x.animSeg == null ? 6 : x.animSeg; }
     document.getElementById('mqCont').textContent = document.getElementById('mqTexto').value.length + '/3000'; mqErro('');
   });
   document.getElementById('mqImportar').addEventListener('click', async ()=>{
-    if(!confirm('Cadastrar os 15 modelos do PDF?\n\nEles entram DESLIGADOS e sem rodada: ninguém os vê até você ligar e escolher a rodada. Os que já estiverem cadastrados são pulados.')) return;
+    if(!confirm('Cadastrar os 21 modelos do PDF?\n\nEles entram DESLIGADOS e sem rodada: ninguém os vê até você ligar e escolher a rodada. Os que já estiverem cadastrados são pulados.')) return;
     const b = document.getElementById('mqImportar'); b.disabled = true; let feitos = 0, pulados = 0, falhas = 0;
     for(let i = 0; i < MQ_MODELOS.length; i++){
       const x = MQ_MODELOS[i]; b.textContent = `Cadastrando ${i + 1} de ${MQ_MODELOS.length}...`;
       if(MINUTOS.some(m=> m.titulo === x.titulo && m.texto === (x.texto || '') && (m.itens || []).join('|') === (x.itens || []).join('|') && (m.refletir || '') === (x.refletir || ''))){ pulados++; continue; }
-      const r = await backendCall('salvarMinuto', {minuto: {titulo: x.titulo, texto: x.texto || '', itens: x.itens || [], itensTipo: x.itensTipo, refletir: x.refletir || '', tema: x.tema, edicao: x.edicao || '', campanhaId: '', ativo: false}});
+      const r = await backendCall('salvarMinuto', {minuto: {titulo: x.titulo, texto: x.texto || '', itens: x.itens || [], itensTipo: x.itensTipo, refletir: x.refletir || '', tema: x.tema, edicao: x.edicao || '', animTipo: x.animTipo || 'objetivos', animSeg: x.animSeg == null ? 0 : x.animSeg, campanhaId: '', ativo: false}});
       if(r && r.ok){ feitos++; MINUTOS = r.minutos || MINUTOS; } else falhas++;
     }
-    b.disabled = false; b.textContent = 'Cadastrar os 15 modelos do PDF'; renderMinutoQ();
+    b.disabled = false; b.textContent = 'Cadastrar os 21 modelos do PDF'; renderMinutoQ();
     showToast(`${feitos} cadastrado(s), ${pulados} já existiam${falhas ? ', ' + falhas + ' com erro' : ''}.`, falhas ? 'warning' : 'success');
   });
   document.getElementById('mqVideoIn').addEventListener('input', mqVideoMsg);
@@ -12543,7 +12561,7 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = docu
   });
 })();
 
-const VERSAO_APP = '17.8';
+const VERSAO_APP = '17.9';
 const _est = (cx, cy, r)=>{ let p = ''; for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p += `${(cx + rr * Math.cos(a)).toFixed(0)},${(cy + rr * Math.sin(a)).toFixed(0)} `; } return `<polygon points="${p.trim()}"/>`; };
 const _cor = (cx, cy, s)=> `<path d="M${cx} ${cy + s}C${cx - 2 * s} ${cy - s * .2} ${cx - 1.1 * s} ${cy - 1.3 * s} ${cx} ${cy - s * .3}C${cx + 1.1 * s} ${cy - 1.3 * s} ${cx + 2 * s} ${cy - s * .2} ${cx} ${cy + s}Z"/>`;
 const _spk = (cx, cy, r)=> `<path d="M${cx} ${cy - r}C${cx + r * .1} ${cy - r * .3} ${cx + r * .3} ${cy - r * .1} ${cx + r} ${cy}C${cx + r * .3} ${cy + r * .1} ${cx + r * .1} ${cy + r * .3} ${cx} ${cy + r}C${cx - r * .1} ${cy + r * .3} ${cx - r * .3} ${cy + r * .1} ${cx - r} ${cy}C${cx - r * .3} ${cy - r * .1} ${cx - r * .1} ${cy - r * .3} ${cx} ${cy - r}Z"/>`;
