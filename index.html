@@ -3508,7 +3508,7 @@ body .toast.topo{ bottom:auto !important; top:16px; }
         <div class="field"><label for="mqRefletir">Pergunta final para refletir (opcional)</label><textarea id="mqRefletir" rows="2" maxlength="300" placeholder="E você, sabe por que é importante consultar os procedimentos?"></textarea></div>
         <div class="dois">
           <div class="field"><label for="mqImgFile">Imagem ou folder (opcional)</label><input type="file" id="mqImgFile" accept="image/png,image/jpeg,image/webp"><img class="mq-prev" id="mqImgPrev" alt="" hidden><button type="button" class="btn btn-outline btn-sm" id="mqImgRem" hidden style="align-self:flex-start;margin-top:6px;">Remover imagem</button></div>
-          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado), Google Drive ou arquivo .mp4.</span></div>
+          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado),  Drive ou arquivo .mp4.</span></div>
         </div>
         <div class="dois">
           <div class="field"><label for="mqAnimTipo">Abertura animada — assunto</label><select id="mqAnimTipo"><option value="objetivos">Os 7 objetivos da Política de Gestão</option><option value="politica">A Política em 3 passos (Transportar · Atender · Melhorar)</option><option value="vmv">Visão, missão e valores</option><option value="procedimentos">Procedimentos: IS, MP e PS</option><option value="revisao">Revisão: de 8 para 7 objetivos</option><option value="frase">A Política em uma frase</option><option value="guia">Procedimentos: o seu guia no dia a dia</option><option value="valores">Os valores da Univale</option><option value="partes">Atender as partes interessadas</option><option value="onde">Onde encontro o meu procedimento?</option><option value="contribuir">Como contribuir no dia a dia</option><option value="iniciais">As iniciais dos 7 objetivos</option><option value="desafio">Desafio: onde está a Política?</option></select></div>
@@ -7931,7 +7931,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwezZ-fJttNNef42Wzb52UDsn4gIbX86WP81CoTU5brPyOV_jHz1glBRmjYbSCAvzK2nw/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
