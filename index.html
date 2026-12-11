@@ -3502,7 +3502,7 @@ body .toast.topo{ bottom:auto !important; top:16px; }
           <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado), Google Drive ou arquivo .mp4.</span></div>
         </div>
         <div class="dois">
-          <div class="field"><label for="mqAnimTipo">Abertura animada — assunto</label><select id="mqAnimTipo"><option value="objetivos">Os 7 objetivos da Política de Gestão</option><option value="politica">A Política em 3 passos (Transportar · Atender · Melhorar)</option><option value="vmv">Visão, missão e valores</option><option value="procedimentos">Procedimentos: IS, MP e PS</option><option value="revisao">Revisão: de 8 para 7 objetivos</option><option value="frase">A Política em uma frase</option><option value="guia">Procedimentos: o seu guia no dia a dia</option><option value="valores">Os valores da Univale</option></select></div>
+          <div class="field"><label for="mqAnimTipo">Abertura animada — assunto</label><select id="mqAnimTipo"><option value="objetivos">Os 7 objetivos da Política de Gestão</option><option value="politica">A Política em 3 passos (Transportar · Atender · Melhorar)</option><option value="vmv">Visão, missão e valores</option><option value="procedimentos">Procedimentos: IS, MP e PS</option><option value="revisao">Revisão: de 8 para 7 objetivos</option><option value="frase">A Política em uma frase</option><option value="guia">Procedimentos: o seu guia no dia a dia</option><option value="valores">Os valores da Univale</option><option value="partes">Atender as partes interessadas</option><option value="onde">Onde encontro o meu procedimento?</option><option value="contribuir">Como contribuir no dia a dia</option><option value="iniciais">As iniciais dos 7 objetivos</option><option value="desafio">Desafio: onde está a Política?</option></select></div>
           <div class="field"><label for="mqLeitSeg">Tempo do botão "Li e entendi" (segundos)</label><input type="number" id="mqLeitSeg" min="0" max="120" step="1" placeholder="Automático" style="max-width:140px;"><span class="hint">Vazio = automático (6 a 25 s, conforme o tamanho do texto). 0 = libera na hora (ainda precisa rolar até o fim).</span></div>
           <div class="field"><label for="mqAnimSeg">Duração (segundos)</label><input type="number" id="mqAnimSeg" min="0" max="15" step="1" value="6" style="max-width:120px;"><span class="hint">Aparece ao abrir o Minuto, com botão "Pular". 0 = sem animação (máx. 15).</span></div>
         </div>
@@ -7910,7 +7910,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwBt-Tyur_1SwjnQ0X9sgqwuYEX7CGPL1WXgRvC-wfY4cbvqPKFP4rBgYDST-drGUMiwA/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
@@ -12173,6 +12173,7 @@ MQ_MODELOS.push(
 /* Cada modelo já vem com a abertura animada do seu assunto (6 s; a Qualidade pode mudar). */
 ['revisao', 'politica', 'vmv', 'objetivos', 'procedimentos', 'objetivos', 'vmv', 'frase', 'vmv', 'politica', 'objetivos', 'objetivos', 'guia', 'guia', 'frase', 'valores', 'frase', 'revisao', 'guia', 'vmv', 'objetivos']
   .forEach((t, i)=>{ MQ_MODELOS[i].animTipo = t; MQ_MODELOS[i].animSeg = 6; });
+[[4, 'onde'], [5, 'contribuir'], [9, 'desafio'], [11, 'iniciais'], [16, 'partes']].forEach(([i, t])=>{ MQ_MODELOS[i].animTipo = t; });
 var MINUTOS = [], _mqChecadoEm = 0, _mqCarregando = false, _mqEdImg = null, _mqEdId = "";
 function mqVideo(url){
   url = String(url || '').trim(); if(!url) return null;
@@ -12239,6 +12240,13 @@ Object.assign(MQ_ANIMS, {
   frase: {t: 'A <b>Política de Gestão</b> da Univale', it: [{m: '1', t: 'Prestar serviços de transporte de pessoas e movimentação de materiais,'}, {m: '2', t: 'buscando atender as demandas das partes interessadas'}, {m: '3', t: 'e melhorar continuamente os nossos processos.'}]},
   guia: {t: 'Você sabe o que são os <b>procedimentos</b>?', it: [{m: '→', t: 'O seu guia no dia a dia de trabalho'}, {m: '1', t: 'Passo a passo', d: 'a maneira correta de realizar cada tarefa'}, {m: '2', t: 'Padronização', d: 'as atividades são executadas de forma padronizada'}, {m: '3', t: 'Qualidade, eficiência e segurança'}]},
   valores: {t: 'Os <b>valores</b> da Univale', it: [{m: '1', t: 'Desafios', d: 'movida por desafios e apaixonada pelo que faz'}, {m: '2', t: 'Sustentabilidade do negócio'}, {m: '3', t: 'Compromissos', d: 'cumprimos as responsabilidades legais e os compromissos assumidos'}, {m: '4', t: 'Pessoas', d: 'suas iniciativas e o bom ambiente de trabalho'}, {m: '5', t: 'Qualidade e segurança', d: 'e buscamos sempre satisfazer nossos clientes'}, {m: '6', t: 'Meio ambiente', d: 'práticas para a sua preservação'}, {m: '7', t: 'Conduta cordial e ética', d: 'como padrão de convivência em sociedade'}]}
+});
+Object.assign(MQ_ANIMS, {
+  partes: {t: 'Atender as <b>partes interessadas</b>', it: [{m: '1', t: 'Clientes'}, {m: '2', t: 'Fornecedores'}, {m: '3', t: 'Colaboradores'}, {m: '4', t: 'Sociedade'}, {m: '5', t: 'Meio ambiente'}]},
+  onde: {t: 'E o seu <b>procedimento documentado</b>, onde ele fica?', it: [{m: 'IS', t: 'Instrução de Serviço (IS)', d: 'Todos os processos têm as atividades mapeadas e formalizadas'}, {m: 'MP', t: 'Mapa de Processos (MP)'}, {m: 'PS', t: 'Procedimento de Sistema (PS)'}, {m: '💻', t: 'Administrativos', d: 'Sistema FLUIG › Documentos › Qualidade'}, {m: '🖨', t: 'Operacionais (motoristas, limpeza e manutenção)', d: 'Impressos e disponíveis nos respectivos locais de trabalho'}]},
+  contribuir: {t: 'Como você tem <b>contribuído</b> com a Política?', it: [{m: '1', t: 'No nosso dia a dia', d: 'devemos executar as atividades'}, {m: '2', t: 'Buscando atender', d: 'a um dos objetivos da Política de Gestão'}, {m: '?', t: 'E você, como consegue contribuir com a Política?'}]},
+  iniciais: {t: 'As <b>iniciais</b> dos 7 objetivos', it: MQ_O7.map(x=> ({m: x.trim().charAt(0).toUpperCase(), t: x}))},
+  desafio: {t: 'Agora é <b>com você</b>!', it: [{m: '?', t: 'Onde está disponível a Política de Gestão?'}, {m: '?', t: 'E onde estão os Objetivos da Qualidade?'}]}
 });
 function mqAbertura(m, opts, seguir, final){
   mqFechar();
@@ -12561,7 +12569,7 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = docu
   });
 })();
 
-const VERSAO_APP = '17.9';
+const VERSAO_APP = '18.0';
 const _est = (cx, cy, r)=>{ let p = ''; for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p += `${(cx + rr * Math.cos(a)).toFixed(0)},${(cy + rr * Math.sin(a)).toFixed(0)} `; } return `<polygon points="${p.trim()}"/>`; };
 const _cor = (cx, cy, s)=> `<path d="M${cx} ${cy + s}C${cx - 2 * s} ${cy - s * .2} ${cx - 1.1 * s} ${cy - 1.3 * s} ${cx} ${cy - s * .3}C${cx + 1.1 * s} ${cy - 1.3 * s} ${cx + 2 * s} ${cy - s * .2} ${cx} ${cy + s}Z"/>`;
 const _spk = (cx, cy, r)=> `<path d="M${cx} ${cy - r}C${cx + r * .1} ${cy - r * .3} ${cx + r * .3} ${cy - r * .1} ${cx + r} ${cy}C${cx + r * .3} ${cy + r * .1} ${cx + r * .1} ${cy + r * .3} ${cx} ${cy + r}C${cx - r * .1} ${cy + r * .3} ${cx - r * .3} ${cy + r * .1} ${cx - r} ${cy}C${cx - r * .3} ${cy - r * .1} ${cx - r * .1} ${cy - r * .3} ${cx} ${cy - r}Z"/>`;
