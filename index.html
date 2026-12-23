@@ -3025,6 +3025,109 @@ body .toast.topo{ bottom:auto !important; top:16px; }
 .mq-tema-sw{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:middle; }
 #mqImgRem[hidden], #mqImgPrev[hidden], #mqEditor[hidden]{ display:none !important; }
 @media (prefers-reduced-motion: reduce){ .mq-backdrop, .mq-card{ animation:none; } }
+
+/* ================= v19 — novo visual: vidro líquido, fundo temático pela data, menu em grupos, janela de detalhes e quadro de rodadas ================= */
+#fundoTema{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; --ft-a:#02A39D; --ft-b:#00695C; --ft-c:#F5A623; }
+#fundoTema .ft-mesh{ position:absolute; inset:0; background:radial-gradient(34vw 30vw at 8% 4%, rgba(2,163,157,.42), transparent 70%), radial-gradient(36vw 32vw at 94% 18%, rgba(245,166,35,.28), transparent 70%), radial-gradient(40vw 34vw at 56% 100%, rgba(0,105,92,.28), transparent 70%); }
+#fundoTema .ft-pad{ display:none !important; } /* v19.2: só as cores no fundo, sem desenhos */
+#fundoTema .ft-pad{ position:absolute; inset:-240px; background-repeat:repeat; background-size:240px 240px; opacity:.42; animation:v19Deriva 170s linear infinite; will-change:transform; }
+body.dark #fundoTema .ft-pad{ opacity:.3; } body.dark #fundoTema .ft-mesh{ opacity:.8; }
+#fundoTema .ft-mesh{ animation:v19Respira 26s ease-in-out infinite alternate; will-change:transform; }
+@keyframes v19Deriva{ to{ transform:translate3d(240px,240px,0); } }
+@keyframes v19Respira{ from{ transform:translate3d(0,0,0) scale(1); } to{ transform:translate3d(-1.5%,1.2%,0) scale(1.07); } }
+@media(max-width:700px){ #fundoTema .ft-pad{ background-size:200px 200px; opacity:.32; } }
+body.rolando #fundoTema .ft-pad, body.janela-aberta #fundoTema .ft-pad, body.rolando #fundoTema .ft-mesh, body.janela-aberta #fundoTema .ft-mesh{ animation-play-state:paused; }
+body.modo-leve #fundoTema .ft-pad, body.modo-leve #fundoTema .ft-mesh{ animation:none; }
+@media(prefers-reduced-motion:reduce){ #fundoTema .ft-pad, #fundoTema .ft-mesh{ animation:none !important; } }
+/* vidro líquido: menu, topo, cartões e janelas */
+body .sidebar{ background:var(--glass-bg-strong) !important; -webkit-backdrop-filter:blur(22px) saturate(1.7) !important; backdrop-filter:blur(22px) saturate(1.7) !important; border-right:1px solid var(--glass-border) !important; box-shadow:inset -1px 0 0 rgba(255,255,255,.35), 6px 0 28px -18px rgba(2,60,56,.25); }
+body .topbar{ background:var(--glass-bg-strong) !important; -webkit-backdrop-filter:blur(22px) saturate(1.7) !important; backdrop-filter:blur(22px) saturate(1.7) !important; border-bottom:1px solid var(--glass-border) !important; box-shadow:inset 0 -1px 0 rgba(255,255,255,.3); }
+body .qk, body .panel, body .ccard{ background:var(--glass-bg) !important; -webkit-backdrop-filter:blur(16px) saturate(1.5) !important; backdrop-filter:blur(16px) saturate(1.5) !important; border:1px solid var(--glass-border) !important; box-shadow:var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,.55) !important; }
+body.dark .qk, body.dark .panel, body.dark .ccard{ box-shadow:var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,.08) !important; }
+body .pop-card{ background:var(--glass-bg-strong) !important; -webkit-backdrop-filter:blur(26px) saturate(1.7) !important; backdrop-filter:blur(26px) saturate(1.7) !important; border:1px solid var(--glass-border) !important; box-shadow:0 30px 70px -20px rgba(0,30,28,.5), inset 0 1px 0 rgba(255,255,255,.6) !important; }
+body .pop-backdrop{ -webkit-backdrop-filter:blur(6px) !important; backdrop-filter:blur(6px) !important; }
+body.modo-leve .sidebar, body.modo-leve .topbar, body.modo-leve .qk, body.modo-leve .panel, body.modo-leve .ccard, body.modo-leve .pop-card, body.modo-leve .pop-backdrop{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+@media(max-width:700px){ body .qk, body .panel, body .ccard{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background:var(--card) !important; } }
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){ body .sidebar, body .topbar, body .qk, body .panel, body .ccard, body .pop-card{ background:var(--card) !important; } }
+/* menu em grupos */
+.menu-sec{ font-family:'Manrope',sans-serif; font-weight:800; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft); padding:14px 16px 4px; }
+.sidebar.collapsed .menu-sec{ display:none; }
+/* perfil clicável */
+.user-chip.v19-click{ cursor:pointer; border-radius:16px; padding:4px 6px 4px 12px; margin:-4px -6px -4px 0; transition:background .16s, box-shadow .16s; }
+.user-chip.v19-click:hover{ background:var(--glass-bg); box-shadow:inset 0 0 0 1px var(--glass-border); }
+.user-chip.v19-click:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+#cfgPerfil.v19-flash{ animation:v19Flash 1.5s ease-out 1; } @keyframes v19Flash{ 0%{ box-shadow:0 0 0 0 rgba(2,163,157,.55); } 100%{ box-shadow:0 0 0 22px rgba(2,163,157,0); } }
+/* janela "Detalhes da rodada" */
+.dr-top{ display:flex; flex-wrap:wrap; gap:26px 34px; align-items:flex-start; padding:4px 2px 6px; }
+.dr-big{ flex:1 1 300px; min-width:0; } .dr-big .dr-n{ font-family:'Manrope',sans-serif; font-weight:800; font-size:clamp(76px,12vw,116px); line-height:.95; letter-spacing:-.04em; color:var(--secondary); } .dr-big .dr-n small{ font-size:.42em; letter-spacing:0; margin-left:2px; }
+.dr-big p{ margin:10px 0 0; font-size:15.5px; line-height:1.5; color:var(--ink); }
+.dr-stats{ flex:1 1 300px; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:0 22px; border-top:3px solid var(--ink); }
+.dr-stat{ padding:13px 2px; border-bottom:1px solid var(--border); } .dr-stat b{ display:block; font-family:'Manrope',sans-serif; font-weight:800; font-size:34px; line-height:1.05; color:var(--ink); } .dr-stat span{ font-size:12.5px; color:var(--ink-soft); } .dr-stat.ok b{ color:var(--primary-dark); } .dr-stat.warn b{ color:#B7791F; }
+.dr-cols{ display:flex; flex-wrap:wrap; gap:22px 34px; margin-top:18px; } .dr-col{ flex:1 1 300px; min-width:0; } .dr-col h4{ font-size:16px; margin:0 0 12px; }
+.dr-set{ margin-bottom:11px; } .dr-set .l{ display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:4px; } .dr-set .t{ height:8px; border-radius:9px; background:var(--border); overflow:hidden; } .dr-set .t i{ display:block; height:100%; border-radius:9px; background:var(--grad-brand); }
+.dr-pas{ display:flex; gap:13px; align-items:center; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--border); padding:11px 2px; cursor:pointer; color:var(--ink); font:inherit; } .dr-pas:hover{ background:var(--glass-bg); }
+.dr-pas .n{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad-brand); color:#fff; display:grid; place-items:center; font:800 13px 'Manrope',sans-serif; } .dr-pas span.t{ font-size:14px; line-height:1.35; }
+.dr-acoes{ display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:20px; padding-top:16px; border-top:1px solid var(--border); }
+/* quadro de rodadas */
+.vis-toggle{ display:inline-flex; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:99px; padding:3px; margin-left:auto; align-self:center; } .vis-toggle button{ border:0; background:none; border-radius:99px; padding:7px 16px; font:700 13px 'Manrope',sans-serif; color:var(--ink-soft); cursor:pointer; } .vis-toggle button.on{ background:var(--grad-brand); color:#fff; box-shadow:0 4px 10px rgba(2,163,157,.3); }
+#sec-campanhas .section-head{ display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+#sec-campanhas.vis-quadro #campaignGrid{ display:none; } #sec-campanhas:not(.vis-quadro) #campaignBoard{ display:none; }
+.qd{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; align-items:start; }
+.qd-col{ border-radius:20px; padding:14px; display:flex; flex-direction:column; gap:12px; background:var(--glass-bg); border:1px solid var(--glass-border); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); } .qd-col.pend{ background:rgba(245,185,74,.18); } .qd-col.and{ background:rgba(2,163,157,.12); }
+.qd-h{ display:flex; align-items:center; gap:8px; font:800 14px 'Manrope',sans-serif; } .qd-h i.d{ width:10px; height:10px; border-radius:50%; background:var(--c,#7a9a96); } .qd-h .c{ margin-left:auto; background:var(--card); border-radius:99px; padding:2px 10px; font-size:12px; }
+.qd-card{ background:var(--glass-bg-strong); border:1px solid var(--glass-border); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; } .qd-card.hot{ border-left:5px solid #F5B94A; } .qd-card.on{ border-left:5px solid var(--primary); }
+.qd-main{ display:block; width:100%; text-align:left; background:none; border:0; padding:14px 14px 10px; cursor:pointer; color:var(--ink); font:inherit; } .qd-main b{ display:block; font:800 15px 'Manrope',sans-serif; } .qd-main span.s{ display:block; font-size:12.5px; color:var(--ink-soft); margin-top:3px; }
+.qd-barra{ height:8px; border-radius:9px; background:var(--border); margin-top:9px; overflow:hidden; } .qd-barra i{ display:block; height:100%; background:var(--grad-brand); border-radius:9px; }
+.qd-act{ display:block; margin:0 14px 14px; border:0; border-radius:11px; padding:9px 16px; background:var(--grad-brand); color:#fff; font:800 13px 'Manrope',sans-serif; cursor:pointer; box-shadow:0 5px 12px rgba(2,163,157,.3); }
+.qd-tag{ display:inline-block; margin-top:8px; border-radius:99px; padding:3px 11px; font:700 12px 'Manrope',sans-serif; background:var(--border); color:var(--ink); } .qd-tag.w{ background:#FFF1D6; color:#8A5A00; }
+.qd-vazio{ font-size:12.5px; color:var(--ink-soft); padding:4px 2px; } .qd-mais{ font-size:12px; color:var(--ink-soft); text-align:center; }
+@media(max-width:1100px){ .qd{ grid-template-columns:repeat(2,minmax(0,1fr)); } } @media(max-width:640px){ .qd{ grid-template-columns:minmax(0,1fr); } .dr-stats{ grid-template-columns:1fr 1fr; } }
+
+/* sem enfeite no canto da tela (a árvore/emblema do tema) */
+.sz-emblema{ display:none !important; }
+/* v19.2.1 — cartão da rodada no Início: simples, só cores (sem desenhos, anel, flocos) */
+body .qh:not(.qh-carregando), body[data-sz-hero] .qh:not(.qh-carregando){ background-image:none !important; }
+body[data-sz-hero] .qh:not(.qh-carregando){ background:var(--sz-hero) !important; }
+body .qh::before, body .qh .sz-enfeite{ display:none !important; }
+body .qh .qh-dir .qh-anel{ display:none; } body .qh .qh-dir{ flex-direction:column; align-items:flex-end; }
+body .qh .qh-barra{ display:block !important; height:12px; margin-top:14px; } body .qh .qh-per, body .qh .qh-sauda{ display:none; }
+body .qh h2{ font-size:clamp(26px,3.2vw,34px); margin:8px 0 0; }
+body .qh .qh-acoes{ margin-top:16px; } body .qh .qh-btn[onclick^="kpiPopup"], body .qh .qh-btn[onclick^="openShareModal"], body .qh .qh-btn[onclick^="verFormularioCampanha"]{ display:none; }
+body .qh .qh-btn.ghost[onclick^="detalhesRodada"]{ background:#fff; color:#0B5E57; border-color:#fff; }
+/* Detalhes da rodada simples (v19.2) */
+.ds-hero{ background:var(--grad-brand); color:#fff; border-radius:18px; padding:18px 20px; } .ds-hero small{ font:800 11px 'Manrope',sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.9; } .ds-hero h3{ margin:4px 0 12px; font:800 24px 'Manrope',sans-serif; color:#fff; } .ds-bar{ height:10px; border-radius:99px; background:rgba(255,255,255,.28); overflow:hidden; } .ds-bar i{ display:block; height:100%; background:#fff; border-radius:99px; transform-origin:left center; animation:v19Grow .95s cubic-bezier(.2,.8,.2,1) .15s backwards; } .ds-hero p{ margin:10px 0 0; font-size:13.5px; color:#fff; opacity:.95; }
+.ds-tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px; } .ds-tile{ background:var(--glass-bg-strong,#fff); border:1px solid var(--border); border-radius:14px; padding:12px 14px; } .ds-tile small{ display:block; font:800 10.5px 'Manrope',sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); } .ds-tile b{ font:800 26px 'Manrope',sans-serif; color:var(--ink); }
+.ds-pas{ margin-top:10px; }
+@media(max-width:480px){ .ds-tiles{ grid-template-columns:1fr 1fr; } }
+/* animações v19.1: entrada em cascata, barras que crescem, mola nas janelas, microinterações */
+@keyframes v19Rise{ from{ opacity:0; transform:translate3d(0,16px,0) scale(.985); } to{ opacity:1; transform:none; } }
+@keyframes v19Grow{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes v19Pop{ 0%{ transform:scale(.6); opacity:0; } 60%{ transform:scale(1.12); opacity:1; } 100%{ transform:scale(1); } }
+body.anim-entrada .qk, body.anim-entrada .qh, body.anim-entrada .panel, body.anim-entrada .ccard, body.anim-entrada .qd-col, body.anim-entrada .home-hero{ animation:v19Rise .6s cubic-bezier(.16,1,.3,1) backwards; }
+body.anim-entrada .qk:nth-child(2), body.anim-entrada .panel:nth-child(2), body.anim-entrada .qd-col:nth-child(2){ animation-delay:.06s; } body.anim-entrada .qk:nth-child(3), body.anim-entrada .panel:nth-child(3), body.anim-entrada .qd-col:nth-child(3){ animation-delay:.12s; } body.anim-entrada .qk:nth-child(4), body.anim-entrada .panel:nth-child(4), body.anim-entrada .qd-col:nth-child(4){ animation-delay:.18s; } body.anim-entrada .panel:nth-child(n+5), body.anim-entrada .ccard:nth-child(n+3){ animation-delay:.24s; }
+.qh-barra span, .part-barra span, .qd-barra i, .dr-set .t i{ transform-origin:left center; animation:v19Grow .95s cubic-bezier(.2,.8,.2,1) .15s backwards; }
+body .pop-card{ transition:transform .48s cubic-bezier(.34,1.45,.64,1), opacity .26s ease !important; }
+.dr-pas .n, .qd-act{ transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; } .dr-pas:hover .n{ transform:scale(1.14); } .qd-act:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 9px 18px rgba(2,163,157,.38); } .qd-act:active{ transform:scale(.97); }
+.qd-card{ transition:transform .22s cubic-bezier(.34,1.4,.64,1), box-shadow .22s; } .qd-card:hover{ transform:translateY(-3px); box-shadow:0 14px 26px -12px rgba(2,60,56,.4); }
+body .qk.clickable, body .ccard{ transition:transform .22s cubic-bezier(.34,1.4,.64,1), box-shadow .22s; } body .qk.clickable:hover, body .ccard:hover{ transform:translateY(-3px); }
+.menu-item .mi-ic, .menu-group-header .mi-ic{ transition:transform .25s cubic-bezier(.34,1.56,.64,1); } .menu-item:hover .mi-ic, .menu-group-header:hover .mi-ic{ transform:scale(1.1) rotate(-5deg); }
+.menu-item:not(.sub){ transition:transform .2s ease, background .2s; } .menu-item:not(.sub):not(.active):hover{ transform:translateX(3px); }
+.menu-item.active .mi-ic{ animation:v19Pop .5s cubic-bezier(.34,1.56,.64,1) 1; }
+.user-chip .avatar{ transition:transform .25s cubic-bezier(.34,1.56,.64,1); } .user-chip.v19-click:hover .avatar{ transform:scale(1.08) rotate(-4deg); }
+.vis-toggle button{ transition:background .25s, color .2s, box-shadow .25s; }
+@media(prefers-reduced-motion:reduce){ body.anim-entrada .qk, body.anim-entrada .qh, body.anim-entrada .panel, body.anim-entrada .ccard, body.anim-entrada .qd-col, body.anim-entrada .home-hero, .qh-barra span, .part-barra span, .qd-barra i, .dr-set .t i, .menu-item.active .mi-ic{ animation:none !important; } .menu-item:hover, .qd-card:hover, .qk.clickable:hover, .ccard:hover{ transform:none !important; } }
+body.modo-leve .qk, body.modo-leve .panel, body.modo-leve .ccard, body.modo-leve .qd-col{ animation:none !important; }
+/* menu mais enxuto: o subtítulo só aparece no item atual; "Campanhas" abre quando você está nele */
+body .sidebar:not(.collapsed) .menu-item:not(.active) .mi-sub, body .sidebar:not(.collapsed) .menu-group-header .mi-sub{ display:none; }
+body .sidebar:not(.collapsed) .menu-item:not(.sub):not(.active), body .sidebar:not(.collapsed) .menu-group-header{ min-height:44px; }
+body .sidebar .menu-item.active:not(.sub){ position:relative; } body .sidebar .menu-item.active:not(.sub)::before{ content:""; position:absolute; left:-12px; top:22%; bottom:22%; width:4px; border-radius:0 4px 4px 0; background:var(--grad-brand); box-shadow:0 0 10px rgba(2,163,157,.6); }
+/* login: painéis flutuantes de vidro sobre o fundo temático (só visual) */
+body:not(.dark) .login-screen, body.dark .login-screen{ background:transparent !important; }
+body .login-landing{ background:transparent !important; }
+@media(min-width:881px){
+  body .login-screen .login-card{ background:var(--glass-bg) !important; -webkit-backdrop-filter:blur(24px) saturate(1.7) !important; backdrop-filter:blur(24px) saturate(1.7) !important; box-shadow:inset 1px 0 0 rgba(255,255,255,.6) !important; }
+}
+@media(max-width:880px){ body .login-screen .login-card{ background:var(--glass-bg-strong) !important; -webkit-backdrop-filter:blur(20px) saturate(1.6) !important; backdrop-filter:blur(20px) saturate(1.6) !important; } }
 </style>
 </head>
 <body data-app-url="<?= urlApp ?>" data-campanha="<?= campanhaParam ?>">
@@ -3121,8 +3224,9 @@ body .toast.topo{ bottom:auto !important; top:16px; }
     </div>
     <nav class="menu" id="menu">
  <!-- ===== Perfil Qualidade ===== -->
+ <div class="menu-sec qualidade-only">Rodadas</div>
  <button class="menu-item qualidade-only active" data-target="inicio"><span class="mi-ic t-teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2" fill="currentColor" fill-opacity=".2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2" fill="currentColor" fill-opacity=".2"/></svg></span><span class="mi-tx"><span class="label">Início</span><span class="mi-sub">visão geral da rodada</span></span></button>
- <div class="menu-group qualidade-only expanded" id="groupCampanhas">
+ <div class="menu-group qualidade-only" id="groupCampanhas">
  <button class="menu-group-header" type="button"><span class="mi-ic t-blue"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8a2.5 2.5 0 0 1 2.5-2.5h3.6l2 2.3H18a2.5 2.5 0 0 1 2.5 2.5v7.2a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17.5z" fill="currentColor" fill-opacity=".2"/><path d="M8 13.5h8"/></svg></span><span class="mi-tx"><span class="label">Campanhas</span><span class="mi-sub">suas rodadas</span></span><span class="mi-count t-blue" data-cnt="campAtivas" hidden></span><i data-lucide="chevron-down" class="chevron"></i></button>
  <div class="menu-group-body">
  <button class="menu-item sub" data-target="nova"><span class="si-ic t-green"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".2"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg></span><span class="label">Nova Campanha</span></button>
@@ -3133,10 +3237,12 @@ body .toast.topo{ bottom:auto !important; top:16px; }
  <button class="menu-item sub" data-target="banco"><span class="si-ic t-slate"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7.5" ry="3" fill="currentColor" fill-opacity=".2"/><path d="M4.5 6.5v11c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-11"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></span><span class="label">Banco de Perguntas</span><span class="mi-count t-slate" data-cnt="banco" hidden></span></button>
  </div>
  </div>
+ <div class="menu-sec qualidade-only">Ações</div>
  <button class="menu-item qualidade-only" data-target="sorteio"><span class="mi-ic t-amber"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="currentColor" fill-opacity=".2"/><circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="mi-tx"><span class="label">Sorteio</span><span class="mi-sub">sorteio e ganhadores</span></span><span class="mi-count t-red" data-cnt="sorteios" hidden></span></button>
  <button class="menu-item qualidade-only" data-target="divulgacao"><span class="mi-ic t-purple"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5v3a1.5 1.5 0 0 0 1.5 1.5H8l6.5 4V5L8 9H5.5A1.5 1.5 0 0 0 4 10.5z" fill="currentColor" fill-opacity=".2"/><path d="M18 9.4a4 4 0 0 1 0 5.2"/><path d="m8 15 1.1 4.2"/></svg></span><span class="mi-tx"><span class="label">Divulgação</span><span class="mi-sub">artes, cartazes e links</span></span></button>
  <button class="menu-item qualidade-only" data-target="minuto"><span class="mi-ic t-teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="currentColor" fill-opacity=".2"/><path d="M12 9.5V13l2.4 1.6"/><path d="M9.5 3.5h5"/></svg></span><span class="mi-tx"><span class="label">Minuto da Qualidade</span><span class="mi-sub">aviso obrigatório antes do PPG</span></span></button>
  <button class="menu-item qualidade-only" data-target="fale-conosco"><span class="mi-ic t-sky"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v7A2.5 2.5 0 0 1 17 16.5h-5.8L7 20v-3.5A2.5 2.5 0 0 1 4.5 14z" fill="currentColor" fill-opacity=".2"/><path d="M8.5 9h7M8.5 12h4.2"/></svg></span><span class="mi-tx"><span class="label">Mensagens recebidas</span><span class="mi-sub">dúvidas recebidas</span></span><span class="menu-badge mi-count t-sky" id="badgeMsgsQ" hidden></span></button>
+ <div class="menu-sec qualidade-only">Gestão</div>
  <button class="menu-item qualidade-only" data-target="relatorios"><span class="mi-ic t-green"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7l4.5 4.5v10.5a2 2 0 0 1-2 2h-9.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".2"/><path d="M13.5 3.5V8H18"/><path d="M8.2 17v-2.6M11.5 17v-5M14.8 17v-3.2"/></svg></span><span class="mi-tx"><span class="label">Relatórios</span><span class="mi-sub">números e exportação</span></span></button>
  <!-- ===== Perfil Colaborador ===== -->
  <button class="menu-item colaborador-only active" data-target="campanha-atual"><span class="mi-ic t-teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="12" r="4.7"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="mi-tx"><span class="label">Campanha Atual</span><span class="mi-sub">responda a rodada</span></span></button>
@@ -3219,7 +3325,8 @@ body .toast.topo{ bottom:auto !important; top:16px; }
 
       <!-- ================= RODADAS (Qualidade) ================= -->
       <section class="section qualidade-only" id="sec-campanhas">
-        <div class="section-head"><div><h2>Rodadas de Campanhas</h2><p>Todas as campanhas cadastradas, programadas, em andamento e encerradas.</p></div></div>
+        <div class="section-head"><div><h2>Rodadas de Campanhas</h2><p>Todas as campanhas cadastradas, programadas, em andamento e encerradas.</p></div><div class="vis-toggle" id="visCamp" role="group" aria-label="Forma de ver as rodadas"><button type="button" data-vis="quadro" class="on">Quadro</button><button type="button" data-vis="lista">Lista</button></div></div>
+        <div id="campaignBoard"></div>
         <div class="campaign-grid" id="campaignGrid"></div>
       </section>
 
@@ -3508,7 +3615,7 @@ body .toast.topo{ bottom:auto !important; top:16px; }
         <div class="field"><label for="mqRefletir">Pergunta final para refletir (opcional)</label><textarea id="mqRefletir" rows="2" maxlength="300" placeholder="E você, sabe por que é importante consultar os procedimentos?"></textarea></div>
         <div class="dois">
           <div class="field"><label for="mqImgFile">Imagem ou folder (opcional)</label><input type="file" id="mqImgFile" accept="image/png,image/jpeg,image/webp"><img class="mq-prev" id="mqImgPrev" alt="" hidden><button type="button" class="btn btn-outline btn-sm" id="mqImgRem" hidden style="align-self:flex-start;margin-top:6px;">Remover imagem</button></div>
-          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado),  Drive ou arquivo .mp4.</span></div>
+          <div class="field"><label for="mqVideoIn">Link do vídeo (opcional)</label><input id="mqVideoIn" placeholder="https://www.youtube.com/watch?v=..."><span class="hint" id="mqVideoMsg">YouTube (de preferência não listado), Google Drive ou arquivo .mp4.</span></div>
         </div>
         <div class="dois">
           <div class="field"><label for="mqAnimTipo">Abertura animada — assunto</label><select id="mqAnimTipo"><option value="objetivos">Os 7 objetivos da Política de Gestão</option><option value="politica">A Política em 3 passos (Transportar · Atender · Melhorar)</option><option value="vmv">Visão, missão e valores</option><option value="procedimentos">Procedimentos: IS, MP e PS</option><option value="revisao">Revisão: de 8 para 7 objetivos</option><option value="frase">A Política em uma frase</option><option value="guia">Procedimentos: o seu guia no dia a dia</option><option value="valores">Os valores da Univale</option><option value="partes">Atender as partes interessadas</option><option value="onde">Onde encontro o meu procedimento?</option><option value="contribuir">Como contribuir no dia a dia</option><option value="iniciais">As iniciais dos 7 objetivos</option><option value="desafio">Desafio: onde está a Política?</option></select></div>
@@ -7931,7 +8038,7 @@ function linkCampanha(id){ return `${APP_URL}${APP_URL.includes('?') ? '&' : '?'
 /* ======================= LOGIN ======================= */
 /* A autenticação de verdade agora mora na planilha (via Google Apps Script).
    Não existe mais senha nenhuma escrita aqui no código. */
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwezZ-fJttNNef42Wzb52UDsn4gIbX86WP81CoTU5brPyOV_jHz1glBRmjYbSCAvzK2nw/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxNTmLbDf_qQwwohT4GE5mw9vHgw72bAe__f7Het_cYibLvbdhD7aDiIA7ZCGaEkoXfWQ/exec";
 
 function urlDoApp(){ try{ return APP_URL.split('#')[0].split('?')[0]; }catch(e){ return ''; } }
 
@@ -8825,6 +8932,7 @@ function renderCampaignGrid(){
     </div>`;
   };
   document.getElementById('campaignGrid').innerHTML = listaRecente(todasCampanhas()).map(cartao).join('') || `<p style="color:var(--ink-soft); font-size:13px;">Nenhuma campanha cadastrada.</p>`;
+  try{ if(window.renderQuadroCampanhas) renderQuadroCampanhas(); }catch(e){ console.warn('Quadro de rodadas:', e); }
   if(window.lucide) lucide.createIcons();
 }
 window.goToParticipants = function(id){
@@ -11028,6 +11136,7 @@ function renderHomeQualidade(){
       ${progresso}${resultado}
       <div class="qh-acoes">
         <button type="button" class="qh-btn" onclick="abrirQuemFalta()"><i data-lucide="user-x"></i> Quem falta responder</button>
+        <button type="button" class="qh-btn ghost" onclick="detalhesRodada()"><i data-lucide="gauge"></i> Detalhes da rodada</button>
         <button type="button" class="qh-btn ghost" onclick="kpiPopup('participantes')"><i data-lucide="users"></i> Quem já respondeu</button>
         <button type="button" class="qh-btn ghost" onclick="openShareModal('${escH(c.id)}')"><i data-lucide="share-2"></i> Divulgar</button>
         <button type="button" class="qh-btn ghost" onclick="verFormularioCampanha('${escH(c.id)}')"><i data-lucide="clipboard-list"></i> Ver formulário</button>
@@ -12619,7 +12728,7 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ const r = docu
   });
 })();
 
-const VERSAO_APP = '18.1';
+const VERSAO_APP = '19.3';
 const _est = (cx, cy, r)=>{ let p = ''; for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p += `${(cx + rr * Math.cos(a)).toFixed(0)},${(cy + rr * Math.sin(a)).toFixed(0)} `; } return `<polygon points="${p.trim()}"/>`; };
 const _cor = (cx, cy, s)=> `<path d="M${cx} ${cy + s}C${cx - 2 * s} ${cy - s * .2} ${cx - 1.1 * s} ${cy - 1.3 * s} ${cx} ${cy - s * .3}C${cx + 1.1 * s} ${cy - 1.3 * s} ${cx + 2 * s} ${cy - s * .2} ${cx} ${cy + s}Z"/>`;
 const _spk = (cx, cy, r)=> `<path d="M${cx} ${cy - r}C${cx + r * .1} ${cy - r * .3} ${cx + r * .3} ${cy - r * .1} ${cx + r} ${cy}C${cx + r * .3} ${cy + r * .1} ${cx + r * .1} ${cy + r * .3} ${cx} ${cy + r}C${cx - r * .1} ${cy + r * .3} ${cx - r * .3} ${cy + r * .1} ${cx - r} ${cy}C${cx - r * .3} ${cy - r * .1} ${cx - r * .1} ${cy - r * .3} ${cx} ${cy - r}Z"/>`;
@@ -13312,6 +13421,156 @@ const Rasc = (function(){
     });
   }
   return {ler, gravar, limpar, iniciar, aoEntrar, ligarRespostas, restaurar, _forms: FORMS};
+})();
+</script>
+
+<script>
+/* ======================= v19 — novo visual: fundo temático pela data, perfil clicável, detalhes da rodada e quadro de rodadas ======================= */
+(function(){
+  'use strict';
+  /* ---------- fundo temático: desenhos finos e bem transparentes que lembram a data (Natal, Páscoa, Dia das Mães…) ---------- */
+  const MOT = {
+    snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/>',
+    tree:'<path d="M12 2.5l5.5 7h-3l4.5 6.5H5l4.5-6.5h-3zM12 16v5"/>',
+    star:'<path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.7l1.3-6.6L2.5 9.5l6.6-.8z"/>',
+    gift:'<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M12 9v11M3.5 13h17M12 9C9 9 7 7.5 8 6s4 1 4 3c0-2 3-4.5 4-3s-1 3-4 3"/>',
+    spark:'<path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/>',
+    heart:'<path d="M12 20.5C4 15 2.5 10.5 5 7.5c2-2.3 5-1.5 7 1 2-2.5 5-3.3 7-1 2.5 3 1 7.5-7 13z"/>',
+    egg:'<path d="M12 3c4 0 7 6.5 7 11a7 7 0 0 1-14 0c0-4.5 3-11 7-11z"/><path d="M5.5 14q1.7-2 3.4 0t3.4 0 3.4 0 3.4 0"/>',
+    flag:'<path d="M3 4h18L12 21z"/>',
+    balloon:'<path d="M12 2.5a6 7 0 0 1 6 7c0 4-3 7-6 7s-6-3-6-7a6 7 0 0 1 6-7zM12 16.5l-1.5 2.5h3zM12 19c-1 1.5 1 2 0 3"/>',
+    flame:'<path d="M12 2.5c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 1 1 1.5 2 2 2 .5-3 0-5 1-8z"/>',
+    ribbon:'<path d="M12 3c-4 0-7 3-5 7 1.5 3 3 4 5 6 2-2 3.5-3 5-6 2-4-1-7-5-7zM9 14l-3 7 4-2M15 14l3 7-4-2"/>',
+    confetti:'<rect x="3" y="4" width="4" height="9" rx="1" transform="rotate(25 5 8)"/><circle cx="16" cy="6" r="2.5"/><path d="M10 15q2-3 4 0t4 0"/><rect x="14" y="14" width="4" height="7" rx="1" transform="rotate(-30 16 17)"/>',
+    mask:'<path d="M3 7c6 3 12 3 18 0 1 6-2 11-6 11-2 0-2-2-3-2s-1 2-3 2c-4 0-7-5-6-11z"/><circle cx="8.5" cy="10.5" r="1.2"/><circle cx="15.5" cy="10.5" r="1.2"/>',
+    tie:'<path d="M9 3h6l-1.5 4 3 11-4.5 3-4.5-3 3-11z"/>',
+    sign:'<path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><path d="M8.5 12h7M13 9l3 3-3 3"/>',
+    bus:'<rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16M7 21v-3.5M17 21v-3.5"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',
+    shield:'<path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    clip:'<rect x="5" y="3.5" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9zM9 13l2 2 4-4.5"/>',
+    cup:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
+  };
+  const SETS = { padrao:['shield','clip','cup','target'], natal:['snow','tree','star','gift'], anonovo:['spark','star','spark','confetti'], carnaval:['confetti','mask','spark','confetti'], pascoa:['egg','spark','egg','heart'], maes:['heart','spark','heart','star'], junina:['flag','balloon','flame','flag'], pais:['tie','star','cup','star'], amarelo:['ribbon','heart','ribbon','spark'], rosa:['ribbon','heart','ribbon','spark'], motorista:['sign','bus','star','sign'], azul:['ribbon','shield','ribbon','star'] };
+  const COR = { padrao:['#02A39D','#00695C','#F5A623'], natal:['#2E9E63','#E2082D','#F9B233'], anonovo:['#B8923A','#1B3A6B','#E8C97A'], carnaval:['#D2569E','#8E5BC4','#F2B544'], pascoa:['#B79BE0','#7E5FB8','#F2B5CB'], maes:['#E07A9E','#C9477A','#F4B8CB'], junina:['#E08A4E','#B8561F','#E8B04A'], pais:['#5B93D1','#17427F','#E8C97A'], amarelo:['#E8B04A','#B9801A','#F5D58A'], rosa:['#D6457A','#A02A5A','#F4B8CB'], motorista:['#F2A900','#143F73','#2D7FD6'], azul:['#3F7FC4','#17427F','#A9C8EC'] };
+  const hexOk = h=> /^#[0-9a-fA-F]{6}$/.test(String(h || ''));
+  const rgba = (h, a)=> { const n = parseInt(h.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
+  function tile(set, c1, c2){
+    const pos = [[40, 40, -14], [160, 100, 12], [52, 176, 8], [184, 222, -10]];
+    let g = ''; pos.forEach(([x, y, rot], i)=>{ g += `<g transform="translate(${x - 21.6} ${y - 21.6}) rotate(${rot} 21.6 21.6) scale(1.8)" fill="none" stroke="${i % 2 ? c2 : c1}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MOT[set[i]]}</g>`; });
+    g += `<circle cx="112" cy="30" r="2.2" fill="${c1}"/><circle cx="20" cy="108" r="2" fill="${c2}"/><circle cx="214" cy="160" r="2.2" fill="${c1}"/><circle cx="116" cy="214" r="2" fill="${c2}"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">${g}</svg>`;
+  }
+  let _fundoSig = '';
+  function montarFundo(){
+    let f = document.getElementById('fundoTema');
+    if(!f){ f = document.createElement('div'); f.id = 'fundoTema'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<div class="ft-mesh"></div><div class="ft-pad"></div>'; document.body.insertBefore(f, document.body.firstChild); }
+    const id = document.body.dataset.sazon || '';
+    let set = SETS[id], cor = COR[id];
+    if(!set){ set = SETS.padrao; const acc = (getComputedStyle(document.body).getPropertyValue('--sz-acc') || '').trim(); cor = id && hexOk(acc) ? [acc, acc, acc] : COR.padrao; }
+    const sig = id + '|' + cor.join(','); if(sig === _fundoSig) return; _fundoSig = sig;
+    let uri = ''; try{ uri = 'data:image/svg+xml;base64,' + btoa(tile(set, cor[0], cor[1])); }catch(e){ return; }
+    f.querySelector('.ft-pad').style.backgroundImage = `url("${uri}")`;
+    f.querySelector('.ft-mesh').style.background = `radial-gradient(34vw 30vw at 8% 4%, ${rgba(cor[0], .42)}, transparent 70%), radial-gradient(36vw 32vw at 94% 18%, ${rgba(cor[2], .28)}, transparent 70%), radial-gradient(40vw 34vw at 56% 100%, ${rgba(cor[1], .28)}, transparent 70%)`;
+  }
+  /* ---------- perfil clicável: o nome e a foto, no topo, levam direto ao "Meu perfil" ---------- */
+  function irPerfil(){
+    if(typeof goToSection !== 'function') return;
+    goToSection('config');
+    setTimeout(()=>{ const el = document.getElementById('cfgPerfil'); if(!el) return; try{ el.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ el.scrollIntoView(); } el.classList.add('v19-flash'); setTimeout(()=> el.classList.remove('v19-flash'), 1700); }, 140);
+  }
+  function ligarPerfil(){
+    const chip = document.querySelector('.topbar .user-chip'); if(!chip || chip.dataset.v19) return; chip.dataset.v19 = '1';
+    chip.classList.add('v19-click'); chip.setAttribute('role', 'button'); chip.setAttribute('tabindex', '0'); chip.setAttribute('title', 'Abrir meu perfil'); chip.setAttribute('aria-label', 'Abrir meu perfil');
+    chip.addEventListener('click', irPerfil); chip.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); irPerfil(); } });
+  }
+  window.irParaMeuPerfil = irPerfil;
+  /* ---------- janela "Detalhes da rodada" ---------- */
+  function passosDaRodada(){
+    const itens = [];
+    const semSorteio = campaigns.filter(c=> campaignAccessStatus(c) === 'encerrada' && !c.ganhadores && c.status !== 'finalizada');
+    if(semSorteio.length) itens.push({t:`Fazer o sorteio${semSorteio.length === 1 ? ' de “' + escH(semSorteio[0].nome) + '”' : ' das ' + semSorteio.length + ' rodadas encerradas'}`, ir:'sorteio'});
+    if(typeof _msgsPendentes !== 'undefined' && _msgsPendentes > 0) itens.push({t:`Responder ${_msgsPendentes} mensagem(ns) de colaboradores`, ir:'fale-conosco'});
+    const encerrando = campaigns.filter(c=>{ if(campaignAccessStatus(c) !== 'aberta') return false; const d = (new Date(c.fim) - new Date()) / 86400000; return d > 0 && d <= 3; });
+    if(encerrando.length) itens.push({t:`Divulgar de novo: ${encerrando.length} rodada(s) encerram em até 3 dias`, ir:'divulgacao'});
+    const prox = campaigns.filter(c=> campaignAccessStatus(c) === 'nao_iniciada').sort((a, b)=> new Date(a.inicio) - new Date(b.inicio))[0];
+    if(prox) itens.push({t:`Conferir a próxima rodada: “${escH(prox.nome)}”`, ir:'campanhas'});
+    return itens.slice(0, 3);
+  }
+  window.detalhesRodada = function(){
+    const c = rodadaDestaque(); if(!c){ showToast('Ainda não há campanha.', 'warning'); return; }
+    const st = statusRodada(c), total = st.roster.length, n = st.totalRespostas, pct = total ? Math.round(n / total * 100) : null;
+    const ps = campaignParticipants(c.id), notas = ps.filter(p=> p.pct != null), tudo = notas.length ? Math.round(notas.filter(p=> p.pct === 100).length / notas.length * 100) : null;
+    const semSorteio = campaigns.filter(x=> campaignAccessStatus(x) === 'encerrada' && !x.ganhadores && x.status !== 'finalizada').length;
+    const acesso = campaignAccessStatus(c);
+    const quando = acesso === 'aberta' ? `A rodada encerra em <b>${escH(tempoRestanteTexto(c.fim))}</b>.` : acesso === 'nao_iniciada' ? `A rodada começa em <b>${escH(tempoRestanteTexto(c.inicio))}</b>.` : `A rodada encerrou em <b>${escH(fmtPeriodoValor(c.fim))}</b>.`;
+    const grupos = {}; st.roster.forEach(r=>{ const k = r.setor || '(não informado)'; (grupos[k] = grupos[k] || {t:0, r:0}).t++; }); st.respondeu.forEach(r=>{ const g = grupos[r.setor || '(não informado)']; if(g) g.r++; });
+    const lista = Object.entries(grupos).map(([k, g])=> [k, g.r, g.t, Math.round(g.r / g.t * 100)]).sort((a, b)=> b[3] - a[3] || b[2] - a[2]);
+    const setHtml = lista.length ? lista.slice(0, 6).map(([k, r, t, p])=> `<div class="dr-set"><div class="l"><span>${escH(k)}</span><b>${p}%</b></div><div class="t"><i style="width:${p}%"></i></div></div>`).join('') + (lista.length > 6 ? `<p class="hint">+ ${lista.length - 6} setor(es) no painel do Início.</p>` : '') : '<p class="hint">Sem dados ainda — o quadro de colaboradores ainda não carregou.</p>';
+    const passos = passosDaRodada();
+    const pasHtml = passos.length ? passos.map((p, i)=> `<button type="button" class="dr-pas" data-ir="${p.ir}"><span class="n">${i + 1}</span><span class="t">${p.t}</span></button>`).join('') : '<p class="hint">Tudo em dia — nada pendente por aqui.</p>';
+    const corpo = document.createElement('div');
+    corpo.innerHTML = `<div class="ds-hero"><small>${acesso === 'aberta' ? 'Rodada em andamento' : acesso === 'nao_iniciada' ? 'Rodada programada' : 'Rodada encerrada'}</small><h3>${escH(c.nome)}</h3><div class="ds-bar"><i style="width:${pct || 0}%"></i></div><p><b>${pct == null ? '—' : pct + '%'}</b> participação · ${quando}</p></div>
+      <div class="ds-tiles">
+        <div class="ds-tile"><small>Responderam</small><b>${n}</b></div>
+        <div class="ds-tile"><small>Ainda faltam</small><b>${total ? Math.max(0, total - n) : '—'}</b></div>
+        <div class="ds-tile"><small>Acertaram tudo</small><b>${tudo == null ? '—' : tudo + '%'}</b></div>
+      </div>
+      ${passos.length ? `<div class="ds-pas">${pasHtml}</div>` : ''}
+      <div class="dr-acoes">
+        <button type="button" class="btn btn-outline btn-sm" data-dr="falta"><i data-lucide="user-x"></i> Quem falta</button>
+        <button type="button" class="btn btn-outline btn-sm" data-dr="respondeu"><i data-lucide="users"></i> Quem respondeu</button>
+        <button type="button" class="btn btn-primary btn-sm" data-dr="divulgar"><i data-lucide="share-2"></i> Divulgar</button>
+      </div>`;
+    corpo.addEventListener('click', e=>{
+      const ir = e.target.closest('[data-ir]'); if(ir){ fecharMiniPagina(); goToSection(ir.dataset.ir); return; }
+      const b = e.target.closest('[data-dr]'); if(!b) return;
+      if(b.dataset.dr === 'falta') abrirQuemFalta(); else if(b.dataset.dr === 'respondeu') kpiPopup('participantes'); else if(b.dataset.dr === 'divulgar'){ fecharMiniPagina(); openShareModal(c.id); }
+    });
+    abrirMiniPagina({titulo:'Detalhes da rodada', subtitulo:c.nome + ' · ' + fmtPeriodoValor(c.inicio) + ' → ' + fmtPeriodoValor(c.fim), corpo, largura:560});
+  };
+  /* ---------- quadro de rodadas (visão em colunas, ao lado da lista de sempre) ---------- */
+  const LSV = 'ppg_vis_camp';
+  function visPref(){ try{ return localStorage.getItem(LSV) === 'lista' ? 'lista' : 'quadro'; }catch(e){ return 'quadro'; } }
+  function aplicarVis(v){
+    const sec = document.getElementById('sec-campanhas'); if(!sec) return; sec.classList.toggle('vis-quadro', v === 'quadro');
+    sec.querySelectorAll('#visCamp [data-vis]').forEach(b=> b.classList.toggle('on', b.dataset.vis === v));
+  }
+  function ligarToggleVis(){
+    const t = document.getElementById('visCamp'); if(!t || t.dataset.v19) return; t.dataset.v19 = '1';
+    t.addEventListener('click', e=>{ const b = e.target.closest('[data-vis]'); if(!b) return; try{ localStorage.setItem(LSV, b.dataset.vis); }catch(x){} aplicarVis(b.dataset.vis); });
+    aplicarVis(visPref());
+  }
+  window.renderQuadroCampanhas = function(){
+    const box = document.getElementById('campaignBoard'); if(!box) return; ligarToggleVis();
+    const col = {prog:[], and:[], sort:[], conc:[]};
+    todasCampanhas().forEach(c=>{
+      if(c.importada) { col.conc.push(c); return; }
+      const a = campaignAccessStatus(c);
+      if(a === 'nao_iniciada') col.prog.push(c); else if(a === 'aberta') col.and.push(c);
+      else if(!c.ganhadores && c.status !== 'finalizada') col.sort.push(c); else col.conc.push(c);
+    });
+    const fim = c=> new Date(c.fim || c.inicio || 0).getTime();
+    col.prog.sort((a, b)=> new Date(a.inicio) - new Date(b.inicio)); col.and.sort((a, b)=> fim(a) - fim(b)); col.sort.sort((a, b)=> fim(b) - fim(a)); col.conc.sort((a, b)=> fim(b) - fim(a));
+    const MAXC = 6, extra = col.conc.length - MAXC; col.conc = col.conc.slice(0, MAXC);
+    const cartao = (c, tipo)=>{
+      const id = escH(c.id), nome = escH(c.nome); let sub = '', ex = '', act = '', cls = '';
+      if(tipo === 'prog'){ sub = `Abre em ${escH(fmtPeriodoValor(c.inicio))} · ${c.questoes ? c.questoes.length : '—'} pergunta(s)`; }
+      else if(tipo === 'and'){
+        cls = 'on'; sub = `Encerra em ${escH(tempoRestanteTexto(c.fim))}`;
+        try{ const st = statusRodada(c), tot = st.roster.length, n = st.totalRespostas, p = tot ? Math.round(n / tot * 100) : 0; ex = tot ? `<div class="qd-barra"><i style="width:${p}%"></i></div><span class="s">${n} de ${tot} · <b>${p}%</b></span>` : `<span class="s">${n} resposta(s)</span>`; }catch(e){}
+      } else if(tipo === 'sort'){ cls = 'hot'; sub = `Encerrada em ${escH(fmtPeriodoValor(c.fim))} · ${campaignParticipants(c.id).length} participante(s)`; act = `<button type="button" class="qd-act" onclick="goToSection('sorteio')">Fazer sorteio</button>`; }
+      else { const g = (c.ganhadores || []).length; sub = `${campaignParticipants(c.id).length} participante(s)`; ex = `<span class="qd-tag">${g} ganhador(es) sorteado(s)</span>`; }
+      return `<div class="qd-card ${cls}"><button type="button" class="qd-main" onclick="verDetalhesCampanha('${id}')"><b>${nome}</b><span class="s">${sub}</span>${ex}</button>${act}</div>`;
+    };
+    const coluna = (tit, cor, lista, tipo, cl, vazio, mais)=> `<div class="qd-col ${cl || ''}"><div class="qd-h"><i class="d" style="--c:${cor}"></i><span>${tit}</span><span class="c">${lista.length}</span></div>${lista.length ? lista.map(c=> cartao(c, tipo)).join('') : `<div class="qd-vazio">${vazio}</div>`}${mais || ''}</div>`;
+    box.innerHTML = `<div class="qd">${coluna('Programadas', '#7a9a96', col.prog, 'prog', '', 'Nenhuma rodada programada.')}${coluna('Em andamento', '#02a39d', col.and, 'and', 'and', 'Nenhuma rodada aberta agora.')}${coluna('Aguardando sorteio', '#f5b94a', col.sort, 'sort', 'pend', 'Nenhum sorteio pendente.')}${coluna('Concluídas', '#2e9e5b', col.conc, 'conc', '', 'Nenhuma rodada concluída.', extra > 0 ? `<div class="qd-mais">+ ${extra} rodada(s) mais antigas — veja em “Lista”.</div>` : '')}</div>`;
+  };
+  function iniciar(){
+    montarFundo(); ligarPerfil(); ligarToggleVis();
+    new MutationObserver(()=> montarFundo()).observe(document.body, {attributes:true, attributeFilter:['data-sazon', 'class']});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
 </script>
 </body>
